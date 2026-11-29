@@ -3,571 +3,673 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ВИЖИТИ В БЛЕКАУТ — Гра-виживання</title>
+<title>ВИЖИТИ В БЛЕКАУТ 2.0</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; user-select: none; }
-  body { background: #0b0e14; color: #f0f6fc; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; padding: 10px; }
-  #game-container { width: 100%; max-width: 440px; height: 100%; max-height: 820px; background: #151b23; border: 2px solid #30363d; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.9); overflow: hidden; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { background: #07090d; color: #f0f6fc; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
   
-  .header { text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 8px; margin-bottom: 8px; }
-  .day-counter { font-size: 22px; font-weight: 800; color: #f1e05a; text-shadow: 0 0 10px rgba(241,224,90,0.3); }
-  .power-status { font-size: 13px; font-weight: bold; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-top: 5px; border: 1px solid transparent; }
-  .status-off { background: rgba(218, 54, 51, 0.2); color: #ff6e6b; border-color: #da3633; }
-  .status-on { background: rgba(35, 134, 54, 0.2); color: #56ee7e; border-color: #238636; animation: pulse 1.2s infinite; }
-
-  .stats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .stat-row { background: #0d1117; padding: 8px 12px; border-radius: 12px; border: 1px solid #30363d; display: flex; align-items: center; gap: 10px; }
-  .stat-icon { font-size: 22px; width: 26px; text-align: center; }
-  .stat-content { flex-grow: 1; }
-  .stat-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #c9d1d9; }
-  .bar-bg { width: 100%; height: 10px; background: #21262d; border-radius: 5px; overflow: hidden; border: 1px solid #30363d; }
-  .bar-fill { height: 100%; transition: width 0.3s ease; }
-  #bar-power { background: linear-gradient(90deg, #1f6feb, #58a6ff); width: 80%; }
-  #bar-heat { background: linear-gradient(90deg, #da3633, #f85149); width: 80%; }
-  #bar-nerves { background: linear-gradient(90deg, #8957e5, #bc8cff); width: 80%; }
-  #bar-food { background: linear-gradient(90deg, #d29922, #f1e05a); width: 80%; }
-
-  .npc-sprite {
-    width: 90px; height: 90px;
-    background-image: url('IMG_7571.jpeg');
-    background-size: 800px auto;
-    border-radius: 12px;
-    border: 2px solid #30363d;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-    background-repeat: no-repeat;
-    margin-bottom: 8px;
-    transition: transform 0.2s;
+  #game-container {
+    width: 100%; max-width: 440px; height: 100vh; max-height: 850px;
+    background: #121721; border: 1px solid #2b323b;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden; transition: background 0.5s;
   }
-  .sprite-game { background-position: -12px -34px; }
-  .sprite-cat { background-position: -40px -78px; }
-  .sprite-tolya { background-position: -294px -78px; }
-  .sprite-artur { background-position: -545px -78px; }
-  .sprite-galya { background-position: -40px -315px; }
-  .sprite-courier { background-position: -294px -315px; }
-  .sprite-station { background-position: -545px -315px; }
+  #game-container.dark-mode { background: #0b0e14; }
+  #game-container.shake { animation: shake 0.3s; }
 
-  #event-box { flex-grow: 1; background: #0d1117; border: 1px dashed #484f58; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 10px; min-height: 180px; position: relative; }
-  #event-title { font-weight: bold; color: #f1e05a; font-size: 15px; margin-bottom: 2px; text-transform: uppercase; }
-  #event-text { font-size: 14px; line-height: 1.4; color: #c9d1d9; max-width: 90%; margin-top: 4px; }
+  /* Верхня панель */
+  .top-bar { background: #181f2c; padding: 10px 14px; border-bottom: 1px solid #2b323b; display: flex; justify-content: space-between; align-items: center; }
+  .time-box { font-size: 16px; font-weight: 800; color: #f1e05a; }
+  .weather-box { font-size: 12px; color: #8b949e; }
+  .candles-badge { background: rgba(241, 224, 90, 0.15); border: 1px solid #f1e05a; color: #f1e05a; padding: 4px 10px; border-radius: 12px; font-weight: 800; font-size: 14px; }
 
-  #decision-container { display: none; width: 100%; gap: 10px; margin-top: 8px; }
-  .decision-btn { background: #1f6feb; border: none; flex: 1; padding: 10px; }
+  /* Індикатор світла */
+  .power-banner { text-align: center; padding: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; transition: 0.3s; }
+  .power-off { background: #3d1418; color: #ff7b72; border-bottom: 1px solid #da3633; }
+  .power-on { background: #123821; color: #56d364; border-bottom: 1px solid #238636; }
 
-  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  button { background: #21262d; color: #f0f6fc; border: 1px solid #30363d; padding: 10px 6px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.1s; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  button:active { transform: scale(0.96); background: #30363d; }
-  button span.sub { font-size: 10px; font-weight: normal; color: #8b949e; }
-  #btn-charge { border-color: #58a6ff; }
-  #btn-charge.active-light { background: #1f6feb; color: #fff; box-shadow: 0 0 12px rgba(31,111,235,0.6); animation: pulse 0.8s infinite; }
+  /* 4 Шкали стану (компактна сітка 2х2) */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 12px; background: #0e131b; border-bottom: 1px solid #21262d; }
+  .stat-card { background: #161b22; padding: 6px 10px; border-radius: 10px; border: 1px solid #2b323b; }
+  .stat-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .bar-bg { width: 100%; height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.3s ease; }
+  #bar-power { background: #2f81f7; }
+  #bar-heat { background: #f85149; }
+  #bar-nerves { background: #a371f7; }
+  #bar-food { background: #d29922; }
 
-  .shop-bar { display: flex; justify-content: space-between; align-items: center; background: #161b22; border: 1px solid #30363d; padding: 6px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; }
-  .candles-count { color: #f1e05a; font-weight: bold; display: flex; align-items: center; gap: 4px; }
+  /* Стрічка новин / подій */
+  .news-ticker { background: #1c2331; padding: 8px 12px; margin: 8px 12px 0; border-radius: 10px; border-left: 4px solid #f1e05a; display: flex; align-items: center; gap: 10px; min-height: 54px; }
+  .news-icon { font-size: 24px; }
+  .news-text { font-size: 12.5px; line-height: 1.35; color: #e6edf3; }
 
-  .modal { position: absolute; inset: 0; background: rgba(13, 17, 23, 0.97); border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; z-index: 10; overflow-y: auto; }
+  /* Основна робоча область (Вкладки) */
+  .tab-content { flex-grow: 1; padding: 10px 12px; overflow-y: auto; display: none; flex-direction: column; gap: 10px; }
+  .tab-content.active { display: flex; }
+
+  /* Картки приладів у кімнаті */
+  .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .device-card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.15s; cursor: pointer; }
+  .device-card:active { transform: scale(0.96); }
+  .device-card.active-dev { border-color: #2f81f7; background: #172336; box-shadow: 0 0 12px rgba(47,129,247,0.25); }
+  .device-card.ready-charge { border-color: #238636; background: #132b1e; animation: pulse 1s infinite; }
+  .dev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .dev-emoji { font-size: 26px; }
+  .dev-badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #21262d; color: #8b949e; font-weight: bold; }
+  .active-dev .dev-badge { background: #1f6feb; color: #fff; }
+  .dev-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .dev-desc { font-size: 11px; color: #8b949e; margin-top: 2px; }
+
+  /* Картки NPC (Сусіди) */
+  .npc-card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 12px; }
+  .npc-sprite {
+    width: 64px; height: 64px; flex-shrink: 0;
+    background-image: url('IMG_7571.jpeg');
+    background-size: 560px auto;
+    border-radius: 12px; border: 2px solid #30363d;
+    background-repeat: no-repeat;
+  }
+  .sprite-cat { background-position: -28px -55px; }
+  .sprite-tolya { background-position: -206px -55px; }
+  .sprite-artur { background-position: -382px -55px; }
+  .sprite-galya { background-position: -28px -220px; }
+  .sprite-courier { background-position: -206px -220px; }
+  .sprite-station { background-position: -382px -220px; }
+
+  .npc-info { flex-grow: 1; }
+  .npc-name { font-size: 14px; font-weight: 800; color: #f1e05a; }
+  .npc-role { font-size: 11px; color: #8b949e; margin-bottom: 6px; }
+  .npc-btn { background: #21262d; border: 1px solid #30363d; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; width: 100%; }
+  .npc-btn:active { background: #30363d; }
+
+  /* Міні-ігри */
+  .minigame-box { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 14px; text-align: center; }
+  .mg-title { font-size: 15px; font-weight: 800; color: #58a6ff; margin-bottom: 4px; }
+  .mg-desc { font-size: 12px; color: #8b949e; margin-bottom: 10px; }
+  .tap-btn { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, #2f81f7, #1158c7); border: 4px solid #79c0ff; color: #fff; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 0 20px rgba(47,129,247,0.5); margin: 6px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .tap-btn:active { transform: scale(0.92); }
+
+  /* Магазин */
+  .shop-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .shop-btn { background: #238636; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; min-width: 75px; }
+  .shop-btn.owned { background: #21262d; color: #8b949e; }
+
+  /* Нижня навігація (4 вкладки) */
+  .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); background: #181f2c; border-top: 1px solid #2b323b; padding: 6px 4px; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #8b949e; font-size: 11px; font-weight: 700; padding: 4px; cursor: pointer; border-radius: 8px; }
+  .nav-item.active { color: #f1e05a; background: rgba(241, 224, 90, 0.1); }
+  .nav-icon { font-size: 18px; }
+
+  /* Плаваючі підказки (+10%) */
+  .float-text { position: absolute; font-weight: 900; font-size: 15px; pointer-events: none; animation: floatUp 1s ease-out forwards; z-index: 50; text-shadow: 0 2px 4px #000; }
+
+  /* Модальні вікна */
+  .modal { position: absolute; inset: 0; background: rgba(11, 14, 20, 0.96); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; z-index: 100; }
   .hidden { display: none !important; }
-  .modal h2 { font-size: 24px; margin-bottom: 8px; color: #f1e05a; text-transform: uppercase; }
-  .modal p { font-size: 14px; color: #c9d1d9; margin-bottom: 14px; line-height: 1.4; }
-  .btn-primary { background: #238636; border: none; padding: 14px 24px; font-size: 15px; font-weight: bold; width: 100%; border-radius: 12px; color: #fff; margin-bottom: 8px; }
-  .btn-secondary { background: #21262d; border: 1px solid #30363d; padding: 12px; width: 100%; border-radius: 12px; font-weight: bold; }
-  .btn-ad { background: linear-gradient(135deg, #d29922, #f1e05a); color: #000; border: none; padding: 14px 24px; font-size: 15px; font-weight: bold; width: 100%; border-radius: 12px; margin-bottom: 8px; box-shadow: 0 0 15px rgba(241,224,90,0.4); }
+  .btn-big { background: #238636; color: #fff; border: none; padding: 14px 20px; border-radius: 12px; font-size: 16px; font-weight: 800; width: 100%; margin-top: 10px; cursor: pointer; }
+  .btn-ad { background: linear-gradient(90deg, #d29922, #f1e05a); color: #000; }
 
-  .shop-grid { display: flex; flex-direction: column; gap: 8px; width: 100%; max-height: 320px; overflow-y: auto; margin-bottom: 14px; padding-right: 4px; }
-  .shop-item { background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
-  .shop-item-info { flex-grow: 1; }
-  .shop-item-title { font-size: 13px; font-weight: bold; color: #fff; }
-  .shop-item-desc { font-size: 11px; color: #8b949e; }
-  .btn-buy { background: #238636; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; }
-  .btn-buy.bought { background: #30363d; color: #8b949e; cursor: not-allowed; }
+  /* Банер */
+  .ad-banner { background: #0b0e14; color: #484f58; font-size: 10px; text-align: center; padding: 4px; border-top: 1px solid #21262d; }
 
-  .banner-space { width: 100%; background: #0d1117; border: 1px solid #30363d; height: 50px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 11px; color: #8b949e; margin-top: 10px; overflow: hidden; }
-
-  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-45px); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 </style>
 </head>
 <body>
 
-<div id="game-container">
-  <div class="header">
-    <div class="day-counter">ДОБА <span id="days">1</span> | <span id="hours">08</span>:00</div>
-    <div id="power-badge" class="power-status status-off">⚫ СВІТЛА НЕМАЄ (ГРАФІК ДТЕК)</div>
+<div id="game-container" class="dark-mode">
+  <!-- Верхня панель -->
+  <div class="top-bar">
+    <div>
+      <div class="time-box">День <span id="days">1</span> • <span id="hours">08</span>:00</div>
+      <div class="weather-box" id="weather-txt">❄️ На вулиці -9°C • Черга 3.1</div>
+    </div>
+    <div class="candles-badge">🕯️ <span id="candles">15</span></div>
   </div>
 
-  <div class="shop-bar">
-    <span class="candles-count">🕯️ <span id="candles">10</span> Свічок</span>
-    <button onclick="toggleShop(true)" style="padding: 4px 10px; border-radius: 8px; font-size: 12px; background: #30363d;">🏬 Магазин Апгрейдів</button>
-  </div>
+  <!-- Статус ДТЕК -->
+  <div id="power-banner" class="power-banner power-off">⚫ СВІТЛА НЕМАЄ • ПРАЦЮЄМО ВІД СТАНЦІЇ</div>
 
-  <div class="stats">
-    <div class="stat-row">
-      <div class="stat-icon">🔋</div>
-      <div class="stat-content">
-        <div class="stat-label"><span>Зарядна станція</span><span id="val-power">80%</span></div>
-        <div class="bar-bg"><div id="bar-power" class="bar-fill"></div></div>
-      </div>
+  <!-- 4 Шкали -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-top"><span>🔋 Заряд</span><span id="val-power">85%</span></div>
+      <div class="bar-bg"><div id="bar-power" class="bar-fill" style="width:85%"></div></div>
     </div>
-    <div class="stat-row">
-      <div class="stat-icon">🔥</div>
-      <div class="stat-content">
-        <div class="stat-label"><span>Тепло в хаті</span><span id="val-heat">80%</span></div>
-        <div class="bar-bg"><div id="bar-heat" class="bar-fill"></div></div>
-      </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>🔥 Тепло</span><span id="val-heat">85%</span></div>
+      <div class="bar-bg"><div id="bar-heat" class="bar-fill" style="width:85%"></div></div>
     </div>
-    <div class="stat-row">
-      <div class="stat-icon">🧠</div>
-      <div class="stat-content">
-        <div class="stat-label"><span>Нерви / Стрес</span><span id="val-nerves">80%</span></div>
-        <div class="bar-bg"><div id="bar-nerves" class="bar-fill"></div></div>
-      </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>🧠 Нерви</span><span id="val-nerves">85%</span></div>
+      <div class="bar-bg"><div id="bar-nerves" class="bar-fill" style="width:85%"></div></div>
     </div>
-    <div class="stat-row">
-      <div class="stat-icon">🥫</div>
-      <div class="stat-content">
-        <div class="stat-label"><span>Припаси / Їжа</span><span id="val-food">80%</span></div>
-        <div class="bar-bg"><div id="bar-food" class="bar-fill"></div></div>
-      </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>🥫 Їжа</span><span id="val-food">85%</span></div>
+      <div class="bar-bg"><div id="bar-food" class="bar-fill" style="width:85%"></div></div>
     </div>
   </div>
 
-  <div id="event-box">
-    <div id="event-sprite" class="npc-sprite sprite-game"></div>
-    <div id="event-title">БЛЕКАУТ ПОЧАВСЯ</div>
-    <div id="event-text">Зима прийшла раптово. Протримайся 30 днів до весни, балансуючи ресурси і виконуючи квести сусіда, електрика та кота!</div>
-    
-    <div id="decision-container">
-      <button class="decision-btn" id="btn-choice-a" onclick="makeChoice('A')">Варіант А</button>
-      <button class="decision-btn" id="btn-choice-b" onclick="makeChoice('B')" style="background:#30363d;">Варіант Б</button>
+  <!-- Стрічка подій -->
+  <div class="news-ticker">
+    <div class="news-icon" id="news-icon">🕯️</div>
+    <div class="news-text" id="news-text">Вимкнули світло! Вмикай потрібні прилади з розумом, спілкуйся з сусідами та заробляй свічки у міні-іграх.</div>
+  </div>
+
+  <!-- ВКЛАДКА 1: КІМНАТА ТА ПРИЛАДИ -->
+  <div id="tab-room" class="tab-content active">
+    <div class="device-grid">
+      <div class="device-card" id="dev-station" onclick="clickStation(event)">
+        <div class="dev-header"><span class="dev-emoji">🔋</span><span class="dev-badge" id="badge-station">ОЧІКУЄ</span></div>
+        <div class="dev-title">Зарядна станція</div>
+        <div class="dev-desc">Тисни, коли є світло (+18% 🔋)</div>
+      </div>
+
+      <div class="device-card" id="dev-router" onclick="toggleDevice('router', event)">
+        <div class="dev-header"><span class="dev-emoji">📶</span><span class="dev-badge" id="badge-router">ВИМК</span></div>
+        <div class="dev-title">Роутер від павербанка</div>
+        <div class="dev-desc">Тримає нерви, але їсть заряд</div>
+      </div>
+
+      <div class="device-card" id="dev-heater" onclick="toggleDevice('heater', event)">
+        <div class="dev-header"><span class="dev-emoji">🌡️</span><span class="dev-badge" id="badge-heater">ВИМК</span></div>
+        <div class="dev-title">Електропростирадло</div>
+        <div class="dev-desc">Гріє (+Тепло), їсть багато 🔋</div>
+      </div>
+
+      <div class="device-card" onclick="useKettle(event)">
+        <div class="dev-header"><span class="dev-emoji">🫖</span><span class="dev-badge">КЛІК</span></div>
+        <div class="dev-title">Туристичний пальник</div>
+        <div class="dev-desc">Зварити чай (+14% 🔥, -4% 🥫)</div>
+      </div>
+
+      <div class="device-card" onclick="petCat(event)">
+        <div class="dev-header"><span class="dev-emoji">🐈</span><span class="dev-badge">КІТ</span></div>
+        <div class="dev-title">Погладити Батона</div>
+        <div class="dev-desc">Муркоче (+12% 🧠, +4% 🔥)</div>
+      </div>
+
+      <div class="device-card" onclick="eatSnack(event)">
+        <div class="dev-header"><span class="dev-emoji">🥪</span><span class="dev-badge">ЇЖА</span></div>
+        <div class="dev-title">Бутерброди з сиром</div>
+        <div class="dev-desc">Перекус (+10% 🧠, -6% 🥫)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 2: ПІД'ЇЗД ТА СУСІДИ -->
+  <div id="tab-neighbors" class="tab-content">
+    <div class="npc-card">
+      <div class="npc-sprite sprite-tolya"></div>
+      <div class="npc-info">
+        <div class="npc-name">Дядько Толя (Електрик)</div>
+        <div class="npc-role">Може перекинути фазу або підзарядити станцію</div>
+        <button class="npc-btn" onclick="interactNPC('tolya', event)">⚡ Попросити підзарядку (3 🕯️ → +35% 🔋)</button>
+      </div>
+    </div>
+
+    <div class="npc-card">
+      <div class="npc-sprite sprite-galya"></div>
+      <div class="npc-info">
+        <div class="npc-name">Баба Галя (1-й поверх)</div>
+        <div class="npc-role">Знає графіки і пече гарячі пиріжки</div>
+        <button class="npc-btn" onclick="interactNPC('galya', event)">🥟 Взяти пиріжків (2 🕯️ → +35% 🥫 +15% 🔥)</button>
+      </div>
+    </div>
+
+    <div class="npc-card">
+      <div class="npc-sprite sprite-artur"></div>
+      <div class="npc-info">
+        <div class="npc-name">Сусід Артур (Перфоратор)</div>
+        <div class="npc-role">Шумить, але має запасні батарейки</div>
+        <button class="npc-btn" onclick="interactNPC('artur', event)">🤝 Домовитись про тишу (2 🕯️ → +30% 🧠)</button>
+      </div>
+    </div>
+
+    <div class="npc-card">
+      <div class="npc-sprite sprite-courier"></div>
+      <div class="npc-info">
+        <div class="npc-name">Кур'єр Glovo / Нова Пошта</div>
+        <div class="npc-role">Доставить гарячу піцу пішки на 14-й поверх</div>
+        <button class="npc-btn" onclick="interactNPC('courier', event)">🍕 Замовити доставку (4 🕯️ → +45% 🥫 +25% 🧠)</button>
+      </div>
     </div>
   </div>
 
-  <div class="controls" id="action-controls">
-    <button id="btn-charge" onclick="actionCharge()">⚡ Зарядити все<span class="sub" id="sub-charge">Тільки коли є світло!</span></button>
-    <button onclick="actionHeat()">☕ Гарячий чай<span class="sub">+Тепло | -2% Заряду</span></button>
-    <button onclick="actionCat()">🐈 Погладити Батона<span class="sub">+Нерви | +Тепло</span></button>
-    <button onclick="actionFood()">🥪 Поїсти<span class="sub">+Нерви | -3% Припасів</span></button>
-  </div>
-
-  <div id="start-screen" class="modal">
-    <div class="npc-sprite sprite-game" style="width: 140px; height: 140px; background-size: 1100px auto; background-position: -12px -54px; margin-bottom: 16px;"></div>
-    <h2>🔦 ВИЖИТИ В БЛЕКАУТ</h2>
-    <p>Допоможи звичайному українцю протриматися 30 днів суворої зими без світла, води та опалення. Керуй ресурсами, купуй апгрейди та знаходь спільну мову з сусідами!</p>
-    <button class="btn-primary" onclick="startGame()">ПОЧАТИ ВИЖИВАННЯ</button>
-  </div>
-
-  <div id="shop-screen" class="modal hidden">
-    <h2>🏬 Магазин незламності</h2>
-    <p>Апгрейди діють постійно і значно полегшують виживання!</p>
-    <div class="shop-grid">
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">📶 Оптоволокно (GPON) [15 🕯️]</div>
-          <div class="shop-item-desc">Нерви падають на 30% повільніше через робочий інтернет.</div>
-        </div>
-        <button id="buy-gpon" class="btn-buy" onclick="buyItem('gpon', 15)">Купити</button>
-      </div>
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">🧸 Кігурумі та носки [10 🕯️]</div>
-          <div class="shop-item-desc">Утеплення! Тепло падає на 25% повільніше.</div>
-        </div>
-        <button id="buy-kigu" class="btn-buy" onclick="buyItem('kigu', 10)">Купити</button>
-      </div>
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">🕯️ Гірлянда «Роса» [8 🕯️]</div>
-          <div class="shop-item-desc">+15% до нервів під час кожного відпочинку.</div>
-        </div>
-        <button id="buy-decor" class="btn-buy" onclick="buyItem('decor', 8)">Купити</button>
-      </div>
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">🔋 Додатковий павербанк [20 🕯️]</div>
-          <div class="shop-item-desc">Збільшує максимум Заряду до 130%.</div>
-        </div>
-        <button id="buy-powerbank" class="btn-buy" onclick="buyItem('powerbank', 20)">Купити</button>
-      </div>
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">🥫 Запас консервів [12 🕯️]</div>
-          <div class="shop-item-desc">Припаси падають на 25% повільніше.</div>
-        </div>
-        <button id="buy-food" class="btn-buy" onclick="buyItem('food', 12)">Купити</button>
-      </div>
+  <!-- ВКЛАДКА 3: МІНІ-ІГРИ (ЗАРОБІТОК СВІЧОК) -->
+  <div id="tab-games" class="tab-content">
+    <div class="minigame-box">
+      <div class="mg-title">⚡ Клікер: Динамо-машина</div>
+      <div class="mg-desc">Крути ручку генератора! Кожні 15 кліків дають +2 Свічки 🕯️ та +5% Заряду 🔋</div>
+      <button class="tap-btn" onclick="tapDynamo(event)">
+        <span>КРУТИ!</span>
+        <span style="font-size:12px; margin-top:4px;" id="dynamo-progress">0 / 15</span>
+      </button>
     </div>
-    <button class="btn-secondary" onclick="toggleShop(false)">Назад до гри</button>
+
+    <div class="minigame-box">
+      <div class="mg-title">📡 Зловити зв'язок біля вікна</div>
+      <div class="mg-desc">Натисни, коли індикатор стане зеленим, щоб завантажити меми (+3 🕯️ та +15% 🧠)</div>
+      <div style="font-size: 28px; margin: 8px 0;" id="signal-bar">📶 🔴 Пошук мережі...</div>
+      <button class="npc-btn" style="background:#1f6feb; padding:12px;" onclick="catchSignal(event)">ЗЛОВИТИ 4G!</button>
+    </div>
   </div>
 
-  <div id="gameover-screen" class="modal hidden">
-    <h2 id="go-title">💀 ТИ НЕ ВИЖИВ</h2>
-    <p id="go-reason">Причина програшу з'явиться тут</p>
-    <div id="go-sprite" class="npc-sprite sprite-artur" style="width: 110px; height: 110px;"></div>
-    <p style="font-weight:bold; font-size:18px; color:#fff;">Мій результат: <span id="final-days">0</span> днів блекауту!</p>
-    <p id="final-rank" style="color: #f1e05a; font-weight: bold; margin-bottom: 12px;"></p>
-    
-    <button id="btn-revive" class="btn-ad" onclick="watchAdRevive()">📺 ВИКЛИКАТИ ЕЛЕКТРИКА ЗА РЕКЛАМУ (+50% до всього)</button>
-    <button class="btn-primary" style="background: #1f6feb;" onclick="shareResult()">📤 Поділитися результатом</button>
-    <button class="btn-secondary" onclick="startGame()">Спробувати знову</button>
+  <!-- ВКЛАДКА 4: МАГАЗИН АПГРЕЙДІВ -->
+  <div id="tab-shop" class="tab-content">
+    <div class="shop-card">
+      <div>
+        <div class="dev-title">📶 Оптоволокно (GPON)</div>
+        <div class="dev-desc">Інтернет без світла! Нерви падають на 40% повільніше</div>
+      </div>
+      <button class="shop-btn" id="up-gpon" onclick="buyUpgrade('gpon', 12)">12 🕯️</button>
+    </div>
+
+    <div class="shop-card">
+      <div>
+        <div class="dev-title">🧸 Термобілизна + Плед</div>
+        <div class="dev-desc">Тепло зберігається на 40% довше</div>
+      </div>
+      <button class="shop-btn" id="up-warm" onclick="buyUpgrade('warm', 10)">10 🕯️</button>
+    </div>
+
+    <div class="shop-card">
+      <div>
+        <div class="dev-title">🔋 Додатковий павербанк</div>
+        <div class="dev-desc">Заряд станції витрачається на 35% повільніше</div>
+      </div>
+      <button class="shop-btn" id="up-bat" onclick="buyUpgrade('bat', 15)">15 🕯️</button>
+    </div>
+
+    <div class="shop-card">
+      <div>
+        <div class="dev-title">🐈 Преміум-корм для Батона</div>
+        <div class="dev-desc">Кіт гріє та заспокоює вдвічі сильніше</div>
+      </div>
+      <button class="shop-btn" id="up-cat" onclick="buyUpgrade('cat', 8)">8 🕯️</button>
+    </div>
+
+    <div class="shop-card">
+      <div>
+        <div class="dev-title">🕯️ Гірлянда «Роса» на всю кімнату</div>
+        <div class="dev-desc">+2 Свічки щодня автоматично</div>
+      </div>
+      <button class="shop-btn" id="up-garland" onclick="buyUpgrade('garland', 14)">14 🕯️</button>
+    </div>
   </div>
 
-  <div class="banner-space">
-    <span>[Тут буде банерна реклама (наприклад Monetag / Adsgram)]</span>
+  <!-- Нижня панель навігації -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('room', this)"><span class="nav-icon">🏠</span><span>Кімната</span></div>
+    <div class="nav-item" onclick="switchTab('neighbors', this)"><span class="nav-icon">🚪</span><span>Сусіди</span></div>
+    <div class="nav-item" onclick="switchTab('games', this)"><span class="nav-icon">🎮</span><span>Підзарядка</span></div>
+    <div class="nav-item" onclick="switchTab('shop', this)"><span class="nav-icon">🛒</span><span>Магазин</span></div>
   </div>
+
+  <!-- Модальне вікно старту -->
+  <div id="start-modal" class="modal">
+    <div style="font-size:56px; margin-bottom:10px;">🔦</div>
+    <h2 style="color:#f1e05a; margin-bottom:8px;">ВИЖИТИ В БЛЕКАУТ 2.0</h2>
+    <p style="font-size:14px; color:#c9d1d9; line-height:1.4; margin-bottom:16px;">
+      Керуй приладами у кімнаті, крути динамо-машину, торгуй із сусідами та купуй апгрейди. Протримайся 30 днів до весни!
+    </p>
+    <button class="btn-big" onclick="startGame()">ПОЧАТИ ГРУ</button>
+  </div>
+
+  <!-- Модальне вікно фіналу -->
+  <div id="end-modal" class="modal hidden">
+    <h2 id="end-title" style="color:#f1e05a; margin-bottom:8px;">ГРА ЗАКІНЧЕНА</h2>
+    <p id="end-reason" style="font-size:14px; color:#c9d1d9; margin-bottom:12px;"></p>
+    <div style="font-size:18px; font-weight:800; margin-bottom:12px;">Протримався: <span id="end-days" style="color:#58a6ff;">1</span> дн.</div>
+    <button id="btn-ad-revive" class="btn-big btn-ad" onclick="reviveWithAd()">📺 ВИКЛИКАТИ ГЕНЕРАТОР ЗА РЕКЛАМУ (+60%)</button>
+    <button class="btn-big" style="background:#1f6feb;" onclick="shareScore()">📤 Поділитися рекордом</button>
+    <button class="btn-big" style="background:#30363d;" onclick="startGame()">Грати знову</button>
+  </div>
+
+  <div class="ad-banner">Рекламний блок (Monetag / Adsgram)</div>
 </div>
 
 <script>
-  let power = 80, heat = 80, nerves = 80, food = 80;
-  let maxPower = 100;
-  let hours = 8, days = 1;
-  let candles = 10;
+  let power = 85, heat = 85, nerves = 85, food = 85;
+  let days = 1, hours = 8, candles = 15;
   let lightOn = false;
-  let gameLoop = null;
-  let adUsed = false;
-  let currentDecision = null;
+  let routerOn = false, heaterOn = false;
+  let dynamoClicks = 0, signalGreen = false;
+  let adReviveUsed = false;
+  let timer = null, signalTimer = null;
 
-  let upgrades = { gpon: false, kigu: false, decor: false, powerbank: false, food: false };
+  let upgrades = { gpon: false, warm: false, bat: false, cat: false, garland: false };
 
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  function playSound(type) {
-    try {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      if (type === 'click') {
-        osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.1);
-      } else if (type === 'charge') {
-        osc.frequency.setValueAtTime(200, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.5);
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.5);
-      } else if (type === 'fail') {
-        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-        osc.frequency.linearRampToValueAtTime(50, audioCtx.currentTime + 0.8);
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.8);
-      }
-    } catch(e){}
+  function switchTab(tabId, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    el.classList.add('active');
   }
 
-  const decisions = [
-    {
-      npc: "sprite-tolya",
-      title: "Дядько Толя (ОСББ)",
-      text: "«Тут фазу вибило на третьому поверсі... Треба скинутися на ремонт по 100 грн, або будемо без запасної лінії ще добу». Скинешся?",
-      btnA: "Здати 1 Свічку (-1 Свічка)",
-      btnB: "Відмовитись (Нерви -15)",
-      effectA: () => { if(candles >= 1) { candles--; nerves += 5; } else { nerves -= 15; } },
-      effectB: () => { nerves -= 15; }
-    },
-    {
-      npc: "sprite-artur",
-      title: "Сусід Артур",
-      text: "«Сусіде, у мене інвертор сів, а мені треба терміново докрутити полицю. Дай станцію на 15 хв, я в боргу не залишусь!»",
-      btnA: "Дати заряд (-20% Заряду)",
-      btnB: "Відмовити (-10% Нервів Артура)",
-      effectA: () => { power -= 20; candles += 3; },
-      effectB: () => { nerves -= 10; }
-    },
-    {
-      npc: "sprite-galya",
-      title: "Баба Галя",
-      text: "«Сину, допоможи мені радіо налаштувати на новини, а то темно і нічого не чую. Я тобі пиріжків гарячих дам!»",
-      btnA: "Допомогти (-5% Заряду, +15% Їжі)",
-      btnB: "Нема часу (-5% Нервів)",
-      effectA: () => { power -= 5; food += 15; playSound('click'); },
-      effectB: () => { nerves -= 5; }
-    },
-    {
-      npc: "sprite-cat",
-      title: "Кіт Батон",
-      text: "Мяу! Батон вимагає велику порцію вологого корму в темряві, або він почне гризти проводи від станції.",
-      btnA: "Дати подвійну порцію (-10% Їжі)",
-      btnB: "Ігнорувати (Кіт скине свічку!)",
-      effectA: () => { food -= 10; nerves += 5; },
-      effectB: () => { if(candles > 0) candles--; nerves -= 10; }
-    },
-    {
-      npc: "sprite-courier",
-      title: "Кур'єр Glovo",
-      text: "«Доставка на 14-й поверх без ліфта! Світла немає, ледве доповз. Може, накинеш чайових, друже?»",
-      btnA: "Дати 1 Свічку (+15% Їжі)",
-      btnB: "Тільки 'дякую' (-10% Нервів)",
-      effectA: () => { if(candles >=1) { candles--; food += 15; } else { nerves -= 10; } },
-      effectB: () => { nerves -= 10; }
-    }
-  ];
+  function spawnFloat(e, text, color) {
+    const el = document.createElement('div');
+    el.className = 'float-text';
+    el.innerText = text;
+    el.style.color = color;
+    const x = e && e.clientX ? e.clientX : 200;
+    const y = e && e.clientY ? e.clientY : 350;
+    el.style.left = (x - 20) + 'px';
+    el.style.top = (y - 20) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+
+  function setNews(icon, text) {
+    document.getElementById('news-icon').innerText = icon;
+    document.getElementById('news-text').innerText = text;
+  }
 
   function startGame() {
-    power = 80; heat = 80; nerves = 80; food = 80;
-    maxPower = upgrades.powerbank ? 130 : 100;
-    hours = 8; days = 1; lightOn = false; adUsed = false;
-    currentDecision = null;
-    
-    document.getElementById('start-screen').classList.add('hidden');
-    document.getElementById('gameover-screen').classList.add('hidden');
-    document.getElementById('shop-screen').classList.add('hidden');
-    document.getElementById('action-controls').style.display = 'grid';
-    document.getElementById('decision-container').style.display = 'none';
-    
+    power = 85; heat = 85; nerves = 85; food = 85;
+    days = 1; hours = 8; candles = 15;
+    lightOn = false; routerOn = false; heaterOn = false; adReviveUsed = false;
+    document.getElementById('start-modal').classList.add('hidden');
+    document.getElementById('end-modal').classList.add('hidden');
+    document.getElementById('btn-ad-revive').classList.remove('hidden');
+    updateDevicesUI();
     updateLightUI();
-    updateUI();
-    clearInterval(gameLoop);
-    gameLoop = setInterval(tick, 1000);
-    playSound('click');
+    updateStatsUI();
+
+    clearInterval(timer);
+    // Комфортний темп: 1 ігрова година = 2.2 секунди
+    timer = setInterval(gameTick, 2200);
+
+    clearInterval(signalTimer);
+    signalTimer = setInterval(() => {
+      signalGreen = Math.random() < 0.38;
+      document.getElementById('signal-bar').innerText = signalGreen ? "📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!" : "📶 🔴 Слабкий сигнал...";
+    }, 1100);
   }
 
-  function tick() {
-    hours += 1;
+  function gameTick() {
+    hours++;
     if (hours >= 24) {
       hours = 0;
       days++;
-      candles += 1 + Math.floor(days * 0.1);
+      candles += upgrades.garland ? 4 : 2;
+      setNews("🌅", `Настав День ${days}! Отримано свічки за виживання.`);
     }
 
-    let difficulty = 1 + (days * 0.05);
+    // Плавне, збалансоване зниження показників
+    let powerDelta = lightOn ? 4.5 : -0.9;
+    if (routerOn) powerDelta -= 0.7;
+    if (heaterOn) powerDelta -= 1.2;
+    if (upgrades.bat && powerDelta < 0) powerDelta *= 0.65;
 
-    let lossPower = lightOn ? -3 : (2 * difficulty);
-    let lossHeat = (upgrades.kigu ? 1.5 : 2.5) * difficulty;
-    let lossNerves = (upgrades.gpon ? 1.2 : 2) * difficulty;
-    let lossFood = (upgrades.food ? 1.3 : 1.8) * difficulty;
+    let heatDelta = lightOn ? 0.5 : -0.9;
+    if (heaterOn) heatDelta += 2.2;
+    if (upgrades.warm && heatDelta < 0) heatDelta *= 0.6;
 
-    if (lightOn) {
-      power += 4;
-      heat += 0.8;
-    } else {
-      power -= lossPower;
-      heat -= lossHeat;
-    }
-    nerves -= lossNerves;
-    food -= lossFood;
+    let nervesDelta = routerOn ? 0.8 : -0.8;
+    if (upgrades.gpon && nervesDelta < 0) nervesDelta *= 0.6;
 
-    if (hours === 4 || hours === 12 || hours === 20) {
-      if (Math.random() > 0.4) {
-        lightOn = !lightOn;
-        updateLightUI();
-        if (lightOn) triggerInstantEvent("СВІТЛО Є!", "ДТЕК увімкнув живлення! Швидко тисни «Зарядити все»!", "sprite-station");
-        else triggerInstantEvent("ЗНИКЛО СВІТЛО", "Світло вимкнули за графіком (або ні). Переходимо на автономку.", "sprite-station");
-      }
-    }
+    let foodDelta = -0.7;
 
-    if (hours % 6 === 0 && Math.random() < 0.6 && !currentDecision) {
-      triggerDecision();
+    power += powerDelta;
+    heat += heatDelta;
+    nerves += nervesDelta;
+    food += foodDelta;
+
+    // Випадкові події кожні 5 ігрових годин
+    if (hours % 5 === 0) {
+      triggerRandomEvent();
     }
 
-    clampStats();
-    updateUI();
-    checkGameOver();
+    clampAndCheck();
+    updateStatsUI();
   }
 
-  function clampStats() {
-    power = Math.max(0, Math.min(maxPower, power));
+  function triggerRandomEvent() {
+    const r = Math.random();
+    if (!lightOn && r < 0.35) {
+      lightOn = true;
+      updateLightUI();
+      setNews("💡", "ДАЛИ СВІТЛО! Швидко тисни на Зарядну станцію у кімнаті!");
+    } else if (lightOn && r < 0.45) {
+      lightOn = false;
+      updateLightUI();
+      setNews("⚫", "Світло знову вимкнули! Перевіряй, чи не ввімкнено зайві прилади.");
+    } else if (r < 0.65) {
+      nerves -= 6;
+      const box = document.getElementById('game-container');
+      box.classList.add('shake');
+      setTimeout(() => box.classList.remove('shake'), 350);
+      setNews("📢", "Сусід Артур увімкнув перфоратор! (-6% Нервів)");
+    } else if (r < 0.82) {
+      candles += 2;
+      setNews("🔋", "Знайшов у куртці забуту запальничку та 2 свічки! (+2 🕯️)");
+    } else {
+      heat += 5; nerves += 5;
+      setNews("🐈", "Кіт Батон заліз під ковдру і зігрів ноги (+5% 🔥, +5% 🧠)");
+    }
+  }
+
+  function updateLightUI() {
+    const banner = document.getElementById('power-banner');
+    const container = document.getElementById('game-container');
+    const stCard = document.getElementById('dev-station');
+    const stBadge = document.getElementById('badge-station');
+
+    if (lightOn) {
+      banner.innerText = "🟢 СВІТЛО Є! ЗАРЯДЖАЙ СТАНЦІЮ!";
+      banner.className = "power-banner power-on";
+      container.classList.remove('dark-mode');
+      stCard.classList.add('ready-charge');
+      stBadge.innerText = "ЗАРЯДКА!";
+    } else {
+      banner.innerText = "⚫ СВІТЛА НЕМАЄ • АВТОНОМНИЙ РЕЖИМ";
+      banner.className = "power-banner power-off";
+      container.classList.add('dark-mode');
+      stCard.classList.remove('ready-charge');
+      stBadge.innerText = "ОЧІКУЄ";
+    }
+  }
+
+  function updateDevicesUI() {
+    const rCard = document.getElementById('dev-router');
+    const rBadge = document.getElementById('badge-router');
+    rCard.classList.toggle('active-dev', routerOn);
+    rBadge.innerText = routerOn ? "УВІМК" : "ВИМК";
+
+    const hCard = document.getElementById('dev-heater');
+    const hBadge = document.getElementById('badge-heater');
+    hCard.classList.toggle('active-dev', heaterOn);
+    hBadge.innerText = heaterOn ? "УВІМК" : "ВИМК";
+  }
+
+  // Дії в кімнаті
+  function clickStation(e) {
+    if (lightOn) {
+      power += 18;
+      spawnFloat(e, "+18% 🔋", "#58a6ff");
+      setNews("⚡", "Станція гуде на повну потужність!");
+    } else {
+      spawnFloat(e, "Нема світла!", "#ff7b72");
+      setNews("🔌", "В розетці пусто. Покрути динамо-машину у вкладці «Підзарядка»!");
+    }
+    clampAndCheck(); updateStatsUI();
+  }
+
+  function toggleDevice(dev, e) {
+    if (dev === 'router') {
+      routerOn = !routerOn;
+      spawnFloat(e, routerOn ? "Wi-Fi УВІМК" : "Wi-Fi ВИМК", "#a371f7");
+    } else if (dev === 'heater') {
+      heaterOn = !heaterOn;
+      spawnFloat(e, heaterOn ? "Обігрів УВІМК" : "Обігрів ВИМК", "#f85149");
+    }
+    updateDevicesUI();
+  }
+
+  function useKettle(e) {
+    if (food >= 4) {
+      food -= 4; heat += 14;
+      spawnFloat(e, "+14% 🔥", "#f85149");
+      setNews("☕", "Гарячий чай з лимоном зігрів квартиру!");
+    } else {
+      spawnFloat(e, "Мало припасів!", "#ff7b72");
+    }
+    clampAndCheck(); updateStatsUI();
+  }
+
+  function petCat(e) {
+    const mult = upgrades.cat ? 1.8 : 1;
+    nerves += Math.round(12 * mult);
+    heat += Math.round(4 * mult);
+    spawnFloat(e, `+${Math.round(12*mult)}% 🧠`, "#a371f7");
+    setNews("🐈", "Батон голосно муркоче і лікує стрес.");
+    clampAndCheck(); updateStatsUI();
+  }
+
+  function eatSnack(e) {
+    if (food >= 6) {
+      food -= 6; nerves += 10;
+      spawnFloat(e, "+10% 🧠", "#d29922");
+      setNews("🥪", "Смачний бутерброд при світлі ліхтарика.");
+    } else {
+      spawnFloat(e, "Холодильник пустий!", "#ff7b72");
+    }
+    clampAndCheck(); updateStatsUI();
+  }
+
+  // Сусіди
+  function interactNPC(who, e) {
+    if (who === 'tolya' && candles >= 3) {
+      candles -= 3; power += 35;
+      spawnFloat(e, "+35% 🔋", "#58a6ff");
+      setNews("👷‍♂️", "Дядько Толя підкинув кабель від щитової!");
+    } else if (who === 'galya' && candles >= 2) {
+      candles -= 2; food += 35; heat += 15;
+      spawnFloat(e, "+35% 🥫", "#d29922");
+      setNews("👵", "Баба Галя пригостила гарячими пиріжками з картоплею!");
+    } else if (who === 'artur' && candles >= 2) {
+      candles -= 2; nerves += 30;
+      spawnFloat(e, "+30% 🧠", "#a371f7");
+      setNews("🤝", "Артур пообіцяв сьогодні більше не свердлити.");
+    } else if (who === 'courier' && candles >= 4) {
+      candles -= 4; food += 45; nerves += 25;
+      spawnFloat(e, "+45% 🥫 +25% 🧠", "#56d364");
+      setNews("📦", "Кур'єр дійшов на 14-й поверх! Свято живота!");
+    } else {
+      spawnFloat(e, "Немає свічок 🕯️!", "#ff7b72");
+      setNews("🕯️", "Не вистачає свічок. Зароби їх у вкладці «Підзарядка»!");
+    }
+    clampAndCheck(); updateStatsUI();
+  }
+
+  // Міні-ігри
+  function tapDynamo(e) {
+    dynamoClicks++;
+    if (dynamoClicks >= 15) {
+      dynamoClicks = 0;
+      candles += 2;
+      power += 5;
+      spawnFloat(e, "+2 🕯️ +5% 🔋", "#f1e05a");
+      setNews("⚡", "Нагенерував трохи енергії та свічок!");
+    }
+    document.getElementById('dynamo-progress').innerText = `${dynamoClicks} / 15`;
+    clampAndCheck(); updateStatsUI();
+  }
+
+  function catchSignal(e) {
+    if (signalGreen) {
+      candles += 3;
+      nerves += 15;
+      signalGreen = false;
+      document.getElementById('signal-bar').innerText = "📶 ✅ Мемчики завантажено!";
+      spawnFloat(e, "+3 🕯️ +15% 🧠", "#56d364");
+    } else {
+      nerves -= 3;
+      spawnFloat(e, "Мимо! -3% 🧠", "#ff7b72");
+    }
+    clampAndCheck(); updateStatsUI();
+  }
+
+  // Магазин
+  function buyUpgrade(id, cost) {
+    if (upgrades[id]) return;
+    if (candles >= cost) {
+      candles -= cost;
+      upgrades[id] = true;
+      const btn = document.getElementById('up-' + id);
+      btn.innerText = "КУПЛЕНО";
+      btn.classList.add('owned');
+      setNews("🛒", "Апгрейд встановлено! Виживати стало легше.");
+      updateStatsUI();
+    } else {
+      setNews("🕯️", "Недостатньо свічок для покупки!");
+    }
+  }
+
+  function clampAndCheck() {
+    power = Math.max(0, Math.min(100, power));
     heat = Math.max(0, Math.min(100, heat));
     nerves = Math.max(0, Math.min(100, nerves));
     food = Math.max(0, Math.min(100, food));
+
+    if (days >= 30) {
+      finishGame(true, "Прийшла весна! Світло більше не вимикають. Ти пройшов блекаут!");
+      return;
+    }
+
+    let failReason = "";
+    if (power <= 0) failReason = "Зарядна станція сіла в нуль. Ти залишився без світла і зв'язку.";
+    else if (heat <= 0) failReason = "У квартирі стало надто холодно. Ти замерз.";
+    else if (nerves <= 0) failReason = "Нерви не витримали темряви та сусідського перфоратора!";
+    else if (food <= 0) failReason = "Закінчилися всі припаси їжі та води.";
+
+    if (failReason) finishGame(false, failReason);
   }
 
-  function updateUI() {
+  function updateStatsUI() {
     document.getElementById('days').innerText = days;
     document.getElementById('hours').innerText = hours < 10 ? "0" + hours : hours;
     document.getElementById('candles').innerText = candles;
 
-    document.getElementById('val-power').innerText = Math.round(power) + "/" + maxPower + "%";
+    document.getElementById('val-power').innerText = Math.round(power) + "%";
     document.getElementById('val-heat').innerText = Math.round(heat) + "%";
     document.getElementById('val-nerves').innerText = Math.round(nerves) + "%";
     document.getElementById('val-food').innerText = Math.round(food) + "%";
 
-    document.getElementById('bar-power').style.width = ((power / maxPower) * 100) + "%";
+    document.getElementById('bar-power').style.width = power + "%";
     document.getElementById('bar-heat').style.width = heat + "%";
     document.getElementById('bar-nerves').style.width = nerves + "%";
     document.getElementById('bar-food').style.width = food + "%";
   }
 
-  function updateLightUI() {
-    const badge = document.getElementById('power-badge');
-    const btn = document.getElementById('btn-charge');
-    if (lightOn) {
-      badge.innerText = "🟢 СВІТЛО Є! ЗАРЯДЖАЙ!";
-      badge.className = "power-status status-on";
-      btn.classList.add('active-light');
-      playSound('charge');
-    } else {
-      badge.innerText = "⚫ СВІТЛА НЕМАЄ";
-      badge.className = "power-status status-off";
-      btn.classList.remove('active-light');
-    }
+  function finishGame(win, reason) {
+    clearInterval(timer);
+    clearInterval(signalTimer);
+    document.getElementById('end-title').innerText = win ? "🎉 ПЕРЕМОГА!" : "💀 БЛЕКАУТ ПЕРЕМІГ";
+    document.getElementById('end-reason').innerText = reason;
+    document.getElementById('end-days').innerText = days;
+    if (adReviveUsed || win) document.getElementById('btn-ad-revive').classList.add('hidden');
+    document.getElementById('end-modal').classList.remove('hidden');
   }
 
-  function triggerInstantEvent(title, text, sprite) {
-    document.getElementById('event-title').innerText = title;
-    document.getElementById('event-text').innerText = text;
-    const spriteEl = document.getElementById('event-sprite');
-    spriteEl.className = "npc-sprite " + sprite;
+  function reviveWithAd() {
+    // Сюди вставляється код рекламної мережі (Monetag / Adsgram)
+    alert("Показ 15-сек реклами... Після підключення рекламної мережі тут нараховуватиметься дохід!");
+    adReviveUsed = true;
+    power = 65; heat = 65; nerves = 65; food = 65;
+    document.getElementById('end-modal').classList.add('hidden');
+    updateStatsUI();
+    timer = setInterval(gameTick, 2200);
   }
 
-  function triggerDecision() {
-    currentDecision = decisions[Math.floor(Math.random() * decisions.length)];
-    
-    document.getElementById('event-title').innerText = currentDecision.title;
-    document.getElementById('event-text').innerText = currentDecision.text;
-    
-    const spriteEl = document.getElementById('event-sprite');
-    spriteEl.className = "npc-sprite " + currentDecision.npc;
-
-    document.getElementById('action-controls').style.display = 'none';
-    document.getElementById('decision-container').style.display = 'flex';
-
-    document.getElementById('btn-choice-a').innerText = currentDecision.btnA;
-    document.getElementById('btn-choice-b').innerText = currentDecision.btnB;
-  }
-
-  function makeChoice(choice) {
-    if (!currentDecision) return;
-    playSound('click');
-
-    if (choice === 'A') {
-      currentDecision.effectA();
-    } else {
-      currentDecision.effectB();
-    }
-
-    currentDecision = null;
-    document.getElementById('action-controls').style.display = 'grid';
-    document.getElementById('decision-container').style.display = 'none';
-    
-    triggerInstantEvent("РІШЕННЯ ПРИЙНЯТО", "Час іде далі, борись за виживання!", "sprite-game");
-    clampStats();
-    updateUI();
-  }
-
-  function actionCharge() {
-    if (lightOn) {
-      power += 25;
-      triggerInstantEvent("ЗАРЯДКА ПОВНА", "Встиг зарядити станцію та павербанки на максимум!", "sprite-station");
-    } else {
-      nerves -= 5;
-      triggerInstantEvent("ПОМИЛКА", "Ти тицяєш шнур в розетку, але генератор ОСББ спить. Мінус нерви.", "sprite-station");
-    }
-    playSound('click'); clampStats(); updateUI();
-  }
-
-  function actionHeat() {
-    if (power >= 5) {
-      power -= 5;
-      heat += upgrades.decor ? 22 : 15;
-      triggerInstantEvent("ГАРЯЧИЙ ЧАЙ", "Термос виручає! Тіло і душа трохи зігрілися.", "sprite-game");
-    } else {
-      triggerInstantEvent("БРАК ЗАРЯДУ", "Немає електрики, щоб закип'ятити воду!", "sprite-station");
-    }
-    playSound('click'); clampStats(); updateUI();
-  }
-
-  function actionCat() {
-    nerves += upgrades.decor ? 20 : 15;
-    heat += 5;
-    triggerInstantEvent("КІТ БАТОН", "Кіт муркоче, даруючи пасивне тепло. Здається, жити можна.", "sprite-cat");
-    playSound('click'); clampStats(); updateUI();
-  }
-
-  function actionFood() {
-    if (food >= 50) {
-      food -= 8;
-      nerves += 10;
-      triggerInstantEvent("КУЛІНАРІЯ", "Нормально перекусив. Життя набуває нових барв.", "sprite-galya");
-    } else if (food > 0) {
-      food -= 4;
-      nerves += 5;
-      triggerInstantEvent("ПЕРЕКУС", "З'їв щось нашвидкуруч. Трохи підкріпився.", "sprite-game");
-    } else {
-      triggerInstantEvent("ГОЛОД", "Комори пусті, терміново потрібна вилазка в магазин!", "sprite-courier");
-    }
-    playSound('click'); clampStats(); updateUI();
-  }
-
-  function toggleShop(show) {
-    playSound('click');
-    document.getElementById('shop-screen').classList.toggle('hidden', !show);
-  }
-
-  function buyItem(item, cost) {
-    if (candles >= cost && !upgrades[item]) {
-      candles -= cost;
-      upgrades[item] = true;
-      document.getElementById('buy-' + item).innerText = "КУПЛЕНО";
-      document.getElementById('buy-' + item).classList.add('bought');
-      playSound('charge');
-      updateUI();
-      if(item === 'powerbank') { maxPower = 130; power += 30; }
-    } else {
-      alert("Не вистачає свічок 🕯️ або вже куплено!");
-    }
-  }
-
-  function checkGameOver() {
-    let reason = "";
-    let sprite = "sprite-artur";
-
-    if (power <= 0) {
-      reason = "Станція розрядилася. Без зв'язку та світла в повній темряві ти втратив орієнтацію.";
-      sprite = "sprite-station";
-    } else if (heat <= 0) {
-      reason = "Температура в квартирі впала нижче нуля. Ти замерз під п'ятьма ковдрами.";
-      sprite = "sprite-cat";
-    } else if (nerves <= 0) {
-      reason = "Психіка не витримала! Сусід з перфоратором, ДТЕК та новини доконали тебе.";
-      sprite = "sprite-artur";
-    } else if (food <= 0) {
-      reason = "У тебе закінчилися запаси їжі та сил. Вилазка в заметіль закінчилася фіаско.";
-      sprite = "sprite-courier";
-    }
-
-    if (days >= 30) {
-      endGame(true, "ТИ ПЕРЕЖИВ БЛЕКАУТ!", "Прийшла весна, +15°C, графіки скасували. Ти — справжній герой енергетичного фронту!", "sprite-tolya");
-    } else if (reason) {
-      endGame(false, "ГРА ЗАКІНЧЕНА", reason, sprite);
-    }
-  }
-
-  function endGame(isWin, title, reason, sprite) {
-    clearInterval(gameLoop);
-    playSound('fail');
-
-    document.getElementById('go-title').innerText = isWin ? "🎉 ТИ ВИЖИВ!" : "💀 ТИ НЕ ВИЖИВ";
-    document.getElementById('go-reason').innerText = reason;
-    document.getElementById('final-days').innerText = days;
-
-    const rank = days < 5 ? "Турист зі свічкою 🕯️" : days < 15 ? "Свічковий Адепт 🔌" : days < 28 ? "Майстер Енергонезалежності 🔋" : "Незламний Генерал 👑";
-    document.getElementById('final-rank').innerText = "Твоє звання: " + rank;
-
-    const goSprite = document.getElementById('go-sprite');
-    goSprite.className = "npc-sprite " + sprite;
-
-    if (adUsed) document.getElementById('btn-revive').classList.add('hidden');
-    document.getElementById('gameover-screen').classList.remove('hidden');
-  }
-
-  function watchAdRevive() {
-    alert("Завантаження реклами від партнера... [Тут показуватиметься 15-сек. відео, за яке ти отримуватимеш реальний дохід].");
-    
-    adUsed = true;
-    power = Math.round(maxPower * 0.6);
-    heat = 60;
-    nerves = 60;
-    food = 60;
-    
-    document.getElementById('gameover-screen').classList.add('hidden');
-    updateUI();
-    gameLoop = setInterval(tick, 1000);
-    playSound('charge');
-  }
-
-  function shareResult() {
-    const text = `🔦 Я протримався ${days} дн. у грі «ВИЖИТИ В БЛЕКАУТ»! Чи зможеш ти більше? Спробуй тут: https://ravenua-787.github.io/blackout-game/`;
-    navigator.clipboard.writeText(text);
-    alert("Результат скопійовано! Скинь його друзям у Telegram або TikTok, щоб похизуватися!");
+  function shareScore() {
+    const txt = `🔦 Я протримався ${days} дн. у грі «Вижити в Блекаут 2.0»! Спробуй побити мій рекорд: https://ravenua-787.github.io/blackout-game/`;
+    navigator.clipboard.writeText(txt);
+    alert("Текст із посиланням скопійовано!");
   }
 </script>
 </body>
