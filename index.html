@@ -248,7 +248,7 @@
 
     <div class="news-ticker">
       <div class="news-icon" id="news-icon">🎄</div>
-      <div class="news-text" id="news-text">Скоро Різдво! Тримай заряд, грійся та піднімай своє місто в рейтингу.</div>
+      <div class="news-text" id="news-text">Скоро Різдво! Тримай заряд, грійся та піднімай своє місто в онлайн-рейтингу.</div>
     </div>
 
     <div id="tab-room" class="tab-content active">
@@ -377,16 +377,16 @@
   <!-- ЕКРАН 3: ПРОФІЛЬ -->
   <div id="screen-auth" class="screen screen-pad" style="justify-content:center;">
     <h2 style="color:#f1e05a; margin-bottom:6px;">👤 Профіль Виживальника</h2>
-    <p style="font-size:13px; color:#8b949e;">Впиши свій нікнейм для таблиці лідерів:</p>
+    <p style="font-size:13px; color:#8b949e;">Впиши свій нікнейм для онлайн-таблиці лідерів:</p>
     <input type="text" id="username-input" class="input-field" placeholder="Твій нік" maxlength="18">
     <button type="button" class="btn-big" onclick="saveProfile()">✅ ЗБЕРЕГТИ</button>
     <button type="button" class="btn-big" style="background:#21262d;" onclick="goBackScreen()">Назад</button>
   </div>
 
-  <!-- ЕКРАН 4: РЕЙТИНГ -->
+  <!-- ЕКРАН 4: ОНЛАЙН РЕЙТИНГ -->
   <div id="screen-leaderboard" class="screen screen-pad">
     <div style="width:100%;">
-      <h2 style="color:#f1e05a; font-size:20px;">🏆 ЛІДЕРБОРД ВИЖИВАННЯ</h2>
+      <h2 style="color:#f1e05a; font-size:20px;">🏆 ОНЛАЙН ЛІДЕРБОРД</h2>
       <div class="lb-tabs">
         <button type="button" class="lb-tab active" onclick="renderLeaderboard('day', this)">За День</button>
         <button type="button" class="lb-tab" onclick="renderLeaderboard('week', this)">За Тиждень</button>
@@ -411,8 +411,20 @@
 
 <script>
   const ADSGRAM_BLOCK_ID = "62675";
+  const SUPABASE_URL = "https://ttrvrgeafmdywxcfjhjh.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_l2J3FiFpYLXfrVzrMK-OhQ_a4z_ZrDT";
+
   let AdController = null;
   let lastMainScreen = 'screen-start';
+
+  let userProfile = { uid: '', name: '', bestDays: 0 };
+  try {
+    userProfile = JSON.parse(localStorage.getItem('blackout_user')) || { uid: '', name: '', bestDays: 0 };
+    if (!userProfile.uid) {
+      userProfile.uid = 'guest_' + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem('blackout_user', JSON.stringify(userProfile));
+    }
+  } catch (e) {}
 
   function initSDKs() {
     try {
@@ -421,9 +433,12 @@
         tg.ready();
         tg.expand();
         if (tg.setHeaderColor) tg.setHeaderColor('#0d1117');
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user && !userProfile.name) {
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
           const u = tg.initDataUnsafe.user;
-          userProfile.name = u.username ? '@' + u.username : u.first_name;
+          userProfile.uid = 'tg_' + u.id;
+          if (!userProfile.name) {
+            userProfile.name = u.username ? '@' + u.username : u.first_name;
+          }
           localStorage.setItem('blackout_user', JSON.stringify(userProfile));
           updateAuthBtn();
         }
@@ -436,6 +451,78 @@
       }
     } catch (e) {}
   }
+
+  // --- СИНХРОНІЗАЦІЯ ОНЛАЙН-РЕЙТИНГУ З SUPABASE ---
+  async function syncScoreToCloud() {
+    const score = Math.max(userProfile.bestDays, state.days);
+    if (score < 1 || !userProfile.uid) return;
+    const playerName = userProfile.name || ('Виживальник_' + userProfile.uid.slice(-4));
+
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?on_conflict=user_id`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({
+          user_id: userProfile.uid,
+          name: playerName,
+          city: state.city,
+          days: score,
+          updated_at: new Date().toISOString()
+        })
+      });
+    } catch (e) {}
+  }
+
+  async function renderLeaderboard(period, tab) {
+    if (tab) {
+      document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    }
+    const container = document.getElementById('lb-list');
+    container.innerHTML = '<div style="padding:20px; color:#8b949e;">⏳ Завантаження онлайн-рейтингу...</div>';
+
+    const now = Date.now();
+    const msMap = { day: 86400000, week: 604800000, month: 2592000000 };
+    const sinceIso = new Date(now - (msMap[period] || 86400000)).toISOString();
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=user_id,name,city,days&updated_at=gte.${encodeURIComponent(sinceIso)}&order=days.desc&limit=30`, {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      });
+      const rows = await res.json();
+
+      if (!Array.isArray(rows) || rows.length === 0) {
+        container.innerHTML = '<div style="padding:20px; color:#8b949e;">Поки що немає рекордів за цей період. Стань першим!</div>';
+        return;
+      }
+
+      container.innerHTML = rows.map((u, i) => {
+        const isMe = u.user_id === userProfile.uid;
+        const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `#${i + 1}`));
+        return `
+          <div class="lb-row ${isMe ? 'me' : ''}">
+            <div><b>${medal}</b> ${escapeHtml(u.name)} <span style="font-size:11px; color:#8b949e;">(${escapeHtml(u.city)})</span></div>
+            <div style="font-weight:800; color:#f1e05a;">${u.days} дн.</div>
+          </div>
+        `;
+      }).join('');
+    } catch (e) {
+      container.innerHTML = '<div style="padding:20px; color:#ff7b72;">Не вдалося завантажити рейтинг. Перевір інтернет або таблицю в Supabase.</div>';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+  // -----------------------------------------------
 
   function createSnowflakes() {
     const layer = document.getElementById('snow-layer');
@@ -452,7 +539,6 @@
     layer.innerHTML = html;
   }
 
-  // --- MP3 АУДІО-ПЛЕЄР ---
   const bgAudio = document.getElementById('bg-music');
   let musicMuted = localStorage.getItem('blackout_muted') === '1';
 
@@ -463,16 +549,9 @@
   }
 
   function startMusic() {
-    if (!bgAudio || musicMuted) {
-      updateMusicIcons();
-      return;
-    }
+    if (!bgAudio || musicMuted) { updateMusicIcons(); return; }
     bgAudio.volume = 0.45;
-    bgAudio.play().then(() => {
-      updateMusicIcons();
-    }).catch(() => {
-      updateMusicIcons();
-    });
+    bgAudio.play().then(() => updateMusicIcons()).catch(() => updateMusicIcons());
   }
 
   function toggleMusic() {
@@ -491,42 +570,14 @@
 
   document.addEventListener('visibilitychange', () => {
     if (!bgAudio) return;
-    if (document.hidden) {
-      bgAudio.pause();
-    } else if (!musicMuted && lastMainScreen === 'screen-play') {
-      bgAudio.play().catch(() => {});
-    }
+    if (document.hidden) bgAudio.pause();
+    else if (!musicMuted && lastMainScreen === 'screen-play') bgAudio.play().catch(() => {});
   });
-  // -----------------------
 
   let state = { power: 85, heat: 85, nerves: 85, food: 85, days: 1, hours: 8, candles: 15, city: 'Дніпро', upgrades: { gpon: false, warm: false, bat: false, cat: false, garland: false } };
-  let userProfile = { name: '', bestDays: 0 };
-  try { userProfile = JSON.parse(localStorage.getItem('blackout_user')) || { name: '', bestDays: 0 }; } catch (e) {}
-
   let lightOn = false, routerOn = false, heaterOn = false;
   let dynamoClicks = 0, signalGreen = false, adReviveUsed = false;
   let timer = null, signalTimer = null;
-
-  const baseLB = {
-    day: [
-      { name: "Енергетик_Юра", city: "Київ", days: 14 },
-      { name: "Батон_Кіт", city: "Дніпро", days: 11 },
-      { name: "Незламна_Оля", city: "Харків", days: 9 },
-      { name: "Львівський_Бариста", city: "Львів", days: 7 }
-    ],
-    week: [
-      { name: "Володар_EcoFlow", city: "Дніпро", days: 28 },
-      { name: "Дядько_Толя_ОСББ", city: "Київ", days: 24 },
-      { name: "Світло_Буде", city: "Харків", days: 19 },
-      { name: "Павербанк_100к", city: "Львів", days: 16 }
-    ],
-    month: [
-      { name: "Генерал_Блекауту", city: "Харків", days: 30 },
-      { name: "Київський_Привид", city: "Київ", days: 30 },
-      { name: "Дніпро_Сила", city: "Дніпро", days: 29 },
-      { name: "Кава_На_Пальнику", city: "Львів", days: 25 }
-    ]
-  };
 
   function showScreen(id) {
     if (id === 'screen-start' || id === 'screen-play') lastMainScreen = id;
@@ -550,6 +601,7 @@
       if (state.days > userProfile.bestDays) {
         userProfile.bestDays = state.days;
         localStorage.setItem('blackout_user', JSON.stringify(userProfile));
+        syncScoreToCloud();
       }
     } catch (e) {}
   }
@@ -567,6 +619,7 @@
     userProfile.name = v;
     try { localStorage.setItem('blackout_user', JSON.stringify(userProfile)); } catch (e) {}
     updateAuthBtn();
+    syncScoreToCloud();
     goBackScreen();
   }
 
@@ -576,25 +629,7 @@
 
   function openLeaderboard() {
     showScreen('screen-leaderboard');
-    renderLeaderboard('day', document.querySelector('.lb-tab'));
-  }
-
-  function renderLeaderboard(p, tab) {
-    if (tab) {
-      document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-    }
-    const list = [
-      ...baseLB[p],
-      { name: userProfile.name || "Ти (Гість)", city: state.city, days: Math.max(userProfile.bestDays, state.days), isMe: true }
-    ].sort((a, b) => b.days - a.days);
-
-    document.getElementById('lb-list').innerHTML = list.map((u, i) => `
-      <div class="lb-row ${u.isMe ? 'me' : ''}">
-        <div><b>#${i + 1}</b> ${u.name} <span style="font-size:11px; color:#8b949e;">(${u.city})</span></div>
-        <div style="font-weight:800; color:#f1e05a;">${u.days} дн.</div>
-      </div>
-    `).join('');
+    syncScoreToCloud().then(() => renderLeaderboard('day', document.querySelector('.lb-tab')));
   }
 
   function openMenu() {
@@ -614,6 +649,11 @@
       days: 1, hours: 8, candles: c === 'Київ' ? 20 : 15,
       city: c, upgrades: { gpon: false, warm: false, bat: false, cat: false, garland: false }
     };
+    if (userProfile.bestDays < 1) {
+      userProfile.bestDays = 1;
+      try { localStorage.setItem('blackout_user', JSON.stringify(userProfile)); } catch (e) {}
+    }
+    syncScoreToCloud();
     lightOn = false; routerOn = false; heaterOn = false; adReviveUsed = false;
     launchLoop();
   }
@@ -654,7 +694,7 @@
       state.hours = 0;
       state.days++;
       state.candles += state.upgrades.garland ? 4 : 2;
-      setNews("🎄", `Настав День ${state.days} у м. ${state.city}! Отримано свічки.`);
+      setNews("🎄", `Настав День ${state.days} у м. ${state.city}! Рекорд оновлено.`);
     }
 
     let pd = lightOn ? 4.5 : -0.9;
@@ -859,6 +899,7 @@
   function finishGame(win, reason) {
     clearInterval(timer); clearInterval(signalTimer);
     try { localStorage.removeItem('blackout_save'); } catch (e) {}
+    syncScoreToCloud();
     document.getElementById('end-title').innerText = win ? "🎉 ПЕРЕМОГА!" : "💀 БЛЕКАУТ ПЕРЕМІГ";
     document.getElementById('end-reason').innerText = reason;
     document.getElementById('end-days').innerText = state.days;
