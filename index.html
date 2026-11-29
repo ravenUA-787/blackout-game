@@ -3,63 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ВИЖИТИ В БЛЕКАУТ — Різдвяне видання</title>
+<title>ВИЖИТИ В БЛЕКАУТ</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  
-  html, body {
-    width: 100%; height: 100dvh;
-    background: #07090d; color: #f0f6fc;
-    display: flex; justify-content: center; align-items: center;
-    overflow: hidden;
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100dvh;background:#07090d;color:#f0f6fc;display:flex;justify-content:center;align-items:center;overflow:hidden}
+  #game-container{width:100%;max-width:440px;height:100dvh;max-height:860px;background:#121721;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,6px)}
+  #game-container.dark-mode{background:#0b0e14}
+  #game-container.shake{animation:shake .3s}
+  .screen{width:100%;height:100%;display:none;flex-direction:column;justify-content:space-between;overflow-y:auto;position:relative}
+  .screen.active{display:flex}
+  .snow-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .snowflake{position:absolute;top:-15px;color:#fff;opacity:.75;animation:snowFall linear infinite}
+  @keyframes snowFall{0%{transform:translateY(-10px)}100%{transform:translateY(880px)}}
+  .garland-strip{display:flex;justify-content:space-around;width:100%;padding:2px 0 6px;margin-bottom:4px;border-bottom:1px dashed rgba(241,224,90,.25)}
+  .bulb{width:8px;height:8px;border-radius:50%;animation:twinkle 1.4s infinite alternate}
+  .bulb:nth-child(4n+1){background:#ff7b72;box-shadow:0 0 8px #ff7b72}
+  .bulb:nth-child(4n+2){background:#f1e05a;box-shadow:0 0 8px #f1e05a;animation-delay:.35s}
+  .bulb:nth-child(4n+3){background:#56d364;box-shadow:0 0 8px #56d364;animation-delay:.7s}
+  .bulb:nth-child(4n+4){background:#58a6ff;box-shadow:0 0 8px #58a6ff;animation-delay:1.05s}
+  @keyframes twinkle{0%{opacity:.35;transform:scale(.85)}100%{opacity:1;transform:scale(1.15)}}
+  .top-bar{background:#181f2c;padding:8px 10px;border-bottom:1px solid #2b323b;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+  .time-box{font-size:14.5px;font-weight:800;color:#f1e05a}
+  .weather-box{font-size:11px;color:#8b949e}
+  .top-right{display:flex;align-items:center;gap:5px}
+  .candles-badge{background:rgba(241,224,90,.15);border:1px solid #f1e05a;color:#f1e05a;padding:4px 7px;border-radius:10px;font-weight:800;font-size:12.5px}
+  .icon-btn{background:#21262d;border:1px solid #30363d;color:#fff;padding:5px 8px;border-radius:10px;font-size:13.5px;cursor:pointer}
+  .power-banner{text-align:center;padding:5px;font-size:11.5px;font-weight:800;flex-shrink:0}
+  .power-off{background:#3d1418;color:#ff7b72;border-bottom:1px solid #da3633}
+  .power-on{background:#123821;color:#56d364;border-bottom:1px solid #238636}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px 10px;background:#0e131b;border-bottom:1px solid #21262d;flex-shrink:0}
+  .stat-card{background:#161b22;padding:5px 8px;border-radius:8px;border:1px solid #2b323b}
+  .stat-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:3px}
+  .bar-bg{width:100%;height:7px;background:#21262d;border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;transition:width .3s ease}
+  #bar-power{background:#2f81f7}#bar-heat{background:#f85149}#bar-nerves{background:#a371f7}#bar-food{background:#d29922}
+  .news-ticker{background:#1c2331;padding:6px 10px;margin:6px 10px 0;border-radius:8px;border-left:3px solid #f1e05a;display:flex;align-items:center;gap:8px;min-height:44px;flex-shrink:0}
+  .news-icon{font-size:20px}.news-text{font-size:12px;line-height:1.3;color:#e6edf3}
+  .tab-content{flex:1 1 auto;padding:8px 10px;overflow-y:auto;display:none;flex-direction:column;gap:8px;min-height:0}
+  .tab-content.active{display:flex}
+  .device-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .device-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+  .device-card:active{transform:scale(.96)}
+  .device-card.active-dev{border-color:#2f81f7;background:#172336}
+  .device-card.ready-charge{border-color:#238636;background:#132b1e;animation:pulse 1s infinite}
+  .dev-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .dev-emoji{font-size:22px}.dev-badge{font-size:9.5px;padding:2px 5px;border-radius:5px;background:#21262d;color:#8b949e;font-weight:700}
+  .active-dev .dev-badge{background:#1f6feb;color:#fff}
+  .dev-title{font-size:12.5px;font-weight:700;color:#fff}.dev-desc{font-size:10.5px;color:#8b949e;margin-top:2px}
+  .npc-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:8px;display:flex;align-items:center;gap:10px}
+  .npc-sprite{width:58px;height:58px;flex-shrink:0;background-image:url('IMG_7571.jpeg');background-size:500px auto;border-radius:10px;border:1px solid #30363d;background-repeat:no-repeat}
+  .sprite-tolya{background-position:-184px -48px}.sprite-artur{background-position:-341px -48px}.sprite-galya{background-position:-25px -196px}.sprite-courier{background-position:-184px -196px}
+  .npc-info{flex-grow:1}.npc-name{font-size:13px;font-weight:800;color:#f1e05a}.npc-role{font-size:10.5px;color:#8b949e;margin-bottom:4px}
+  .npc-btn{background:#21262d;border:1px solid #30363d;color:#fff;padding:8px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;width:100%}
+  .minigame-box{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:10px;text-align:center}
+  .tap-btn{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,#2f81f7,#1158c7);border:3px solid #79c0ff;color:#fff;font-size:13px;font-weight:900;cursor:pointer;margin:6px auto;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .shop-card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .shop-btn{background:#238636;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer;min-width:68px}
+  .shop-btn.owned{background:#21262d;color:#8b949e}
+  .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#181f2c;border-top:1px solid #2b323b;padding:6px 4px;flex-shrink:0}
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;color:#8b949e;font-size:11px;font-weight:700;padding:6px 2px;cursor:pointer;border-radius:8px}
+  .nav-item.active{color:#f1e05a;background:rgba(241,224,90,.12)}
+  .nav-icon{font-size:17px}
+  .screen-pad{padding:12px 14px;background:radial-gradient(circle at top,#152238 0%,#0b0f17 70%);text-align:center}
+  .hero-art{width:100%;border-radius:14px;border:1px solid rgba(241,224,90,.35);overflow:hidden;margin-bottom:8px;flex-shrink:0}
+  .floating-auth-btn{background:linear-gradient(90deg,#1f6feb,#8957e5);color:#fff;border:1px solid #79c0ff;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer}
+  .city-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin:6px 0}
+  .city-card{background:rgba(22,27,34,.9);border:1px solid #30363d;border-radius:10px;padding:8px;text-align:left;cursor:pointer}
+  .city-card.selected{border-color:#f1e05a;background:rgba(241,224,90,.14)}
+  .city-name{font-size:13px;font-weight:800;color:#fff}.city-bonus{font-size:10px;color:#8b949e;margin-top:2px}
+  .lb-tabs{display:flex;gap:6px;width:100%;margin:10px 0}
+  .lb-tab{flex:1;background:#161b22;border:1px solid #30363d;color:#8b949e;padding:9px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .lb-tab.active{background:#f1e05a;color:#000;border-color:#f1e05a}
+  .lb-list{width:100%;display:flex;flex-direction:column;gap:6px;flex-grow:1;overflow-y:auto;margin-bottom:10px}
+  .lb-row{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .lb-row.me{border-color:#56d364;background:rgba(35,134,54,.15)}
+  .input-field{width:100%;background:#161b22;border:1px solid #30363d;color:#fff;padding:12px;border-radius:10px;font-size:16px;margin:10px 0;outline:none}
+  .btn-big{background:#238636;color:#fff;border:none;padding:14px 16px;border-radius:12px;font-size:15px;font-weight:800;width:100%;margin-top:6px;cursor:pointer}
+  .btn-xmas{background:linear-gradient(90deg,#1b7f37,#2ea043);border:1px solid rgba(241,224,90,.4)}
+  .btn-ad{background:linear-gradient(90deg,#d29922,#f1e05a);color:#000}
+  .hidden{display:none!important}
+  .float-text{position:fixed;font-weight:900;font-size:15px;pointer-events:none;animation:floatUp .9s ease-out forwards;z-index:999;text-shadow:0 2px 4px #000}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  @keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+<div id="game-container" class="dark-mode">
+  <div id="screen-start" class="screen screen-pad active">
+    <div class="snow-layer" id="snow-layer"></div>
+    <div style="width:100%;z-index:10">
+      <div class="garland-strip">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px">
+        <button type="button" class="floating-auth-btn" id="auth-status-btn" onclick="showScreen('screen-auth')">👤 Вхід / Реєстрація</button>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="icon-btn music-toggle" onclick="toggleMusic()">🔇</button>
+          <button type="button" class="icon-btn" style="font-weight:800" onclick="openLeaderboard()">🏆 Топ</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" style="z-index:10">
+      <svg viewBox="0 0 400 155" width="100%" height="145" style="display:block;background:linear-gradient(180deg,#090e1a 0%,#16243b 100%)">
+        <polygon points="338,14 341,23 350,23 343,29 345,38 338,32 331,38 333,29 326,23 335,23" fill="#f1e05a"/>
+        <circle cx="55" cy="22" r="1.5" fill="#fff"/><circle cx="145" cy="16" r="2" fill="#fff"/><circle cx="245" cy="26" r="1.5" fill="#fff"/>
+        <rect x="22" y="55" width="75" height="100" fill="#0d1117" stroke="#21262d"/><rect x="22" y="53" width="75" height="4" rx="2" fill="#e6edf3"/>
+        <rect x="112" y="34" width="98" height="121" fill="#10151d" stroke="#2b323b"/><rect x="112" y="32" width="98" height="4" rx="2" fill="#e6edf3"/>
+        <rect x="224" y="60" width="80" height="95" fill="#0d1117" stroke="#21262d"/><rect x="224" y="58" width="80" height="4" rx="2" fill="#e6edf3"/>
+        <polygon points="348,68 328,96 368,96" fill="#1b7f37"/><polygon points="348,84 323,115 373,115" fill="#238636"/><polygon points="348,100 318,134 378,134" fill="#2ea043"/>
+        <polygon points="348,59 350,64 355,64 351,67 352,72 348,69 344,72 345,67 341,64 346,64" fill="#f1e05a"/>
+        <circle cx="342" cy="90" r="2.2" fill="#ff7b72"/><circle cx="355" cy="105" r="2.2" fill="#f1e05a"/><circle cx="336" cy="122" r="2.2" fill="#58a6ff"/>
+        <rect x="38" y="74" width="14" height="18" fill="#161b22"/><rect x="66" y="74" width="14" height="18" fill="#f1e05a"/>
+        <rect x="130" y="52" width="18" height="22" fill="#58a6ff" opacity=".85"/><rect x="166" y="52" width="18" height="22" fill="#161b22"/>
+        <rect x="130" y="84" width="18" height="22" fill="#161b22"/><rect x="166" y="84" width="18" height="22" fill="#f1e05a"/>
+        <circle cx="175" cy="100" r="4.5" fill="#0d1117"/><polygon points="171,97 179,97 175,89" fill="#da3633"/><circle cx="175" cy="89" r="1.5" fill="#fff"/>
+        <rect x="240" y="78" width="14" height="18" fill="#161b22"/><rect x="268" y="78" width="14" height="18" fill="#56d364" opacity=".7"/>
+        <rect x="0" y="122" width="400" height="33" fill="rgba(13,17,23,.85)"/>
+        <text x="200" y="144" text-anchor="middle" fill="#f1e05a" font-size="18" font-weight="900">🎄 ВИЖИТИ В БЛЕКАУТ 🎄</text>
+      </svg>
+    </div>
+    <div style="width:100%;text-align:left;z-index:10">
+      <div style="font-size:11.5px;font-weight:800;color:#f1e05a;margin-bottom:4px;display:flex;justify-content:space-between">
+        <span>❄️ ОБЕРИ СВОЄ МІСТО:</span><span style="color:#8b949e">Різдвяний сезон</span>
+      </div>
+      <div class="city-grid" id="city-selector">
+        <div class="city-card selected" onclick="selectCity('Дніпро',this)"><div class="city-name">🏭 Дніпро</div><div class="city-bonus">Заряд тримає +15% довше</div></div>
+        <div class="city-card" onclick="selectCity('Київ',this)"><div class="city-name">🏛️ Київ</div><div class="city-bonus">+5 Свічок на старті</div></div>
+        <div class="city-card" onclick="selectCity('Харків',this)"><div class="city-name">🛡️ Харків</div><div class="city-bonus">Нерви -25% втрат (залізні!)</div></div>
+        <div class="city-card" onclick="selectCity('Львів',this)"><div class="city-name">☕ Львів</div><div class="city-bonus">Чай та кава гріють у 2р. краще</div></div>
+      </div>
+    </div>
+    <div style="width:100%;z-index:10">
+      <button type="button" id="btn-continue" class="btn-big hidden" style="background:#1f6feb" onclick="continueSavedGame()">▶️ ПРОДОВЖИТИ ГРУ</button>
+      <button type="button" class="btn-big btn-xmas" onclick="startNewGame()">🎄 ПОЧАТИ РІЗДВЯНЕ ВИЖИВАННЯ</button>
+    </div>
+  </div>
+
+  <div id="screen-play" class="screen">
+    <div class="top-bar">
+      <div>
+        <div class="time-box">День <span id="days">1</span> • <span id="hours">08</span>:00</div>
+        <div class="weather-box" id="weather-txt">📍 Дніпро • -8°C ❄️</div>
+      </div>
+      <div class="top-right">
+        <div class="candles-badge">🕯️ <span id="candles">15</span></div>
+        <button type="button" class="icon-btn music-toggle" onclick="toggleMusic()">🔇</button>
+        <button type="button" class="icon-btn" onclick="openLeaderboard()">🏆</button>
+        <button type="button" class="icon-btn" onclick="openMenu()">☰</button>
+      </div>
+    </div>
+    <div id="power-banner" class="power-banner power-off">⚫ СВІТЛА НЕМАЄ • АВТОНОМНИЙ РЕЖИМ</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-top"><span>🔋 Заряд</span><span id="val-power">85%</span></div><div class="bar-bg"><div id="bar-power" class="bar-fill" style="width:85%"></div></div></div>
+      <div class="stat-card"><div class="stat-top"><span>🔥 Тепло</span><span id="val-heat">85%</span></div><div class="bar-bg"><div id="bar-heat" class="bar-fill" style="width:85%"></div></div></div>
+      <div class="stat-card"><div class="stat-top"><span>🧠 Нерви</span><span id="val-nerves">85%</span></div><div class="bar-bg"><div id="bar-nerves" class="bar-fill" style="width:85%"></div></div></div>
+      <div class="stat-card"><div class="stat-top"><span>🥫 Їжа</span><span id="val-food">85%</span></div><div class="bar-bg"><div id="bar-food" class="bar-fill" style="width:85%"></div></div></div>
+    </div>
+    <div class="news-ticker"><div class="news-icon" id="news-icon">🎄</div><div class="news-text" id="news-text">Скоро Різдво! Тримай заряд, грійся та піднімай своє місто в рейтингу.</div></div>
+
+    <div id="tab-room" class="tab-content active">
+      <div class="device-grid">
+        <div class="device-card" id="dev-station" onclick="clickStation(event)"><div class="dev-header"><span class="dev-emoji">🔋</span><span class="dev-badge" id="badge-station">ОЧІКУЄ</span></div><div class="dev-title">Зарядна станція</div><div class="dev-desc">Тисни, коли є світло (+18% 🔋)</div></div>
+        <div class="device-card" id="dev-router" onclick="toggleDevice('router',event)"><div class="dev-header"><span class="dev-emoji">📶</span><span class="dev-badge" id="badge-router">ВИМК</span></div><div class="dev-title">Роутер від павербанка</div><div class="dev-desc">Тримає нерви, їсть заряд</div></div>
+        <div class="device-card" id="dev-heater" onclick="toggleDevice('heater',event)"><div class="dev-header"><span class="dev-emoji">🌡️</span><span class="dev-badge" id="badge-heater">ВИМК</span></div><div class="dev-title">Електропростирадло</div><div class="dev-desc">Гріє (+Тепло), їсть 🔋</div></div>
+        <div class="device-card" onclick="useKettle(event)"><div class="dev-header"><span class="dev-emoji">🫖</span><span class="dev-badge">КЛІК</span></div><div class="dev-title">Туристичний пальник</div><div class="dev-desc">Гарячий чай (+Тепло, -4% 🥫)</div></div>
+        <div class="device-card" onclick="petCat(event)"><div class="dev-header"><span class="dev-emoji">🐈</span><span class="dev-badge">КІТ</span></div><div class="dev-title">Погладити Батона</div><div class="dev-desc">Муркоче (+12% 🧠, +4% 🔥)</div></div>
+        <div class="device-card" onclick="eatSnack(event)"><div class="dev-header"><span class="dev-emoji">🥪</span><span class="dev-badge">ЇЖА</span></div><div class="dev-title">Бутерброди з сиром</div><div class="dev-desc">Перекус (+10% 🧠, -6% 🥫)</div></div>
+      </div>
+    </div>
+
+    <div id="tab-neighbors" class="tab-content">
+      <div class="npc-card"><div class="npc-sprite sprite-tolya"></div><div class="npc-info"><div class="npc-name">Дядько Толя (Електрик)</div><div class="npc-role">Підкине живлення від щитової</div><button type="button" class="npc-btn" onclick="interactNPC('tolya',event)">⚡ Підзарядка (3 🕯️ → +35% 🔋)</button></div></div>
+      <div class="npc-card"><div class="npc-sprite sprite-galya"></div><div class="npc-info"><div class="npc-name">Баба Галя (1-й поверх)</div><div class="npc-role">Різдвяні пиріжки та кутя</div><button type="button" class="npc-btn" onclick="interactNPC('galya',event)">🥟 Пиріжки (2 🕯️ → +35% 🥫 +15% 🔥)</button></div></div>
+      <div class="npc-card"><div class="npc-sprite sprite-artur"></div><div class="npc-info"><div class="npc-name">Сусід Артур (Перфоратор)</div><div class="npc-role">Домовитися про режим тиші</div><button type="button" class="npc-btn" onclick="interactNPC('artur',event)">🤝 Тиша (2 🕯️ → +30% 🧠)</button></div></div>
+      <div class="npc-card"><div class="npc-sprite sprite-courier"></div><div class="npc-info"><div class="npc-name">Кур'єр Glovo</div><div class="npc-role">Піца пішки без ліфта</div><button type="button" class="npc-btn" onclick="interactNPC('courier',event)">🍕 Піца (4 🕯️ → +45% 🥫 +25% 🧠)</button></div></div>
+    </div>
+
+    <div id="tab-games" class="tab-content">
+      <div class="minigame-box" style="border-color:#d29922;background:rgba(210,153,34,.08)">
+        <div style="font-weight:800;color:#f1e05a">📺 Гуманітарна допомога</div>
+        <div style="font-size:11px;color:#c9d1d9;margin:4px 0">Подивись коротке відео та отримай <b>+15 Свічок 🕯️</b></div>
+        <button type="button" class="npc-btn btn-ad" style="padding:10px;font-weight:800" onclick="watchAdForCandles(event)">ОТРИМАТИ +15 🕯️ ЗА РЕКЛАМУ</button>
+      </div>
+      <div class="minigame-box">
+        <div style="font-weight:800;color:#58a6ff">⚡ Динамо-машина</div>
+        <div style="font-size:11px;color:#8b949e">15 кліків = +2 Свічки 🕯️ та +5% Заряду 🔋</div>
+        <button type="button" class="tap-btn" onclick="tapDynamo(event)"><span>КРУТИ!</span><span style="font-size:11px;margin-top:3px" id="dynamo-progress">0 / 15</span></button>
+      </div>
+      <div class="minigame-box">
+        <div style="font-weight:800;color:#58a6ff">📡 Зловити 4G біля вікна</div>
+        <div style="font-size:11px;color:#8b949e">Тисни, коли зелене (+3 🕯️ та +15% 🧠)</div>
+        <div style="font-size:20px;margin:5px 0" id="signal-bar">📶 🔴 Пошук...</div>
+        <button type="button" class="npc-btn" style="background:#1f6feb;padding:9px" onclick="catchSignal(event)">ЗЛОВИТИ СИГНАЛ!</button>
+      </div>
+    </div>
+
+    <div id="tab-shop" class="tab-content">
+      <div class="shop-card"><div><div class="dev-title">📶 Оптоволокно (GPON)</div><div class="dev-desc">Нерви падають на 40% повільніше</div></div><button type="button" class="shop-btn" id="up-gpon" onclick="buyUpgrade('gpon',12)">12 🕯️</button></div>
+      <div class="shop-card"><div><div class="dev-title">🧸 Термобілизна + Плед</div><div class="dev-desc">Тепло тримається на 40% довше</div></div><button type="button" class="shop-btn" id="up-warm" onclick="buyUpgrade('warm',10)">10 🕯️</button></div>
+      <div class="shop-card"><div><div class="dev-title">🔋 Додатковий павербанк</div><div class="dev-desc">Заряд падає на 35% повільніше</div></div><button type="button" class="shop-btn" id="up-bat" onclick="buyUpgrade('bat',15)">15 🕯️</button></div>
+      <div class="shop-card"><div><div class="dev-title">🐈 Корм для Батона</div><div class="dev-desc">Кіт гріє та заспокоює у 2 рази краще</div></div><button type="button" class="shop-btn" id="up-cat" onclick="buyUpgrade('cat',8)">8 🕯️</button></div>
+      <div class="shop-card"><div><div class="dev-title">🎄 Різдвяна гірлянда «Роса»</div><div class="dev-desc">+2 Свічки щодня автоматично</div></div><button type="button" class="shop-btn" id="up-garland" onclick="buyUpgrade('garland',14)">14 🕯️</button></div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="switchTab('room',this)"><span class="nav-icon">🏠</span><span>Кімната</span></div>
+      <div class="nav-item" onclick="switchTab('neighbors',this)"><span class="nav-icon">🚪</span><span>Сусіди</span></div>
+      <div class="nav-item" onclick="switchTab('games',this)"><span class="nav-icon">🎮</span><span>Підзарядка</span></div>
+      <div class="nav-item" onclick="switchTab('shop',this)"><span class="nav-icon">🛒</span><span>Магазин</span></div>
+    </div>
+  </div>
+
+  <div id="screen-auth" class="screen screen-pad" style="justify-content:center">
+    <h2 style="color:#f1e05a;margin-bottom:6px">👤 Профіль Виживальника</h2>
+    <p style="font-size:13px;color:#8b949e">Впиши свій нікнейм для таблиці лідерів:</p>
+    <input type="text" id="username-input" class="input-field" placeholder="Твій нік" maxlength="18">
+    <button type="button" class="btn-big" onclick="saveProfile()">✅ ЗБЕРЕГТИ</button>
+    <button type="button" class="btn-big" style="background:#21262d" onclick="goBackScreen()">Назад</button>
+  </div>
+
+  <div id="screen-leaderboard" class="screen screen-pad">
+    <div style="width:100%">
+      <h2 style="color:#f1e05a;font-size:20px">🏆 ЛІДЕРБОРД ВИЖИВАННЯ</h2>
+      <div class="lb-tabs">
+        <button type="button" class="lb-tab active" onclick="renderLeaderboard('day',this)">За День</button>
+        <button type="button" class="lb-tab" onclick="renderLeaderboard('week',this)">За Тиждень</button>
+        <button type="button" class="lb-tab" onclick="renderLeaderboard('month',this)">За Місяць</button>
+      </div>
+    </div>
+    <div class="lb-list" id="lb-list"></div>
+    <button type="button" class="btn-big" style="background:#21262d" onclick="goBackScreen()">Закрити рейтинг</button>
+  </div>
+
+  <div id="screen-end" class="screen screen-pad" style="justify-content:center">
+    <h2 id="end-title" style="color:#f1e05a;margin-bottom:8px">ГРА ЗАКІНЧЕНА</h2>
+    <p id="end-reason" style="font-size:14px;color:#c9d1d9;margin-bottom:10px"></p>
+    <div style="font-size:18px;font-weight:800;margin-bottom:12px">Результат: <span id="end-days" style="color:#58a6ff">1</span> дн. (<span id="end-city">Дніпро</span>)</div>
+    <button type="button" id="btn-ad-revive" class="btn-big btn-ad" onclick="reviveWithAd()">📺 ГЕНЕРАТОР ЗА РЕКЛАМУ (+60%)</button>
+    <button type="button" class="btn-big" style="background:#1f6feb" onclick="shareToTelegram()">📤 Кинути виклик у Telegram</button>
+    <button type="button" class="btn-big" style="background:#30363d" onclick="startNewGame()">Грати знову</button>
+  </div>
+</div>
+
+<script>
+  const ADSGRAM_BLOCK_ID="62675";
+  let AdController=null,lastMainScreen='screen-start';
+  const tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+  if(tg){try{tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor('#0d1117')}catch(e){}}
+  try{if(window.Adsgram)AdController=window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID})}catch(e){}
+
+  function createSnowflakes(){
+    const layer=document.getElementById('snow-layer');if(!layer)return;
+    const chars=['❄','❅','•'];let html='';
+    for(let i=0;i<20;i++){
+      html+=`<span class="snowflake" style="left:${Math.floor(Math.random()*100)}%;font-size:${(Math.random()*8+8).toFixed(1)}px;animation-duration:${(Math.random()*6+6).toFixed(1)}s;animation-delay:${(Math.random()*-10).toFixed(1)}s">${chars[i%3]}</span>`;
+    }
+    layer.innerHTML=html;
   }
 
-  #game-container {
-    width: 100%; max-width: 440px; height: 100dvh; max-height: 860px;
-    background: #121721;
-    display: flex; flex-direction: column; justify-content: space-between;
-    position: relative; overflow: hidden;
-    padding-bottom: env(safe-area-inset-bottom, 6px);
+  let audioCtx=null,musicPlaying=false,musicMuted=localStorage.getItem('blackout_muted')==='1',noteTimer=null,noteIndex=0;
+  const N={B4:493.88,Bb4:466.16,G4:392,E4:329.63,E5:659.25,D5:587.33,C5:523.25,A4:440,Fs4:369.99,Ds4:311.13};
+  const shchedryk=[[N.B4,2],[N.Bb4,1],[N.B4,1],[N.G4,2],[N.B4,2],[N.Bb4,1],[N.B4,1],[N.G4,2],[N.E5,2],[N.D5,1],[N.E5,1],[N.C5,2],[N.E5,2],[N.D5,1],[N.E5,1],[N.C5,2],[N.D5,2],[N.C5,1],[N.D5,1],[N.B4,2],[N.B4,1],[N.B4,1],[N.B4,1],[N.A4,1],[N.G4,2],[N.Fs4,1],[N.Fs4,1],[N.Fs4,1],[N.E4,1],[N.Ds4,2],[N.E4,4],[0,2]];
+
+  function updateMusicIcons(){
+    const icon=(!musicMuted&&musicPlaying)?'🔊':'🔇';
+    document.querySelectorAll('.music-toggle').forEach(b=>b.innerText=icon);
   }
-  #game-container.dark-mode { background: #0b0e14; }
-  #game-container.shake { animation: shake 0.3s; }
-
-  .screen { width: 100%; height: 100%; display: none; flex-direction: column; justify-content: space-between; overflow-y: auto; position: relative; }
-  .screen.active { display: flex; }
-
-  /* Святковий сніг на головному екрані */
-  .snow-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
-  .snowflake {
-    position: absolute; top: -15px; color: #fff; opacity: 0.75;
-    animation: snowFall linear infinite;
-    text-shadow: 0 0 4px rgba(255,255,255,0.6);
+  function playNote(f,d){
+    if(!audioCtx||musicMuted||!f)return;
+    try{
+      const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sine';o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+d*1.4);
+      o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d*1.45);
+    }catch(e){}
   }
-  @keyframes snowFall {
-    0% { transform: translateY(-10px) rotate(0deg); }
-    100% { transform: translateY(880px) rotate(360deg); }
+  function nextNote(){
+    if(!musicPlaying||musicMuted)return;
+    const [f,u]=shchedryk[noteIndex%shchedryk.length],ms=u*230;
+    playNote(f,ms/1000);noteIndex++;noteTimer=setTimeout(nextNote,ms);
+  }
+  function startMusic(){
+    if(musicMuted){updateMusicIcons();return}
+    try{
+      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      if(!musicPlaying){musicPlaying=true;nextNote()}
+    }catch(e){}
+    updateMusicIcons();
+  }
+  function toggleMusic(){
+    haptic('light');
+    if(musicMuted){musicMuted=false;localStorage.setItem('blackout_muted','0');startMusic()}
+    else{musicMuted=true;musicPlaying=false;clearTimeout(noteTimer);localStorage.setItem('blackout_muted','1');updateMusicIcons()}
   }
 
-  /* Різдвяна гірлянда зверху */
-  .garland-strip {
-    display: flex; justify-content: space-around; align-items: center;
-    width: 100%; padding: 2px 0 6px; margin-bottom: 4px;
-    border-bottom: 1px dashed rgba(241, 224, 90, 0.25);
+  let state={power:85,heat:85,nerves:85,food:85,days:1,hours:8,candles:15,city:'Дніпро',upgrades:{gpon:false,warm:false,bat:false,cat:false,garland:false}};
+  let userProfile={name:'',bestDays:0};
+  try{
+    userProfile=JSON.parse(localStorage.getItem('blackout_user'))||{name:'',bestDays:0};
+    if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&!userProfile.name){
+      const u=tg.initDataUnsafe.user;userProfile.name=u.username?'@'+u.username:u.first_name;
+      localStorage.setItem('blackout_user',JSON.stringify(userProfile));
+    }
+  }catch(e){}
+
+  let lightOn=false,routerOn=false,heaterOn=false,dynamoClicks=0,signalGreen=false,adReviveUsed=false,timer=null,signalTimer=null;
+  const baseLB={
+    day:[{name:"Енергетик_Юра",city:"Київ",days:14},{name:"Батон_Кіт",city:"Дніпро",days:11},{name:"Незламна_Оля",city:"Харків",days:9},{name:"Львівський_Бариста",city:"Львів",days:7}],
+    week:[{name:"Володар_EcoFlow",city:"Дніпро",days:28},{name:"Дядько_Толя_ОСББ",city:"Київ",days:24},{name:"Світло_Буде",city:"Харків",days:19},{name:"Павербанк_100к",city:"Львів",days:16}],
+    month:[{name:"Генерал_Блекауту",city:"Харків",days:30},{name:"Київський_Привид",city:"Київ",days:30},{name:"Дніпро_Сила",city:"Дніпро",days:29},{name:"Кава_На_Пальнику",city:"Львів",days:25}]
+  };
+
+  function showScreen(id){
+    if(id==='screen-start'||id==='screen-play')lastMainScreen=id;
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if(id==='screen-auth')document.getElementById('username-input').value=userProfile.name;
   }
-  .bulb { width: 8px; height: 8px; border-radius: 50%; animation: twinkle 1.4s infinite alternate; }
-  .bulb:nth-child(4n+1) { background: #ff7b72; box-shadow: 0 0 8px #ff7b72; animation-delay: 0s; }
-  .bulb:nth-child(4n+2) { background: #f1e05a; box-shadow: 0 0 8px #f1e05a; animation-delay: 0.35s; }
-  .bulb:nth-child(4n+3) { background: #56d364; box-shadow: 0 0 8px #56d364; animation-delay: 0.7s; }
-  .bulb:nth-child(4n+4) { background: #58a6ff; box-shadow: 0 0 8px #58a6ff; animation-delay: 1.05s; }
-  @keyframes twinkle { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.15); } }
+  function goBackScreen(){showScreen(lastMainScreen)}
+  function haptic(s){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred(s||'light')}catch(e){}}
+  function saveGame(){
+    try{
+      localStorage.setItem('blackout_save',JSON.stringify(state));
+      if(state.days>userProfile.bestDays){userProfile.bestDays=state.days;localStorage.setItem('blackout_user',JSON.stringify(userProfile))}
+    }catch(e){}
+  }
+  function selectCity(c,el){haptic('light');state.city=c;document.querySelectorAll('.city-card').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+  function saveProfile(){
+    const v=document.getElementById('username-input').value.trim();if(v.length<2)return;
+    userProfile.name=v;try{localStorage.setItem('blackout_user',JSON.stringify(userProfile))}catch(e){}
+    updateAuthBtn();goBackScreen();
+  }
+  function updateAuthBtn(){document.getElementById('auth-status-btn').innerText=userProfile.name?`👤 ${userProfile.name} (${userProfile.bestDays} дн.)`:"👤 Вхід / Реєстрація"}
+  function openLeaderboard(){showScreen('screen-leaderboard');renderLeaderboard('day',document.querySelector('.lb-tab'))}
+  function renderLeaderboard(p,tab){
+    if(tab){document.querySelectorAll('.lb-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active')}
+    const list=[...baseLB[p],{name:userProfile.name||"Ти (Гість)",city:state.city,days:Math.max(userProfile.bestDays,state.days),isMe:true}].sort((a,b)=>b.days-a.days);
+    document.getElementById('lb-list').innerHTML=list.map((u,i)=>`<div class="lb-row ${u.isMe?'me':''}"><div><b>#${i+1}</b> ${u.name} <span style="font-size:11px;color:#8b949e">(${u.city})</span></div><div style="font-weight:800;color:#f1e05a">${u.days} дн.</div></div>`).join('');
+  }
+  function openMenu(){clearInterval(timer);showScreen('screen-start');const b=document.getElementById('btn-continue');b.classList.remove('hidden');b.innerText=`▶️ ПРОДОВЖИТИ (${state.city}, День ${state.days})`}
+  function startNewGame(){
+    haptic('medium');startMusic();const c=state.city;
+    state={power:85,heat:85,nerves:85,food:85,days:1,hours:8,candles:c==='Київ'?20:15,city:c,upgrades:{gpon:false,warm:false,bat:false,cat:false,garland:false}};
+    lightOn=false;routerOn=false;heaterOn=false;adReviveUsed=false;launchLoop();
+  }
+  function continueSavedGame(){startMusic();try{const s=JSON.parse(localStorage.getItem('blackout_save'));if(s)state=s}catch(e){}launchLoop()}
+  function launchLoop(){
+    showScreen('screen-play');document.getElementById('btn-ad-revive').classList.remove('hidden');
+    Object.keys(state.upgrades).forEach(k=>{const b=document.getElementById('up-'+k);if(b&&state.upgrades[k]){b.innerText="КУПЛЕНО";b.classList.add('owned')}});
+    updateDevicesUI();updateLightUI();updateStatsUI();
+    clearInterval(timer);timer=setInterval(gameTick,2200);
+    clearInterval(signalTimer);signalTimer=setInterval(()=>{signalGreen=Math.random()<.38;document.getElementById('signal-bar').innerText=signalGreen?"📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!":"📶 🔴 Пошук..."},1100);
+  }
+  function gameTick(){
+    state.hours++;if(state.hours>=24){state.hours=0;state.days++;state.candles+=state.upgrades.garland?4:2;setNews("🎄",`Настав День ${state.days} у м. ${state.city}! Отримано свічки.`)}
+    let pd=lightOn?4.5:-.9;if(routerOn)pd-=.7;if(heaterOn)pd-=1.2;if(state.city==='Дніпро'&&pd<0)pd*=.85;if(state.upgrades.bat&&pd<0)pd*=.65;
+    let hd=lightOn?.5:-.9;if(heaterOn)hd+=2.2;if(state.upgrades.warm&&hd<0)hd*=.6;
+    let nd=routerOn?.8:-.8;if(state.city==='Харків'&&nd<0)nd*=.75;if(state.upgrades.gpon&&nd<0)nd*=.6;
+    state.power+=pd;state.heat+=hd;state.nerves+=nd;state.food-=.7;
+    if(state.hours%5===0){
+      const r=Math.random();
+      if(!lightOn&&r<.35){lightOn=true;updateLightUI();haptic('medium');setNews("💡","ДАЛИ СВІТЛО! Швидко тисни на Зарядну станцію!")}
+      else if(lightOn&&r<.45){lightOn=false;updateLightUI();setNews("⚫","Світло вимкнули! Переходимо на резерв.")}
+      else if(r<.65){state.nerves-=6;haptic('heavy');const x=document.getElementById('game-container');x.classList.add('shake');setTimeout(()=>x.classList.remove('shake'),350);setNews("📢","Сусід Артур увімкнув перфоратор! (-6% Нервів)")}
+      else{state.heat+=4;state.nerves+=4;setNews("🐈","Кіт Батон муркоче біля ялинки (+4% 🔥, +4% 🧠)")}
+    }
+    clampAndCheck();updateStatsUI();saveGame();
+  }
+  function switchTab(id,el){haptic('light');document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active')}
+  function spawnFloat(e,txt,col){const el=document.createElement('div');el.className='float-text';el.innerText=txt;el.style.color=col;el.style.left=((e&&e.clientX?e.clientX:200)-20)+'px';el.style.top=((e&&e.clientY?e.clientY:350)-20)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),900)}
+  function setNews(i,t){document.getElementById('news-icon').innerText=i;document.getElementById('news-text').innerText=t}
+  function updateLightUI(){
+    const b=document.getElementById('power-banner'),c=document.getElementById('game-container'),s=document.getElementById('dev-station'),g=document.getElementById('badge-station');
+    if(lightOn){b.innerText="🟢 СВІТЛО Є! ЗАРЯДЖАЙ СТАНЦІЮ!";b.className="power-banner power-on";c.classList.remove('dark-mode');s.classList.add('ready-charge');g.innerText="ЗАРЯДКА!"}
+    else{b.innerText="⚫ СВІТЛА НЕМАЄ • АВТОНОМНИЙ РЕЖИМ";b.className="power-banner power-off";c.classList.add('dark-mode');s.classList.remove('ready-charge');g.innerText="ОЧІКУЄ"}
+  }
+  function updateDevicesUI(){
+    document.getElementById('dev-router').classList.toggle('active-dev',routerOn);document.getElementById('badge-router').innerText=routerOn?"УВІМК":"ВИМК";
+    document.getElementById('dev-heater').classList.toggle('active-dev',heaterOn);document.getElementById('badge-heater').innerText=heaterOn?"УВІМК":"ВИМК";
+  }
+  function clickStation(e){haptic('light');if(lightOn){state.power+=18;spawnFloat(e,"+18% 🔋","#58a6ff")}else spawnFloat(e,"Нема світла!","#ff7b72");clampAndCheck();updateStatsUI();saveGame()}
+  function toggleDevice(d,e){haptic('light');if(d==='router'){routerOn=!routerOn;spawnFloat(e,routerOn?"Wi-Fi УВІМК":"Wi-Fi ВИМК","#a371f7")}if(d==='heater'){heaterOn=!heaterOn;spawnFloat(e,heaterOn?"Обігрів УВІМК":"Обігрів ВИМК","#f85149")}updateDevicesUI()}
+  function useKettle(e){haptic('light');if(state.food>=4){const b=state.city==='Львів'?24:14;state.food-=4;state.heat+=b;spawnFloat(e,`+${b}% 🔥`,"#f85149")}else spawnFloat(e,"Мало їжі!","#ff7b72");clampAndCheck();updateStatsUI();saveGame()}
+  function petCat(e){haptic('light');const m=state.upgrades.cat?1.8:1;state.nerves+=Math.round(12*m);state.heat+=Math.round(4*m);spawnFloat(e,`+${Math.round(12*m)}% 🧠`,"#a371f7");clampAndCheck();updateStatsUI();saveGame()}
+  function eatSnack(e){haptic('light');if(state.food>=6){state.food-=6;state.nerves+=10;spawnFloat(e,"+10% 🧠","#d29922")}else spawnFloat(e,"Пусто!","#ff7b72");clampAndCheck();updateStatsUI();saveGame()}
+  function interactNPC(w,e){
+    haptic('medium');
+    if(w==='tolya'&&state.candles>=3){state.candles-=3;state.power+=35;spawnFloat(e,"+35% 🔋","#58a6ff")}
+    else if(w==='galya'&&state.candles>=2){state.candles-=2;state.food+=35;state.heat+=15;spawnFloat(e,"+35% 🥫","#d29922")}
+    else if(w==='artur'&&state.candles>=2){state.candles-=2;state.nerves+=30;spawnFloat(e,"+30% 🧠","#a371f7")}
+    else if(w==='courier'&&state.candles>=4){state.candles-=4;state.food+=45;state.nerves+=25;spawnFloat(e,"+45% 🥫","#56d364")}
+    else{spawnFloat(e,"Мало свічок 🕯️","#ff7b72");return}
+    clampAndCheck();updateStatsUI();saveGame();
+  }
+  function tapDynamo(e){haptic('light');dynamoClicks++;if(dynamoClicks>=15){dynamoClicks=0;state.candles+=2;state.power+=5;spawnFloat(e,"+2 🕯️ +5% 🔋","#f1e05a")}document.getElementById('dynamo-progress').innerText=`${dynamoClicks} / 15`;clampAndCheck();updateStatsUI();saveGame()}
+  function catchSignal(e){haptic('medium');if(signalGreen){state.candles+=3;state.nerves+=15;signalGreen=false;document.getElementById('signal-bar').innerText="📶 ✅ Спіймав!";spawnFloat(e,"+3 🕯️ +15% 🧠","#56d364")}else{state.nerves-=3;spawnFloat(e,"-3% 🧠","#ff7b72")}clampAndCheck();updateStatsUI();saveGame()}
+  function buyUpgrade(id,cost){haptic('medium');if(state.upgrades[id]||state.candles<cost)return;state.candles-=cost;state.upgrades[id]=true;const b=document.getElementById('up-'+id);b.innerText="КУПЛЕНО";b.classList.add('owned');updateStatsUI();saveGame()}
+  function clampAndCheck(){
+    ['power','heat','nerves','food'].forEach(k=>state[k]=Math.max(0,Math.min(100,state[k])));
+    if(state.days>=30){finishGame(true,"З Різдвом та весною! Ти пройшов усі 30 днів блекауту!");return}
+    let f="";if(state.power<=0)f="Зарядна станція сіла в нуль.";else if(state.heat<=0)f="У квартирі стало надто холодно.";else if(state.nerves<=0)f="Нерви не витримали!";else if(state.food<=0)f="Закінчилися запаси їжі.";
+    if(f)finishGame(false,f);
+  }
+  function updateStatsUI(){
+    document.getElementById('days').innerText=state.days;document.getElementById('hours').innerText=state.hours<10?"0"+state.hours:state.hours;
+    document.getElementById('candles').innerText=state.candles;document.getElementById('weather-txt').innerText=`📍 ${state.city} • -8°C ❄️`;
+    ['power','heat','nerves','food'].forEach(k=>{document.getElementById('val-'+k).innerText=Math.round(state[k])+"%";document.getElementById('bar-'+k).style.width=state[k]+"%"});
+  }
+  function finishGame(win,reason){
+    clearInterval(timer);clearInterval(signalTimer);try{localStorage.removeItem('blackout_save')}catch(e){}
+    document.getElementById('end-title').innerText=win?"🎉 ПЕРЕМОГА!":"💀 БЛЕКАУТ ПЕРЕМІГ";document.getElementById('end-reason').innerText=reason;
+    document.getElementById('end-days').innerText=state.days;document.getElementById('end-city').innerText=state.city;
+    if(adReviveUsed||win)document.getElementById('btn-ad-revive').classList.add('hidden');
+    showScreen('screen-end');updateAuthBtn();
+  }
+  function watchAdForCandles(e){
+    if(AdController){AdController.show().then(()=>{state.candles+=15;spawnFloat(e,"+15 🕯️","#f1e05a");setNews("📺","Нараховано +15 Свічок 🕯️!");updateStatsUI();saveGame()}).catch(()=>setNews("⚠️","Рекламний ролик ще на модерації або тимчасово недоступний."))}
+    else setNews("⚠️","Рекламний модуль ініціалізується.");
+  }
+  function reviveWithAd(){
+    if(AdController){AdController.show().then(()=>{adReviveUsed=true;state.power=65;state.heat=65;state.nerves=65;state.food=65;showScreen('screen-play');updateStatsUI();saveGame();timer=setInterval(gameTick,2200)}).catch(()=>alert("Реклама ще на модерації в Adsgram."))}
+  }
+  function shareToTelegram(){
+    const t=`🎄 Я протримався ${state.days} дн. у різдвяній грі «Вижити в Блекаут» (${state.city})! Переб'єш мій рекорд?`,u="https://t.me/blackout_ua_game_bot/play";
+    if(tg&&tg.openTelegramLink)tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`);
+    else{navigator.clipboard.writeText(`${t} ${u}`);alert("Посилання скопійовано!")}
+  }
 
-  .top-bar { background: #181f2c; padding: 8px 10px; border-bottom: 1px solid #2b323b; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
-  .time-box { font-size: 14.5px; font-weight: 800; color: #f1e05a; }
-  .weather-box { font-size: 11px; color: #8b949e; }
-  .top-right { display: flex; align-items: center; gap: 5px; }
-  .candles-badge { background: rgba(241, 224, 90, 0.15); border: 1px solid #f1e05a; color: #f1e05a; padding: 4px 7px; border-radius: 10px; font-weight: 800; font-size: 12.5px; }
-  .icon-btn { background: #21262d; border: 1px solid #30363d; color: #fff; padding: 5px 8px; border-radius: 10px; font-size: 13.5px; cursor: pointer; }
-
-  .power-banner { text-align: center; padding: 5px; font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
-  .power-off { background: #3d1418; color: #ff7b72; border-bottom: 1px solid #da3633;
+  createSnowflakes();updateAuthBtn();updateMusicIcons();
+  try{const s=localStorage.getItem('blackout_save');if(s){const p=JSON.parse(s);if(p.days>1||p.hours>8){const b=document.getElementById('btn-continue');b.classList.remove('hidden');b.innerText=`▶️ ПРОДОВЖИТИ (${p.city}, День ${p.days})`}}}catch(e){}
+</script>
+</body>
+</html>
