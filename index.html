@@ -122,6 +122,8 @@
 </style>
 </head>
 <body>
+<audio id="bg-music" src="xmas.mp3.mp3" loop preload="auto"></audio>
+
 <div id="game-container" class="dark-mode">
 
   <!-- ЕКРАН 1: СТАРТ -->
@@ -450,67 +452,27 @@
     layer.innerHTML = html;
   }
 
-  let audioCtx = null;
-  let musicPlaying = false;
+  // --- MP3 АУДІО-ПЛЕЄР ---
+  const bgAudio = document.getElementById('bg-music');
   let musicMuted = localStorage.getItem('blackout_muted') === '1';
-  let noteTimer = null;
-  let noteIndex = 0;
-
-  const N = { B4: 493.88, Bb4: 466.16, G4: 392, E4: 329.63, E5: 659.25, D5: 587.33, C5: 523.25, A4: 440, Fs4: 369.99, Ds4: 311.13 };
-  const shchedryk = [
-    [N.B4, 2], [N.Bb4, 1], [N.B4, 1], [N.G4, 2],
-    [N.B4, 2], [N.Bb4, 1], [N.B4, 1], [N.G4, 2],
-    [N.E5, 2], [N.D5, 1], [N.E5, 1], [N.C5, 2],
-    [N.E5, 2], [N.D5, 1], [N.E5, 1], [N.C5, 2],
-    [N.D5, 2], [N.C5, 1], [N.D5, 1], [N.B4, 2],
-    [N.B4, 1], [N.B4, 1], [N.B4, 1], [N.A4, 1], [N.G4, 2],
-    [N.Fs4, 1], [N.Fs4, 1], [N.Fs4, 1], [N.E4, 1], [N.Ds4, 2],
-    [N.E4, 4], [0, 2]
-  ];
 
   function updateMusicIcons() {
-    const icon = (!musicMuted && musicPlaying) ? '🔊' : '🔇';
+    const isPlaying = bgAudio && !bgAudio.paused && !musicMuted;
+    const icon = isPlaying ? '🔊' : '🔇';
     document.querySelectorAll('.music-toggle').forEach(b => b.innerText = icon);
   }
 
-  function playNote(f, d) {
-    if (!audioCtx || musicMuted || !f) return;
-    try {
-      const t = audioCtx.currentTime;
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f, t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.exponentialRampToValueAtTime(0.05, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + d * 1.4);
-      o.connect(g);
-      g.connect(audioCtx.destination);
-      o.start(t);
-      o.stop(t + d * 1.45);
-    } catch (e) {}
-  }
-
-  function nextNote() {
-    if (!musicPlaying || musicMuted) return;
-    const [f, u] = shchedryk[noteIndex % shchedryk.length];
-    const ms = u * 230;
-    playNote(f, ms / 1000);
-    noteIndex++;
-    noteTimer = setTimeout(nextNote, ms);
-  }
-
   function startMusic() {
-    if (musicMuted) { updateMusicIcons(); return; }
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      if (!musicPlaying) {
-        musicPlaying = true;
-        nextNote();
-      }
-    } catch (e) {}
-    updateMusicIcons();
+    if (!bgAudio || musicMuted) {
+      updateMusicIcons();
+      return;
+    }
+    bgAudio.volume = 0.45;
+    bgAudio.play().then(() => {
+      updateMusicIcons();
+    }).catch(() => {
+      updateMusicIcons();
+    });
   }
 
   function toggleMusic() {
@@ -521,12 +483,21 @@
       startMusic();
     } else {
       musicMuted = true;
-      musicPlaying = false;
-      clearTimeout(noteTimer);
       localStorage.setItem('blackout_muted', '1');
+      if (bgAudio) bgAudio.pause();
       updateMusicIcons();
     }
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!bgAudio) return;
+    if (document.hidden) {
+      bgAudio.pause();
+    } else if (!musicMuted && lastMainScreen === 'screen-play') {
+      bgAudio.play().catch(() => {});
+    }
+  });
+  // -----------------------
 
   let state = { power: 85, heat: 85, nerves: 85, food: 85, days: 1, hours: 8, candles: 15, city: 'Дніпро', upgrades: { gpon: false, warm: false, bat: false, cat: false, garland: false } };
   let userProfile = { name: '', bestDays: 0 };
