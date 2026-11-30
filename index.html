@@ -323,7 +323,7 @@
       </div>
     </div>
 
-    <!-- Вкладка 3: Бонуси (Реклама, Друзі, 4G, Динамо) -->
+    <!-- Вкладка 3: Бонуси -->
     <div id="tab-games" class="tab-content">
       <div class="minigame-box" style="border-color:#d29922; background:rgba(210,153,34,0.08);">
         <div style="font-weight:800; color:#f1e05a;">📺 Гуманітарна допомога</div>
@@ -339,7 +339,7 @@
 
       <div class="minigame-box">
         <div style="font-weight:800; color:#58a6ff;">📡 Зловити 4G біля вікна</div>
-        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (+120 ₴ та +15% 🧠)</div>
+        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (<b>+15 ₴</b> та <b>+10% 🧠</b>)</div>
         <div style="font-size:18px; margin:4px 0;" id="signal-bar">📶 🔴 Пошук...</div>
         <button type="button" class="npc-btn" style="background:#1f6feb; padding:8px;" onclick="catchSignal(event)">ЗЛОВИТИ СИГНАЛ!</button>
       </div>
@@ -854,7 +854,7 @@
   }
 
   let lightOn = false, routerOn = false, heaterOn = false;
-  let dynamoClicks = 0, signalGreen = false, adReviveUsed = false;
+  let dynamoClicks = 0, signalGreen = false, signalCooldownUntil = 0, adReviveUsed = false;
   let timer = null, signalTimer = null;
 
   function showScreen(id) {
@@ -973,6 +973,23 @@
     launchLoop();
   }
 
+  function startSignalLoop() {
+    clearInterval(signalTimer);
+    signalTimer = setInterval(() => {
+      const bar = document.getElementById('signal-bar');
+      if (!bar) return;
+      const now = Date.now();
+      if (now < signalCooldownUntil) {
+        signalGreen = false;
+        const sec = Math.ceil((signalCooldownUntil - now) / 1000);
+        bar.innerText = `📶 ⏳ Антена охолоджується (${sec} с)...`;
+        return;
+      }
+      signalGreen = Math.random() < 0.30;
+      bar.innerText = signalGreen ? "📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!" : "📶 🔴 Пошук...";
+    }, 1100);
+  }
+
   function launchLoop() {
     sanitizeState(state);
     showScreen('screen-play');
@@ -987,13 +1004,7 @@
 
     clearInterval(timer);
     timer = setInterval(gameTick, 3200);
-
-    clearInterval(signalTimer);
-    signalTimer = setInterval(() => {
-      signalGreen = Math.random() < 0.36;
-      const bar = document.getElementById('signal-bar');
-      if (bar) bar.innerText = signalGreen ? "📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!" : "📶 🔴 Пошук...";
-    }, 1100);
+    startSignalLoop();
   }
 
   function gameTick() {
@@ -1178,10 +1189,17 @@
   function catchSignal(e) {
     haptic('medium');
     sanitizeState(state);
+    if (Date.now() < signalCooldownUntil) {
+      spawnFloat(e, "Зачекай...", "#8b949e");
+      return;
+    }
     if (signalGreen) {
-      state.money += 120; state.nerves += 15; signalGreen = false;
-      document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав!";
-      spawnFloat(e, "+120 ₴ +15% 🧠", "#56d364");
+      state.money += 15;
+      state.nerves += 10;
+      signalGreen = false;
+      signalCooldownUntil = Date.now() + 8000;
+      document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав! (+15 ₴)";
+      spawnFloat(e, "+15 ₴ +10% 🧠", "#56d364");
     } else {
       state.nerves -= 4;
       spawnFloat(e, "-4% 🧠", "#ff7b72");
@@ -1309,7 +1327,7 @@
         spawnFloat(e, "+15 🕯️ +300 ₴", "#f1e05a");
         setNews("📺", "Нараховано +15 Свічок 🕯️ та +300 ₴!");
         updateStatsUI(); saveGame();
-      }).catch(() => setNews("⚠️", "Рекламний ролик ще на модерації або тимчасово недоступний."));
+      }).catch(() => setNews("⚠️", "На сьогодні ролики закінчилися. Запроси друга або зазирни пізніше!"));
     } else setNews("⚠️", "Рекламний модуль завантажується...");
   }
 
@@ -1321,13 +1339,10 @@
         state.power = 65; state.heat = 65; state.nerves = 65; state.food = 65;
         showScreen('screen-play'); updateStatsUI(); saveGame();
         timer = setInterval(gameTick, 3200);
-        clearInterval(signalTimer);
-        signalTimer = setInterval(() => {
-          signalGreen = Math.random() < 0.36;
-          const bar = document.getElementById('signal-bar');
-          if (bar) bar.innerText = signalGreen ? "📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!" : "📶 🔴 Пошук...";
-        }, 1100);
-      }).catch(() => alert("Реклама ще на модерації в Adsgram."));
+        startSignalLoop();
+      }).catch(() => {
+        document.getElementById('end-reason').innerText = "На сьогодні вільних рекламних роликів більше немає. Спробуй пізніше або запроси друга!";
+      });
     }
   }
 
