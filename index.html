@@ -68,15 +68,35 @@
   .device-card:active { transform: scale(0.96); }
   .device-card.active-dev { border-color: #2f81f7; background: #172336; }
   .device-card.ready-charge { border-color: #238636; background: #132b1e; animation: pulse 1s infinite; }
-  .dev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-  .dev-emoji { font-size: 21px; }
+  .dev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .dev-emoji { font-size: 24px; }
   .dev-badge { font-size: 9.5px; padding: 2px 5px; border-radius: 5px; background: #21262d; color: #8b949e; font-weight: 700; }
   .active-dev .dev-badge { background: #1f6feb; color: #fff; }
   .dev-title { font-size: 12px; font-weight: 700; color: #fff; }
   .dev-desc { font-size: 10px; color: #8b949e; margin-top: 2px; }
 
+  /* Портрети персонажів із IMG_7571.jpeg */
+  .char-sprite {
+    background-image: url('IMG_7571.jpeg');
+    background-size: 365% 325%;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    border: 1px solid rgba(241,224,90,0.45);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+  }
+  .dev-sprite { width: 42px; height: 32px; }
+  .npc-sprite { width: 64px; height: 50px; border-radius: 12px; }
+
+  /* Позиції кожного героя на зображенні IMG_7571.jpeg */
+  .sp-cat     { background-position: 11.5% 23%; }
+  .sp-tolya   { background-position: 50%   23%; }
+  .sp-artur   { background-position: 88.5% 23%; }
+  .sp-galya   { background-position: 11.5% 74%; }
+  .sp-courier { background-position: 50%   74%; }
+  .sp-station { background-position: 88.5% 74%; }
+
   .npc-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 9px; display: flex; align-items: center; gap: 10px; }
-  .npc-avatar { width: 50px; height: 50px; flex-shrink: 0; border-radius: 12px; background: #21262d; border: 1px solid #30363d; display: flex; align-items: center; justify-content: center; font-size: 26px; }
   .npc-info { flex-grow: 1; }
   .npc-name { font-size: 13px; font-weight: 800; color: #f1e05a; }
   .npc-role { font-size: 10.5px; color: #8b949e; margin-bottom: 4px; }
@@ -251,11 +271,11 @@
       <div class="news-text" id="news-text">Тримай баланс ресурсів, заробляй гривні та збирай трофеї!</div>
     </div>
 
-    <!-- Вкладка 1: Кімната -->
+    <!-- Вкладка 1: Кімната (з авторськими портретами Станції та Кота Батона) -->
     <div id="tab-room" class="tab-content active">
       <div class="device-grid">
         <div class="device-card" id="dev-station" onclick="clickStation(event)">
-          <div class="dev-header"><span class="dev-emoji">🔋</span><span class="dev-badge" id="badge-station">ОЧІКУЄ</span></div>
+          <div class="dev-header"><div class="char-sprite dev-sprite sp-station"></div><span class="dev-badge" id="badge-station">ОЧІКУЄ</span></div>
           <div class="dev-title">Зарядна станція</div>
           <div class="dev-desc">Тисни, коли є світло (+15% 🔋)</div>
         </div>
@@ -280,17 +300,17 @@
           <div class="dev-desc">Гарячий чай (+Тепло, -5% 🥫)</div>
         </div>
         <div class="device-card" onclick="petCat(event)">
-          <div class="dev-header"><span class="dev-emoji">🐈</span><span class="dev-badge">КІТ</span></div>
+          <div class="dev-header"><div class="char-sprite dev-sprite sp-cat"></div><span class="dev-badge">КІТ</span></div>
           <div class="dev-title">Погладити Батона</div>
           <div class="dev-desc">Муркоче (+10% 🧠, +3% 🔥)</div>
         </div>
       </div>
     </div>
 
-    <!-- Вкладка 2: Сусіди -->
+    <!-- Вкладка 2: Сусіди (з усіма 4 авторськими портретами) -->
     <div id="tab-neighbors" class="tab-content">
       <div class="npc-card">
-        <div class="npc-avatar">👷‍♂️</div>
+        <div class="char-sprite npc-sprite sp-tolya"></div>
         <div class="npc-info">
           <div class="npc-name">Дядько Толя (Електрик)</div>
           <div class="npc-role">Підкине живлення від щитової</div>
@@ -298,7 +318,7 @@
         </div>
       </div>
       <div class="npc-card">
-        <div class="npc-avatar">👵</div>
+        <div class="char-sprite npc-sprite sp-galya"></div>
         <div class="npc-info">
           <div class="npc-name">Баба Галя (1-й поверх)</div>
           <div class="npc-role">Різдвяні пиріжки та кутя</div>
@@ -306,7 +326,7 @@
         </div>
       </div>
       <div class="npc-card">
-        <div class="npc-avatar">🧔</div>
+        <div class="char-sprite npc-sprite sp-artur"></div>
         <div class="npc-info">
           <div class="npc-name">Сусід Артур (Перфоратор)</div>
           <div class="npc-role">Домовитися про режим тиші</div>
@@ -314,9 +334,9 @@
         </div>
       </div>
       <div class="npc-card">
-        <div class="npc-avatar">🎒</div>
+        <div class="char-sprite npc-sprite sp-courier"></div>
         <div class="npc-info">
-          <div class="npc-name">Кур'єр Glovo</div>
+          <div class="npc-name">Кур'єр Glovo / Нова Пошта</div>
           <div class="npc-role">Гаряча піца за гривні</div>
           <button type="button" class="npc-btn" onclick="interactNPC('courier', event)">🍕 Замовити піцу (300 ₴ → +40% 🥫 +15% 🧠)</button>
         </div>
