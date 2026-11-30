@@ -82,8 +82,8 @@
   .npc-role { font-size: 10.5px; color: #8b949e; margin-bottom: 4px; }
   .npc-btn { background: #21262d; border: 1px solid #30363d; color: #fff; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; width: 100%; }
 
-  .minigame-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 10px; text-align: center; }
-  .tap-btn { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle, #2f81f7, #1158c7); border: 3px solid #79c0ff; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; margin: 6px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .minigame-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 9px; text-align: center; }
+  .tap-btn { width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, #2f81f7, #1158c7); border: 3px solid #79c0ff; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; margin: 5px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 
   .shop-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .shop-card.locked { opacity: 0.55; border-style: dashed; }
@@ -91,7 +91,6 @@
   .shop-btn.owned { background: #21262d; color: #56d364; border: 1px solid #238636; }
   .shop-btn.locked-btn { background: #21262d; color: #8b949e; cursor: not-allowed; }
 
-  /* 5 вкладок у нижній навігації */
   .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); background: #181f2c; border-top: 1px solid #2b323b; padding: 5px 2px; flex-shrink: 0; }
   .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #8b949e; font-size: 10px; font-weight: 700; padding: 5px 1px; cursor: pointer; border-radius: 8px; }
   .nav-item.active { color: #f1e05a; background: rgba(241,224,90,0.12); }
@@ -100,31 +99,21 @@
   .screen-pad { padding: 10px 12px; background: radial-gradient(circle at top, #152238 0%, #0b0f17 70%); text-align: center; }
   .floating-auth-btn { background: linear-gradient(90deg, #1f6feb, #8957e5); color: #fff; border: 1px solid #79c0ff; padding: 6px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 
-  /* Головна заставка cover.jpg */
   .hero-cover {
     width: 100%; border-radius: 16px; overflow: hidden;
     border: 1.5px solid rgba(241,224,90,0.45);
     box-shadow: 0 8px 24px rgba(0,0,0,0.65);
     position: relative; margin: 4px 0; flex-shrink: 0;
   }
-  .hero-cover img {
-    width: 100%; height: 225px; object-fit: cover; display: block;
-  }
+  .hero-cover img { width: 100%; height: 225px; object-fit: cover; display: block; }
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(11,15,23,0.05) 45%, rgba(11,15,23,0.92) 100%);
     display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
     padding: 10px;
   }
-  .hero-title {
-    font-size: 20px; font-weight: 900; color: #f1e05a;
-    text-shadow: 0 2px 8px #000; letter-spacing: 0.8px;
-  }
-  .hero-sub {
-    font-size: 11px; color: #e6edf3; font-weight: 700;
-    background: rgba(24,31,44,0.85); padding: 3px 10px; border-radius: 12px;
-    border: 1px solid rgba(241,224,90,0.3); margin-top: 4px;
-  }
+  .hero-title { font-size: 20px; font-weight: 900; color: #f1e05a; text-shadow: 0 2px 8px #000; letter-spacing: 0.8px; }
+  .hero-sub { font-size: 11px; color: #e6edf3; font-weight: 700; background: rgba(24,31,44,0.85); padding: 3px 10px; border-radius: 12px; border: 1px solid rgba(241,224,90,0.3); margin-top: 4px; }
 
   .city-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; margin: 4px 0; }
   .city-card { background: rgba(22,27,34,0.9); border: 1px solid #30363d; border-radius: 9px; padding: 6px 4px; text-align: center; cursor: pointer; }
@@ -192,7 +181,6 @@
       </div>
     </div>
 
-    <!-- Картинка-заставка з Котом Батоном та зарядною станцією -->
     <div class="hero-cover" style="z-index:10;">
       <img src="cover.jpg" alt="Вижити в блекаут">
       <div class="hero-overlay">
@@ -229,8 +217,8 @@
         <div class="weather-box" id="weather-txt">📍 Дніпро • 08:00 • -2°C</div>
       </div>
       <div class="top-right">
-        <div class="currency-badge uah-badge">₴ <span id="money">300</span></div>
-        <div class="currency-badge candles-badge">🕯️ <span id="candles">15</span></div>
+        <div class="currency-badge uah-badge">₴ <span id="money">250</span></div>
+        <div class="currency-badge candles-badge">🕯️ <span id="candles">12</span></div>
         <button type="button" class="icon-btn" onclick="openGallery()">🏅</button>
         <button type="button" class="icon-btn music-toggle" onclick="toggleMusic()">🔇</button>
         <button type="button" class="icon-btn" onclick="openMenu()">☰</button>
@@ -241,20 +229,20 @@
 
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-top"><span>🔋 Заряд</span><span id="val-power">85%</span></div>
-        <div class="bar-bg"><div id="bar-power" class="bar-fill" style="width:85%"></div></div>
+        <div class="stat-top"><span>🔋 Заряд</span><span id="val-power">80%</span></div>
+        <div class="bar-bg"><div id="bar-power" class="bar-fill" style="width:80%"></div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-top"><span>🔥 Тепло</span><span id="val-heat">85%</span></div>
-        <div class="bar-bg"><div id="bar-heat" class="bar-fill" style="width:85%"></div></div>
+        <div class="stat-top"><span>🔥 Тепло</span><span id="val-heat">80%</span></div>
+        <div class="bar-bg"><div id="bar-heat" class="bar-fill" style="width:80%"></div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-top"><span>🧠 Нерви</span><span id="val-nerves">85%</span></div>
-        <div class="bar-bg"><div id="bar-nerves" class="bar-fill" style="width:85%"></div></div>
+        <div class="stat-top"><span>🧠 Нерви</span><span id="val-nerves">80%</span></div>
+        <div class="bar-bg"><div id="bar-nerves" class="bar-fill" style="width:80%"></div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-top"><span>🥫 Їжа</span><span id="val-food">85%</span></div>
-        <div class="bar-bg"><div id="bar-food" class="bar-fill" style="width:85%"></div></div>
+        <div class="stat-top"><span>🥫 Їжа</span><span id="val-food">80%</span></div>
+        <div class="bar-bg"><div id="bar-food" class="bar-fill" style="width:80%"></div></div>
       </div>
     </div>
 
@@ -335,18 +323,25 @@
       </div>
     </div>
 
-    <!-- Вкладка 3: Підзарядка та Друзі -->
+    <!-- Вкладка 3: Бонуси (Реклама, Друзі, 4G, Динамо) -->
     <div id="tab-games" class="tab-content">
       <div class="minigame-box" style="border-color:#d29922; background:rgba(210,153,34,0.08);">
         <div style="font-weight:800; color:#f1e05a;">📺 Гуманітарна допомога</div>
-        <div style="font-size:11px; color:#c9d1d9; margin:4px 0;">Подивись короткий ролик та отримай <b>+15 Свічок 🕯️</b> і <b>+300 ₴</b></div>
-        <button type="button" class="npc-btn btn-ad" style="padding:10px; font-weight:800;" onclick="watchAdForCandles(event)">ОТРИМАТИ +15 🕯️ ТА +300 ₴</button>
+        <div style="font-size:11px; color:#c9d1d9; margin:3px 0;">Подивись ролик та отримай <b>+15 Свічок 🕯️</b> і <b>+300 ₴</b></div>
+        <button type="button" class="npc-btn btn-ad" style="padding:9px; font-weight:800;" onclick="watchAdForCandles(event)">ОТРИМАТИ +15 🕯️ ТА +300 ₴</button>
       </div>
 
       <div class="minigame-box" style="border-color:#58a6ff; background:rgba(31,111,235,0.1);">
         <div style="font-weight:800; color:#79c0ff;">👥 Запроси друга — отримай бонус!</div>
-        <div style="font-size:11px; color:#c9d1d9; margin:4px 0;">За кожного друга, який зайде за твоїм посиланням: <b>+25 🕯️ та +500 ₴</b> (Запрошено: <b id="ref-counter-tab">0</b>)</div>
-        <button type="button" class="npc-btn btn-ref" style="padding:10px; font-weight:800;" onclick="inviteFriend()">📤 НАДІСЛАТИ ЗАПРОШЕННЯ</button>
+        <div style="font-size:11px; color:#c9d1d9; margin:3px 0;">За кожного друга: <b>+25 🕯️ та +500 ₴</b> (Запрошено: <b id="ref-counter-tab">0</b>)</div>
+        <button type="button" class="npc-btn btn-ref" style="padding:9px; font-weight:800;" onclick="inviteFriend()">📤 НАДІСЛАТИ ЗАПРОШЕННЯ</button>
+      </div>
+
+      <div class="minigame-box">
+        <div style="font-weight:800; color:#58a6ff;">📡 Зловити 4G біля вікна</div>
+        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (+120 ₴ та +15% 🧠)</div>
+        <div style="font-size:18px; margin:4px 0;" id="signal-bar">📶 🔴 Пошук...</div>
+        <button type="button" class="npc-btn" style="background:#1f6feb; padding:8px;" onclick="catchSignal(event)">ЗЛОВИТИ СИГНАЛ!</button>
       </div>
 
       <div class="minigame-box">
@@ -362,7 +357,7 @@
     <!-- Вкладка 4: Магазин -->
     <div id="tab-shop" class="tab-content"></div>
 
-    <!-- Вкладка 5: Рівні виживання (перенесено сюди!) -->
+    <!-- Вкладка 5: Рівні виживання -->
     <div id="tab-levels" class="tab-content">
       <div style="display:flex; justify-content:space-between; align-items:center; background:#161b22; padding:8px 10px; border-radius:10px; border:1px solid #30363d;">
         <div>
@@ -374,7 +369,6 @@
       <div class="levels-list" id="levels-list"></div>
     </div>
 
-    <!-- Нижня навігація з 5 стовпцями -->
     <div class="bottom-nav">
       <div class="nav-item active" onclick="switchTab('room', this)"><span class="nav-icon">🏠</span><span>Кімната</span></div>
       <div class="nav-item" onclick="switchTab('neighbors', this)"><span class="nav-icon">🚪</span><span>Сусіди</span></div>
@@ -573,7 +567,6 @@
             localStorage.setItem('blackout_user', JSON.stringify(userProfile));
             updateAuthBtn();
           }
-          // Обробка реферального переходу ?startapp=ref_...
           const startParam = tg.initDataUnsafe.start_param || new URLSearchParams(window.location.search).get('tgWebAppStartParam') || '';
           if (startParam && startParam.startsWith('ref_') && !campaign.refBy) {
             const inviterId = startParam.replace('ref_', '');
@@ -600,7 +593,6 @@
     checkIncomingReferrals();
   }
 
-  // Перевірка реальних запрошених друзів через Supabase
   async function checkIncomingReferrals() {
     if (!userProfile.uid) return;
     try {
@@ -862,8 +854,8 @@
   }
 
   let lightOn = false, routerOn = false, heaterOn = false;
-  let dynamoClicks = 0, adReviveUsed = false;
-  let timer = null;
+  let dynamoClicks = 0, signalGreen = false, adReviveUsed = false;
+  let timer = null, signalTimer = null;
 
   function showScreen(id) {
     if (id === 'screen-start' || id === 'screen-play') lastMainScreen = id;
@@ -922,6 +914,7 @@
 
   function openMenu() {
     clearInterval(timer);
+    clearInterval(signalTimer);
     updateHomeBadges();
     showScreen('screen-start');
     checkContinueButton();
@@ -993,8 +986,14 @@
     updateStatsUI();
 
     clearInterval(timer);
-    // 3.2 секунди на 1 ігрову годину (~12.5 хв на 10 днів)
     timer = setInterval(gameTick, 3200);
+
+    clearInterval(signalTimer);
+    signalTimer = setInterval(() => {
+      signalGreen = Math.random() < 0.36;
+      const bar = document.getElementById('signal-bar');
+      if (bar) bar.innerText = signalGreen ? "📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!" : "📶 🔴 Пошук...";
+    }, 1100);
   }
 
   function gameTick() {
@@ -1176,6 +1175,20 @@
     clampAndCheck(); updateStatsUI(); saveGame();
   }
 
+  function catchSignal(e) {
+    haptic('medium');
+    sanitizeState(state);
+    if (signalGreen) {
+      state.money += 120; state.nerves += 15; signalGreen = false;
+      document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав!";
+      spawnFloat(e, "+120 ₴ +15% 🧠", "#56d364");
+    } else {
+      state.nerves -= 4;
+      spawnFloat(e, "-4% 🧠", "#ff7b72");
+    }
+    clampAndCheck(); updateStatsUI(); saveGame();
+  }
+
   function tapDynamo(e) {
     haptic('light');
     dynamoClicks++;
@@ -1248,6 +1261,7 @@
 
   function finishGame(win, reason) {
     clearInterval(timer);
+    clearInterval(signalTimer);
     try { localStorage.removeItem('blackout_save'); } catch (e) {}
 
     const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
@@ -1307,6 +1321,12 @@
         state.power = 65; state.heat = 65; state.nerves = 65; state.food = 65;
         showScreen('screen-play'); updateStatsUI(); saveGame();
         timer = setInterval(gameTick, 3200);
+        clearInterval(signalTimer);
+        signalTimer = setInterval(() => {
+          signalGreen = Math.random() < 0.36;
+          const bar = document.getElementById('signal-bar');
+          if (bar) bar.innerText = signalGreen ? "📶 🟢 ЗВ'ЯЗОК Є! ТИСНИ!" : "📶 🔴 Пошук...";
+        }, 1100);
       }).catch(() => alert("Реклама ще на модерації в Adsgram."));
     }
   }
