@@ -463,7 +463,6 @@
         method: 'POST',
         headers: {
           'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
           'Content-Type': 'application/json',
           'Prefer': 'resolution=merge-duplicates'
         },
@@ -493,8 +492,7 @@
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=user_id,name,city,days&updated_at=gte.${encodeURIComponent(sinceIso)}&order=days.desc&limit=30`, {
         headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
+          'apikey': SUPABASE_KEY
         }
       });
       const rows = await res.json();
@@ -515,7 +513,7 @@
         `;
       }).join('');
     } catch (e) {
-      container.innerHTML = '<div style="padding:20px; color:#ff7b72;">Не вдалося завантажити рейтинг. Перевір інтернет або таблицю в Supabase.</div>';
+      container.innerHTML = '<div style="padding:20px; color:#ff7b72;">Не вдалося завантажити рейтинг. Перевір інтернет.</div>';
     }
   }
 
