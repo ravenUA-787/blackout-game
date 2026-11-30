@@ -105,7 +105,6 @@
   .city-name { font-size: 11.5px; font-weight: 800; color: #fff; }
   .city-bonus { font-size: 9px; color: #8b949e; margin-top: 2px; }
 
-  /* Сітка 10 рівнів виживання */
   .levels-list { display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1 1 auto; overflow-y: auto; margin: 6px 0; padding-right: 2px; }
   .level-card { background: rgba(22,27,34,0.92); border: 1px solid #30363d; border-radius: 11px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; gap: 8px; }
   .level-card.selected { border-color: #f1e05a; background: rgba(241,224,90,0.12); box-shadow: 0 0 12px rgba(241,224,90,0.15); }
@@ -113,7 +112,6 @@
   .level-card.locked { opacity: 0.52; cursor: not-allowed; }
   .lvl-badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 8px; white-space: nowrap; }
 
-  /* Галерея трофеїв */
   .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; flex: 1 1 auto; overflow-y: auto; margin: 8px 0; padding-bottom: 6px; }
   .trophy-card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .trophy-card.unlocked { border-color: rgba(241,224,90,0.55); background: linear-gradient(180deg, #1b2434 0%, #131822 100%); box-shadow: 0 4px 14px rgba(241,224,90,0.12); }
@@ -319,8 +317,8 @@
       </div>
     </div>
 
-    <!-- Вкладка 4: Магазин (відкривається по рівнях за ₴) -->
-    <div id="tab-shop" class="tab-content" id="shop-container"></div>
+    <!-- Вкладка 4: Магазин -->
+    <div id="tab-shop" class="tab-content"></div>
 
     <div class="bottom-nav">
       <div class="nav-item active" onclick="switchTab('room', this)"><span class="nav-icon">🏠</span><span>Кімната</span></div>
@@ -354,9 +352,9 @@
     <div style="width:100%;">
       <h2 style="color:#f1e05a; font-size:20px;">🏆 ОНЛАЙН ЛІДЕРБОРД</h2>
       <div class="lb-tabs">
-        <button type="button" class="lb-tab active" onclick="renderLeaderboard('day', this)">За День</button>
+        <button type="button" class="lb-tab active" onclick="renderLeaderboard('all', this)">Увесь час</button>
         <button type="button" class="lb-tab" onclick="renderLeaderboard('week', this)">За Тиждень</button>
-        <button type="button" class="lb-tab" onclick="renderLeaderboard('month', this)">За Місяць</button>
+        <button type="button" class="lb-tab" onclick="renderLeaderboard('day', this)">За День</button>
       </div>
     </div>
     <div class="lb-list" id="lb-list"></div>
@@ -385,7 +383,6 @@
   let AdController = null;
   let lastMainScreen = 'screen-start';
 
-  // --- КОНФІГУРАЦІЯ 10 РІВНІВ ВИЖИВАННЯ ---
   const LEVELS = [
     { id: 1, title: "Осінні віялові", targetDays: 10, temp: "-2°C", drainMult: 0.85, rewardCandles: 15, rewardMoney: 400, unlockText: "Термобілизна + Закупівля їжі", trophyName: "Монета «Перша іскра»" },
     { id: 2, title: "Перші заморозки", targetDays: 14, temp: "-6°C", drainMult: 0.95, rewardCandles: 20, rewardMoney: 600, unlockText: "Оптоволокно (GPON)", trophyName: "Значок «На зв'язку»" },
@@ -399,7 +396,6 @@
     { id: 10, title: "Рік у блекауті (Фінал)", targetDays: 365, temp: "-10°C", drainMult: 1.60, rewardCandles: 200, rewardMoney: 5000, unlockText: "Статус Легенди України", trophyName: "Золота корона Кота Батона" }
   ];
 
-  // --- МАГАЗИН З ПОЕТАПНИМ ВІДКРИТТЯМ ПО РІВНЯХ ---
   const SHOP_ITEMS = [
     { id: 'food_pack', reqLvl: 1, oneTime: false, priceUah: 180, priceCandles: 0, title: "🥫 Пакет продуктів з АТБ", desc: "+35% Їжі миттєво" },
     { id: 'warm', reqLvl: 1, oneTime: true, priceUah: 350, priceCandles: 0, title: "🧸 Термобілизна + Плед", desc: "Тепло тримається на 35% довше" },
@@ -412,7 +408,6 @@
     { id: 'exchange', reqLvl: 1, oneTime: false, priceUah: 0, priceCandles: 5, title: "💱 Обмін свічок на гривні", desc: "Обміняти 5 🕯️ на +400 ₴" }
   ];
 
-  // --- 10 УНІКАЛЬНИХ SVG-КАРТИНОК ДЛЯ ГАЛЕРЕЇ ТРОФЕЇВ ---
   function getTrophySVG(lvlId, unlocked) {
     if (!unlocked) {
       return `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -487,13 +482,7 @@
     return `<svg viewBox="0 0 100 100" width="100%" height="100%">${arts[lvlId] || arts[1]}</svg>`;
   }
 
-  // --- ЗБЕРЕЖЕННЯ ПРОГРЕСУ КАМПАНІЇ ТА ТРОФЕЇВ ---
-  let campaign = {
-    maxUnlockedLevel: 1,
-    completedLevels: [],
-    trophies: [],
-    totalBestDays: 0
-  };
+  let campaign = { maxUnlockedLevel: 1, completedLevels: [], trophies: [], totalBestDays: 0 };
   try {
     const savedCamp = JSON.parse(localStorage.getItem('blackout_campaign'));
     if (savedCamp) campaign = { ...campaign, ...savedCamp };
@@ -504,7 +493,6 @@
   }
 
   let selectedLevelId = campaign.maxUnlockedLevel || 1;
-
   let userProfile = { uid: '', name: '', bestDays: 0 };
   try {
     userProfile = JSON.parse(localStorage.getItem('blackout_user')) || { uid: '', name: '', bestDays: 0 };
@@ -538,9 +526,8 @@
     } catch (e) {}
   }
 
-  // --- СИНХРОНІЗАЦІЯ З SUPABASE ---
   async function syncScoreToCloud() {
-    const score = Math.max(userProfile.bestDays, campaign.totalBestDays, state.days);
+    const score = Math.max(userProfile.bestDays || 0, campaign.totalBestDays || 0, state.days || 1);
     if (score < 1 || !userProfile.uid) return;
     const playerName = userProfile.name || ('Виживальник_' + userProfile.uid.slice(-4));
     try {
@@ -549,12 +536,12 @@
         headers: {
           'apikey': SUPABASE_KEY,
           'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates'
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
         },
         body: JSON.stringify({
           user_id: userProfile.uid,
           name: playerName,
-          city: state.city,
+          city: state.city || 'Дніпро',
           days: score,
           updated_at: new Date().toISOString()
         })
@@ -570,36 +557,47 @@
     const container = document.getElementById('lb-list');
     container.innerHTML = '<div style="padding:20px; color:#8b949e;">⏳ Завантаження онлайн-рейтингу...</div>';
 
-    const msMap = { day: 86400000, week: 604800000, month: 2592000000 };
-    const sinceIso = new Date(Date.now() - (msMap[period] || 86400000)).toISOString();
-
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=user_id,name,city,days&updated_at=gte.${encodeURIComponent(sinceIso)}&order=days.desc&limit=30`, {
-        headers: { 'apikey': SUPABASE_KEY }
-      });
-      const rows = await res.json();
-      if (!Array.isArray(rows) || rows.length === 0) {
-        container.innerHTML = '<div style="padding:20px; color:#8b949e;">Поки що немає рекордів за цей період. Стань першим!</div>';
-        return;
-      }
-      container.innerHTML = rows.map((u, i) => {
-        const isMe = u.user_id === userProfile.uid;
-        const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `#${i + 1}`));
-        return `<div class="lb-row ${isMe ? 'me' : ''}">
-          <div><b>${medal}</b> ${escapeHtml(u.name)} <span style="font-size:11px; color:#8b949e;">(${escapeHtml(u.city)})</span></div>
-          <div style="font-weight:800; color:#f1e05a;">${u.days} дн.</div>
-        </div>`;
-      }).join('');
-    } catch (e) {
-      container.innerHTML = '<div style="padding:20px; color:#ff7b72;">Не вдалося завантажити рейтинг.</div>';
+    let url = `${SUPABASE_URL}/rest/v1/leaderboard?select=user_id,name,city,days,updated_at&order=days.desc&limit=50`;
+    if (period === 'day' || period === 'week') {
+      const ms = period === 'day' ? 86400000 : 604800000;
+      const sinceIso = new Date(Date.now() - ms).toISOString();
+      url = `${SUPABASE_URL}/rest/v1/leaderboard?select=user_id,name,city,days,updated_at&updated_at=gte.${encodeURIComponent(sinceIso)}&order=days.desc&limit=50`;
     }
+
+    let rows = [];
+    try {
+      const res = await fetch(url, { headers: { 'apikey': SUPABASE_KEY } });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) rows = data;
+      }
+    } catch (e) {}
+
+    // Гарантовано показуємо поточного гравця у списку, навіть якщо база ще не оновилась
+    const myScore = Math.max(userProfile.bestDays || 0, campaign.totalBestDays || 0, state.days || 1);
+    const myName = userProfile.name || ('Виживальник_' + userProfile.uid.slice(-4));
+    const idx = rows.findIndex(r => r.user_id === userProfile.uid);
+    if (idx >= 0) {
+      if (myScore > rows[idx].days) rows[idx].days = myScore;
+    } else {
+      rows.push({ user_id: userProfile.uid, name: myName, city: state.city || 'Дніпро', days: myScore });
+    }
+    rows.sort((a, b) => b.days - a.days);
+
+    container.innerHTML = rows.map((u, i) => {
+      const isMe = u.user_id === userProfile.uid;
+      const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `#${i + 1}`));
+      return `<div class="lb-row ${isMe ? 'me' : ''}">
+        <div><b>${medal}</b> ${escapeHtml(u.name)} <span style="font-size:11px; color:#8b949e;">(${escapeHtml(u.city)})</span></div>
+        <div style="font-weight:800; color:#f1e05a;">${u.days} дн.</div>
+      </div>`;
+    }).join('');
   }
 
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
-  // --- СНІГ ТА МУЗИКА ---
   function createSnowflakes() {
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
@@ -645,7 +643,6 @@
     else if (!musicMuted && lastMainScreen === 'screen-play') bgAudio.play().catch(() => {});
   });
 
-  // --- РЕНДЕР СПИСКУ 10 РІВНІВ ТА ГАЛЕРЕЇ ---
   function renderLevelsList() {
     const listEl = document.getElementById('levels-list');
     listEl.innerHTML = LEVELS.map(lvl => {
@@ -719,7 +716,6 @@
     }).join('');
   }
 
-  // --- ІГРОВИЙ СТАН ТА ЛОГІКА ---
   let state = {
     level: 1,
     power: 85, heat: 85, nerves: 85, food: 85,
@@ -728,6 +724,16 @@
     city: 'Дніпро',
     upgrades: {}
   };
+
+  function sanitizeState(s) {
+    if (!s || typeof s !== 'object') return;
+    if (!Number.isFinite(Number(s.money))) s.money = 300;
+    if (!Number.isFinite(Number(s.candles))) s.candles = 15;
+    if (!Number.isFinite(Number(s.level)) || s.level < 1) s.level = 1;
+    if (!Number.isFinite(Number(s.days)) || s.days < 1) s.days = 1;
+    if (!Number.isFinite(Number(s.hours))) s.hours = 8;
+    if (!s.upgrades || typeof s.upgrades !== 'object') s.upgrades = {};
+  }
 
   let lightOn = false, routerOn = false, heaterOn = false;
   let dynamoClicks = 0, signalGreen = false, adReviveUsed = false;
@@ -750,9 +756,10 @@
   }
 
   function saveGame() {
+    sanitizeState(state);
     try {
       localStorage.setItem('blackout_save', JSON.stringify(state));
-      if (state.days > userProfile.bestDays) {
+      if (state.days > (userProfile.bestDays || 0)) {
         userProfile.bestDays = state.days;
         localStorage.setItem('blackout_user', JSON.stringify(userProfile));
         syncScoreToCloud();
@@ -783,7 +790,8 @@
 
   function openLeaderboard() {
     showScreen('screen-leaderboard');
-    syncScoreToCloud().then(() => renderLeaderboard('day', document.querySelector('.lb-tab')));
+    syncScoreToCloud();
+    renderLeaderboard('all', document.querySelector('.lb-tab'));
   }
 
   function openMenu() {
@@ -821,7 +829,7 @@
       city: c,
       upgrades: {}
     };
-    if (userProfile.bestDays < 1) {
+    if ((userProfile.bestDays || 0) < 1) {
       userProfile.bestDays = 1;
       try { localStorage.setItem('blackout_user', JSON.stringify(userProfile)); } catch (e) {}
     }
@@ -839,12 +847,16 @@
     startMusic();
     try {
       const s = JSON.parse(localStorage.getItem('blackout_save'));
-      if (s) state = s;
+      if (s) {
+        sanitizeState(s);
+        state = { ...state, ...s };
+      }
     } catch (e) {}
     launchLoop();
   }
 
   function launchLoop() {
+    sanitizeState(state);
     showScreen('screen-play');
     document.getElementById('btn-ad-revive').classList.remove('hidden');
     document.getElementById('btn-next-level').classList.add('hidden');
@@ -865,6 +877,7 @@
   }
 
   function gameTick() {
+    sanitizeState(state);
     const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
     state.hours++;
     if (state.hours >= 24) {
@@ -994,6 +1007,7 @@
 
   function doFreelanceWork(e) {
     haptic('medium');
+    sanitizeState(state);
     if (!routerOn && !lightOn) {
       spawnFloat(e, "Увімкни Wi-Fi!", "#ff7b72");
       return;
@@ -1028,6 +1042,7 @@
 
   function interactNPC(w, e) {
     haptic('medium');
+    sanitizeState(state);
     if (w === 'tolya' && state.candles >= 3) { state.candles -= 3; state.power += 35; spawnFloat(e, "+35% 🔋", "#58a6ff"); }
     else if (w === 'galya' && state.candles >= 2) { state.candles -= 2; state.food += 35; state.heat += 15; spawnFloat(e, "+35% 🥫", "#d29922"); }
     else if (w === 'artur' && state.candles >= 2) { state.candles -= 2; state.nerves += 30; spawnFloat(e, "+30% 🧠", "#a371f7"); }
@@ -1049,6 +1064,7 @@
 
   function catchSignal(e) {
     haptic('medium');
+    sanitizeState(state);
     if (signalGreen) {
       state.money += 120; state.nerves += 15; signalGreen = false;
       document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав!";
@@ -1062,6 +1078,7 @@
 
   function buyShopItem(id, e) {
     haptic('medium');
+    sanitizeState(state);
     const item = SHOP_ITEMS.find(x => x.id === id);
     if (!item || state.level < item.reqLvl) return;
     if (item.oneTime && state.upgrades[id]) return;
@@ -1102,12 +1119,13 @@
   }
 
   function updateStatsUI() {
+    sanitizeState(state);
     const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
     document.getElementById('lvl-num').innerText = lvl.id;
     document.getElementById('days').innerText = state.days;
     document.getElementById('target-days').innerText = lvl.targetDays;
-    document.getElementById('money').innerText = state.money;
-    document.getElementById('candles').innerText = state.candles;
+    document.getElementById('money').innerText = Math.round(state.money);
+    document.getElementById('candles').innerText = Math.round(state.candles);
     const hr = state.hours < 10 ? "0" + state.hours : state.hours;
     document.getElementById('weather-txt').innerText = `📍 ${state.city} • ${hr}:00 • ${lvl.temp}`;
 
@@ -1131,7 +1149,7 @@
       if (!campaign.completedLevels.includes(lvl.id)) campaign.completedLevels.push(lvl.id);
       if (!campaign.trophies.includes(lvl.id)) campaign.trophies.push(lvl.id);
       if (lvl.id >= campaign.maxUnlockedLevel && lvl.id < 10) campaign.maxUnlockedLevel = lvl.id + 1;
-      if (state.days > campaign.totalBestDays) campaign.totalBestDays = state.days;
+      if (state.days > (campaign.totalBestDays || 0)) campaign.totalBestDays = state.days;
       saveCampaign();
 
       trophyBox.innerHTML = getTrophySVG(lvl.id, true);
@@ -1159,6 +1177,7 @@
 
   function watchAdForCandles(e) {
     initSDKs();
+    sanitizeState(state);
     if (AdController) {
       AdController.show().then(() => {
         state.candles += 15;
