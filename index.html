@@ -22,7 +22,7 @@
   .screen.active { display: flex; }
 
   .snow-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
-  .snowflake { position: absolute; top: -15px; color: #fff; opacity: 0.75; animation: snowFall linear infinite; }
+  .snowflake { position: absolute; top: -15px; color: #fff; opacity: 0.7; animation: snowFall linear infinite; }
   @keyframes snowFall { 0% { transform: translateY(-10px); } 100% { transform: translateY(880px); } }
 
   .garland-strip { display: flex; justify-content: space-around; width: 100%; padding: 2px 0 6px; margin-bottom: 4px; border-bottom: 1px dashed rgba(241,224,90,0.25); }
@@ -33,12 +33,14 @@
   .bulb:nth-child(4n+4) { background: #58a6ff; box-shadow: 0 0 8px #58a6ff; animation-delay: 1.05s; }
   @keyframes twinkle { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.15); } }
 
-  .top-bar { background: #181f2c; padding: 8px 10px; border-bottom: 1px solid #2b323b; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
-  .time-box { font-size: 14.5px; font-weight: 800; color: #f1e05a; }
-  .weather-box { font-size: 11px; color: #8b949e; }
-  .top-right { display: flex; align-items: center; gap: 5px; }
-  .candles-badge { background: rgba(241,224,90,0.15); border: 1px solid #f1e05a; color: #f1e05a; padding: 4px 7px; border-radius: 10px; font-weight: 800; font-size: 12.5px; }
-  .icon-btn { background: #21262d; border: 1px solid #30363d; color: #fff; padding: 5px 8px; border-radius: 10px; font-size: 13.5px; cursor: pointer; }
+  .top-bar { background: #181f2c; padding: 7px 9px; border-bottom: 1px solid #2b323b; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; gap: 4px; }
+  .time-box { font-size: 13.5px; font-weight: 800; color: #f1e05a; }
+  .weather-box { font-size: 10.5px; color: #8b949e; }
+  .top-right { display: flex; align-items: center; gap: 4px; }
+  .currency-badge { padding: 4px 6px; border-radius: 9px; font-weight: 800; font-size: 11.5px; white-space: nowrap; }
+  .uah-badge { background: rgba(86,211,100,0.14); border: 1px solid #56d364; color: #56d364; }
+  .candles-badge { background: rgba(241,224,90,0.15); border: 1px solid #f1e05a; color: #f1e05a; }
+  .icon-btn { background: #21262d; border: 1px solid #30363d; color: #fff; padding: 5px 7px; border-radius: 9px; font-size: 13px; cursor: pointer; }
 
   .power-banner { text-align: center; padding: 5px; font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
   .power-off { background: #3d1418; color: #ff7b72; border-bottom: 1px solid #da3633; }
@@ -54,53 +56,71 @@
   #bar-nerves { background: #a371f7; }
   #bar-food { background: #d29922; }
 
-  .news-ticker { background: #1c2331; padding: 6px 10px; margin: 6px 10px 0; border-radius: 8px; border-left: 3px solid #f1e05a; display: flex; align-items: center; gap: 8px; min-height: 44px; flex-shrink: 0; }
+  .news-ticker { background: #1c2331; padding: 6px 10px; margin: 6px 10px 0; border-radius: 8px; border-left: 3px solid #f1e05a; display: flex; align-items: center; gap: 8px; min-height: 42px; flex-shrink: 0; }
   .news-icon { font-size: 20px; }
-  .news-text { font-size: 12px; line-height: 1.3; color: #e6edf3; }
+  .news-text { font-size: 11.5px; line-height: 1.3; color: #e6edf3; }
 
-  .tab-content { flex: 1 1 auto; padding: 8px 10px; overflow-y: auto; display: none; flex-direction: column; gap: 8px; min-height: 0; }
+  .tab-content { flex: 1 1 auto; padding: 8px 10px; overflow-y: auto; display: none; flex-direction: column; gap: 7px; min-height: 0; }
   .tab-content.active { display: flex; }
 
   .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .device-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+  .device-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 9px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
   .device-card:active { transform: scale(0.96); }
   .device-card.active-dev { border-color: #2f81f7; background: #172336; }
   .device-card.ready-charge { border-color: #238636; background: #132b1e; animation: pulse 1s infinite; }
-  .dev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .dev-emoji { font-size: 22px; }
+  .dev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .dev-emoji { font-size: 21px; }
   .dev-badge { font-size: 9.5px; padding: 2px 5px; border-radius: 5px; background: #21262d; color: #8b949e; font-weight: 700; }
   .active-dev .dev-badge { background: #1f6feb; color: #fff; }
-  .dev-title { font-size: 12.5px; font-weight: 700; color: #fff; }
-  .dev-desc { font-size: 10.5px; color: #8b949e; margin-top: 2px; }
+  .dev-title { font-size: 12px; font-weight: 700; color: #fff; }
+  .dev-desc { font-size: 10px; color: #8b949e; margin-top: 2px; }
 
-  .npc-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 10px; }
-  .npc-avatar { width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; background: #21262d; border: 1px solid #30363d; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .npc-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 9px; display: flex; align-items: center; gap: 10px; }
+  .npc-avatar { width: 50px; height: 50px; flex-shrink: 0; border-radius: 12px; background: #21262d; border: 1px solid #30363d; display: flex; align-items: center; justify-content: center; font-size: 26px; }
   .npc-info { flex-grow: 1; }
   .npc-name { font-size: 13px; font-weight: 800; color: #f1e05a; }
   .npc-role { font-size: 10.5px; color: #8b949e; margin-bottom: 4px; }
   .npc-btn { background: #21262d; border: 1px solid #30363d; color: #fff; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; width: 100%; }
 
   .minigame-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 10px; text-align: center; }
-  .tap-btn { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle, #2f81f7, #1158c7); border: 3px solid #79c0ff; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; margin: 6px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .tap-btn { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle, #2f81f7, #1158c7); border: 3px solid #79c0ff; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; margin: 6px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 
   .shop-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .shop-btn { background: #238636; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; min-width: 68px; }
-  .shop-btn.owned { background: #21262d; color: #8b949e; }
+  .shop-card.locked { opacity: 0.55; border-style: dashed; }
+  .shop-btn { background: #238636; color: #fff; border: none; padding: 8px 10px; border-radius: 8px; font-weight: 800; font-size: 11.5px; cursor: pointer; min-width: 76px; text-align: center; }
+  .shop-btn.owned { background: #21262d; color: #56d364; border: 1px solid #238636; }
+  .shop-btn.locked-btn { background: #21262d; color: #8b949e; cursor: not-allowed; }
 
   .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); background: #181f2c; border-top: 1px solid #2b323b; padding: 6px 4px; flex-shrink: 0; }
   .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #8b949e; font-size: 11px; font-weight: 700; padding: 6px 2px; cursor: pointer; border-radius: 8px; }
   .nav-item.active { color: #f1e05a; background: rgba(241,224,90,0.12); }
   .nav-icon { font-size: 17px; }
 
-  .screen-pad { padding: 12px 14px; background: radial-gradient(circle at top, #152238 0%, #0b0f17 70%); text-align: center; }
-  .hero-art { width: 100%; border-radius: 14px; border: 1px solid rgba(241,224,90,0.35); overflow: hidden; margin-bottom: 8px; flex-shrink: 0; }
-  .floating-auth-btn { background: linear-gradient(90deg, #1f6feb, #8957e5); color: #fff; border: 1px solid #79c0ff; padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .screen-pad { padding: 10px 12px; background: radial-gradient(circle at top, #152238 0%, #0b0f17 70%); text-align: center; }
+  .floating-auth-btn { background: linear-gradient(90deg, #1f6feb, #8957e5); color: #fff; border: 1px solid #79c0ff; padding: 6px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 
-  .city-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin: 6px 0; }
-  .city-card { background: rgba(22,27,34,0.9); border: 1px solid #30363d; border-radius: 10px; padding: 8px; text-align: left; cursor: pointer; }
-  .city-card.selected { border-color: #f1e05a; background: rgba(241,224,90,0.14); }
-  .city-name { font-size: 13px; font-weight: 800; color: #fff; }
-  .city-bonus { font-size: 10px; color: #8b949e; margin-top: 2px; }
+  .city-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; margin: 4px 0; }
+  .city-card { background: rgba(22,27,34,0.9); border: 1px solid #30363d; border-radius: 9px; padding: 6px 4px; text-align: center; cursor: pointer; }
+  .city-card.selected { border-color: #f1e05a; background: rgba(241,224,90,0.16); }
+  .city-name { font-size: 11.5px; font-weight: 800; color: #fff; }
+  .city-bonus { font-size: 9px; color: #8b949e; margin-top: 2px; }
+
+  /* Сітка 10 рівнів виживання */
+  .levels-list { display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1 1 auto; overflow-y: auto; margin: 6px 0; padding-right: 2px; }
+  .level-card { background: rgba(22,27,34,0.92); border: 1px solid #30363d; border-radius: 11px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; gap: 8px; }
+  .level-card.selected { border-color: #f1e05a; background: rgba(241,224,90,0.12); box-shadow: 0 0 12px rgba(241,224,90,0.15); }
+  .level-card.completed { border-color: #238636; }
+  .level-card.locked { opacity: 0.52; cursor: not-allowed; }
+  .lvl-badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 8px; white-space: nowrap; }
+
+  /* Галерея трофеїв */
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; flex: 1 1 auto; overflow-y: auto; margin: 8px 0; padding-bottom: 6px; }
+  .trophy-card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .trophy-card.unlocked { border-color: rgba(241,224,90,0.55); background: linear-gradient(180deg, #1b2434 0%, #131822 100%); box-shadow: 0 4px 14px rgba(241,224,90,0.12); }
+  .trophy-card.locked-trophy { opacity: 0.55; }
+  .trophy-art { width: 88px; height: 88px; margin-bottom: 6px; }
+  .trophy-title { font-size: 12px; font-weight: 800; color: #f1e05a; }
+  .trophy-sub { font-size: 10px; color: #8b949e; margin-top: 2px; }
 
   .lb-tabs { display: flex; gap: 6px; width: 100%; margin: 10px 0; }
   .lb-tab { flex: 1; background: #161b22; border: 1px solid #30363d; color: #8b949e; padding: 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -110,8 +130,8 @@
   .lb-row.me { border-color: #56d364; background: rgba(35,134,54,0.15); }
 
   .input-field { width: 100%; background: #161b22; border: 1px solid #30363d; color: #fff; padding: 12px; border-radius: 10px; font-size: 16px; margin: 10px 0; outline: none; }
-  .btn-big { background: #238636; color: #fff; border: none; padding: 14px 16px; border-radius: 12px; font-size: 15px; font-weight: 800; width: 100%; margin-top: 6px; cursor: pointer; }
-  .btn-xmas { background: linear-gradient(90deg, #1b7f37, #2ea043); border: 1px solid rgba(241,224,90,0.4); }
+  .btn-big { background: #238636; color: #fff; border: none; padding: 13px 14px; border-radius: 12px; font-size: 14.5px; font-weight: 800; width: 100%; margin-top: 5px; cursor: pointer; flex-shrink: 0; }
+  .btn-xmas { background: linear-gradient(90deg, #1b7f37, #2ea043); border: 1px solid rgba(241,224,90,0.45); }
   .btn-ad { background: linear-gradient(90deg, #d29922, #f1e05a); color: #000; }
   .hidden { display: none !important; }
   .float-text { position: fixed; font-weight: 900; font-size: 15px; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 999; text-shadow: 0 2px 4px #000; }
@@ -126,101 +146,54 @@
 
 <div id="game-container" class="dark-mode">
 
-  <!-- ЕКРАН 1: СТАРТ -->
+  <!-- ЕКРАН 1: КАМПАНІЯ (10 РІВНІВ) -->
   <div id="screen-start" class="screen screen-pad active">
     <div class="snow-layer" id="snow-layer"></div>
-    <div style="width:100%; z-index:10;">
+    <div style="width:100%; z-index:10; flex-shrink:0;">
       <div class="garland-strip">
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
-      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-        <button type="button" class="floating-auth-btn" id="auth-status-btn" onclick="showScreen('screen-auth')">👤 Вхід / Реєстрація</button>
-        <div style="display:flex; gap:6px;">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:4px;">
+        <button type="button" class="floating-auth-btn" id="auth-status-btn" onclick="showScreen('screen-auth')">👤 Профіль</button>
+        <div style="display:flex; gap:4px;">
+          <button type="button" class="icon-btn" style="font-weight:800; color:#f1e05a;" onclick="openGallery()">🏅 Галерея</button>
           <button type="button" class="icon-btn music-toggle" onclick="toggleMusic()">🔇</button>
           <button type="button" class="icon-btn" style="font-weight:800;" onclick="openLeaderboard()">🏆 Топ</button>
         </div>
       </div>
-    </div>
 
-    <div class="hero-art" style="z-index:10;">
-      <svg viewBox="0 0 400 155" width="100%" height="145" style="display:block; background:linear-gradient(180deg, #090e1a 0%, #16243b 100%);">
-        <polygon points="338,14 341,23 350,23 343,29 345,38 338,32 331,38 333,29 326,23 335,23" fill="#f1e05a"/>
-        <circle cx="55" cy="22" r="1.5" fill="#fff"/>
-        <circle cx="145" cy="16" r="2" fill="#fff"/>
-        <circle cx="245" cy="26" r="1.5" fill="#fff"/>
-        <rect x="22" y="55" width="75" height="100" fill="#0d1117" stroke="#21262d"/>
-        <rect x="22" y="53" width="75" height="4" rx="2" fill="#e6edf3"/>
-        <rect x="112" y="34" width="98" height="121" fill="#10151d" stroke="#2b323b"/>
-        <rect x="112" y="32" width="98" height="4" rx="2" fill="#e6edf3"/>
-        <rect x="224" y="60" width="80" height="95" fill="#0d1117" stroke="#21262d"/>
-        <rect x="224" y="58" width="80" height="4" rx="2" fill="#e6edf3"/>
-        <polygon points="348,68 328,96 368,96" fill="#1b7f37"/>
-        <polygon points="348,84 323,115 373,115" fill="#238636"/>
-        <polygon points="348,100 318,134 378,134" fill="#2ea043"/>
-        <polygon points="348,59 350,64 355,64 351,67 352,72 348,69 344,72 345,67 341,64 346,64" fill="#f1e05a"/>
-        <circle cx="342" cy="90" r="2.2" fill="#ff7b72"/>
-        <circle cx="355" cy="105" r="2.2" fill="#f1e05a"/>
-        <circle cx="336" cy="122" r="2.2" fill="#58a6ff"/>
-        <rect x="38" y="74" width="14" height="18" fill="#161b22"/>
-        <rect x="66" y="74" width="14" height="18" fill="#f1e05a"/>
-        <rect x="130" y="52" width="18" height="22" fill="#58a6ff" opacity="0.85"/>
-        <rect x="166" y="52" width="18" height="22" fill="#161b22"/>
-        <rect x="130" y="84" width="18" height="22" fill="#161b22"/>
-        <rect x="166" y="84" width="18" height="22" fill="#f1e05a"/>
-        <circle cx="175" cy="100" r="4.5" fill="#0d1117"/>
-        <polygon points="171,97 179,97 175,89" fill="#da3633"/>
-        <circle cx="175" cy="89" r="1.5" fill="#fff"/>
-        <rect x="240" y="78" width="14" height="18" fill="#161b22"/>
-        <rect x="268" y="78" width="14" height="18" fill="#56d364" opacity="0.7"/>
-        <rect x="0" y="122" width="400" height="33" fill="rgba(13,17,23,0.85)"/>
-        <text x="200" y="144" text-anchor="middle" fill="#f1e05a" font-size="18" font-weight="900">🎄 ВИЖИТИ В БЛЕКАУТ 🎄</text>
-      </svg>
-    </div>
+      <div style="font-size:15px; font-weight:900; color:#f1e05a; letter-spacing:0.5px; margin-bottom:4px;">🎄 ВИЖИТИ В БЛЕКАУТ • 10 РІВНІВ</div>
 
-    <div style="width:100%; text-align:left; z-index:10;">
-      <div style="font-size:11.5px; font-weight:800; color:#f1e05a; margin-bottom:4px; display:flex; justify-content:space-between;">
-        <span>❄️ ОБЕРИ СВОЄ МІСТО:</span>
-        <span style="color:#8b949e;">Різдвяний сезон</span>
-      </div>
       <div class="city-grid" id="city-selector">
-        <div class="city-card selected" onclick="selectCity('Дніпро', this)">
-          <div class="city-name">🏭 Дніпро</div>
-          <div class="city-bonus">Заряд тримає +15% довше</div>
-        </div>
-        <div class="city-card" onclick="selectCity('Київ', this)">
-          <div class="city-name">🏛️ Київ</div>
-          <div class="city-bonus">+5 Свічок на старті</div>
-        </div>
-        <div class="city-card" onclick="selectCity('Харків', this)">
-          <div class="city-name">🛡️ Харків</div>
-          <div class="city-bonus">Нерви -25% втрат (залізні!)</div>
-        </div>
-        <div class="city-card" onclick="selectCity('Львів', this)">
-          <div class="city-name">☕ Львів</div>
-          <div class="city-bonus">Чай та кава гріють у 2р. краще</div>
-        </div>
+        <div class="city-card selected" onclick="selectCity('Дніпро', this)"><div class="city-name">🏭 Дніпро</div><div class="city-bonus">+15% заряд</div></div>
+        <div class="city-card" onclick="selectCity('Київ', this)"><div class="city-name">🏛️ Київ</div><div class="city-bonus">+5 🕯️ старт</div></div>
+        <div class="city-card" onclick="selectCity('Харків', this)"><div class="city-name">🛡️ Харків</div><div class="city-bonus">-25% нерви</div></div>
+        <div class="city-card" onclick="selectCity('Львів', this)"><div class="city-name">☕ Львів</div><div class="city-bonus">Чай х2 тепло</div></div>
       </div>
     </div>
 
-    <div style="width:100%; z-index:10;">
-      <button type="button" id="btn-continue" class="btn-big hidden" style="background:#1f6feb;" onclick="continueSavedGame()">▶️ ПРОДОВЖИТИ ГРУ</button>
-      <button type="button" class="btn-big btn-xmas" onclick="startNewGame()">🎄 ПОЧАТИ РІЗДВЯНЕ ВИЖИВАННЯ</button>
+    <div class="levels-list" id="levels-list" style="z-index:10;"></div>
+
+    <div style="width:100%; z-index:10; flex-shrink:0;">
+      <button type="button" id="btn-continue" class="btn-big hidden" style="background:#1f6feb;" onclick="continueSavedGame()">▶️ ПРОДОВЖИТИ ПОТОЧНИЙ ЕТАП</button>
+      <button type="button" id="btn-start-level" class="btn-big btn-xmas" onclick="startSelectedLevel()">🎄 ПОЧАТИ РІВЕНЬ 1 (10 ДНІВ)</button>
     </div>
   </div>
 
-  <!-- ЕКРАН 2: ГРА -->
+  <!-- ЕКРАН 2: САМА ГРА -->
   <div id="screen-play" class="screen">
     <div class="top-bar">
       <div>
-        <div class="time-box">День <span id="days">1</span> • <span id="hours">08</span>:00</div>
-        <div class="weather-box" id="weather-txt">📍 Дніпро • -8°C ❄️</div>
+        <div class="time-box">Рів. <span id="lvl-num">1</span> • День <span id="days">1</span>/<span id="target-days">10</span></div>
+        <div class="weather-box" id="weather-txt">📍 Дніпро • 08:00 • -2°C</div>
       </div>
       <div class="top-right">
-        <div class="candles-badge">🕯️ <span id="candles">15</span></div>
+        <div class="currency-badge uah-badge">₴ <span id="money">300</span></div>
+        <div class="currency-badge candles-badge">🕯️ <span id="candles">15</span></div>
+        <button type="button" class="icon-btn" onclick="openGallery()">🏅</button>
         <button type="button" class="icon-btn music-toggle" onclick="toggleMusic()">🔇</button>
-        <button type="button" class="icon-btn" onclick="openLeaderboard()">🏆</button>
         <button type="button" class="icon-btn" onclick="openMenu()">☰</button>
       </div>
     </div>
@@ -248,9 +221,10 @@
 
     <div class="news-ticker">
       <div class="news-icon" id="news-icon">🎄</div>
-      <div class="news-text" id="news-text">Скоро Різдво! Тримай заряд, грійся та піднімай своє місто в онлайн-рейтингу.</div>
+      <div class="news-text" id="news-text">Протримайся до кінця етапу, заробляй гривні та відкривай нові трофеї!</div>
     </div>
 
+    <!-- Вкладка 1: Кімната -->
     <div id="tab-room" class="tab-content active">
       <div class="device-grid">
         <div class="device-card" id="dev-station" onclick="clickStation(event)">
@@ -261,7 +235,12 @@
         <div class="device-card" id="dev-router" onclick="toggleDevice('router', event)">
           <div class="dev-header"><span class="dev-emoji">📶</span><span class="dev-badge" id="badge-router">ВИМК</span></div>
           <div class="dev-title">Роутер від павербанка</div>
-          <div class="dev-desc">Тримає нерви, їсть заряд</div>
+          <div class="dev-desc">Потрібен для роботи, їсть 🔋</div>
+        </div>
+        <div class="device-card" onclick="doFreelanceWork(event)">
+          <div class="dev-header"><span class="dev-emoji">💻</span><span class="dev-badge" style="color:#56d364;">+180 ₴</span></div>
+          <div class="dev-title">Віддалена робота</div>
+          <div class="dev-desc">Потрібен Wi-Fi (+180 ₴, -6% 🧠)</div>
         </div>
         <div class="device-card" id="dev-heater" onclick="toggleDevice('heater', event)">
           <div class="dev-header"><span class="dev-emoji">🌡️</span><span class="dev-badge" id="badge-heater">ВИМК</span></div>
@@ -278,14 +257,10 @@
           <div class="dev-title">Погладити Батона</div>
           <div class="dev-desc">Муркоче (+12% 🧠, +4% 🔥)</div>
         </div>
-        <div class="device-card" onclick="eatSnack(event)">
-          <div class="dev-header"><span class="dev-emoji">🥪</span><span class="dev-badge">ЇЖА</span></div>
-          <div class="dev-title">Бутерброди з сиром</div>
-          <div class="dev-desc">Перекус (+10% 🧠, -6% 🥫)</div>
-        </div>
       </div>
     </div>
 
+    <!-- Вкладка 2: Сусіди -->
     <div id="tab-neighbors" class="tab-content">
       <div class="npc-card">
         <div class="npc-avatar">👷‍♂️</div>
@@ -315,17 +290,18 @@
         <div class="npc-avatar">🎒</div>
         <div class="npc-info">
           <div class="npc-name">Кур'єр Glovo</div>
-          <div class="npc-role">Піца пішки без ліфта</div>
-          <button type="button" class="npc-btn" onclick="interactNPC('courier', event)">🍕 Піца (4 🕯️ → +45% 🥫 +25% 🧠)</button>
+          <div class="npc-role">Гаряча піца за гривні</div>
+          <button type="button" class="npc-btn" onclick="interactNPC('courier', event)">🍕 Замовити піцу (250 ₴ → +45% 🥫 +20% 🧠)</button>
         </div>
       </div>
     </div>
 
+    <!-- Вкладка 3: Підзарядка -->
     <div id="tab-games" class="tab-content">
       <div class="minigame-box" style="border-color:#d29922; background:rgba(210,153,34,0.08);">
         <div style="font-weight:800; color:#f1e05a;">📺 Гуманітарна допомога</div>
-        <div style="font-size:11px; color:#c9d1d9; margin:4px 0;">Подивись коротке відео та отримай <b>+15 Свічок 🕯️</b></div>
-        <button type="button" class="npc-btn btn-ad" style="padding:10px; font-weight:800;" onclick="watchAdForCandles(event)">ОТРИМАТИ +15 🕯️ ЗА РЕКЛАМУ</button>
+        <div style="font-size:11px; color:#c9d1d9; margin:4px 0;">Подивись ролик та отримай <b>+15 Свічок 🕯️</b> і <b>+300 ₴</b></div>
+        <button type="button" class="npc-btn btn-ad" style="padding:10px; font-weight:800;" onclick="watchAdForCandles(event)">ОТРИМАТИ +15 🕯️ ТА +300 ₴</button>
       </div>
       <div class="minigame-box">
         <div style="font-weight:800; color:#58a6ff;">⚡ Динамо-машина</div>
@@ -337,34 +313,14 @@
       </div>
       <div class="minigame-box">
         <div style="font-weight:800; color:#58a6ff;">📡 Зловити 4G біля вікна</div>
-        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (+3 🕯️ та +15% 🧠)</div>
+        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (+120 ₴ та +15% 🧠)</div>
         <div style="font-size:20px; margin:5px 0;" id="signal-bar">📶 🔴 Пошук...</div>
         <button type="button" class="npc-btn" style="background:#1f6feb; padding:9px;" onclick="catchSignal(event)">ЗЛОВИТИ СИГНАЛ!</button>
       </div>
     </div>
 
-    <div id="tab-shop" class="tab-content">
-      <div class="shop-card">
-        <div><div class="dev-title">📶 Оптоволокно (GPON)</div><div class="dev-desc">Нерви падають на 40% повільніше</div></div>
-        <button type="button" class="shop-btn" id="up-gpon" onclick="buyUpgrade('gpon', 12)">12 🕯️</button>
-      </div>
-      <div class="shop-card">
-        <div><div class="dev-title">🧸 Термобілизна + Плед</div><div class="dev-desc">Тепло тримається на 40% довше</div></div>
-        <button type="button" class="shop-btn" id="up-warm" onclick="buyUpgrade('warm', 10)">10 🕯️</button>
-      </div>
-      <div class="shop-card">
-        <div><div class="dev-title">🔋 Додатковий павербанк</div><div class="dev-desc">Заряд падає на 35% повільніше</div></div>
-        <button type="button" class="shop-btn" id="up-bat" onclick="buyUpgrade('bat', 15)">15 🕯️</button>
-      </div>
-      <div class="shop-card">
-        <div><div class="dev-title">🐈 Корм для Батона</div><div class="dev-desc">Кіт гріє та заспокоює у 2 рази краще</div></div>
-        <button type="button" class="shop-btn" id="up-cat" onclick="buyUpgrade('cat', 8)">8 🕯️</button>
-      </div>
-      <div class="shop-card">
-        <div><div class="dev-title">🎄 Різдвяна гірлянда «Роса»</div><div class="dev-desc">+2 Свічки щодня автоматично</div></div>
-        <button type="button" class="shop-btn" id="up-garland" onclick="buyUpgrade('garland', 14)">14 🕯️</button>
-      </div>
-    </div>
+    <!-- Вкладка 4: Магазин (відкривається по рівнях за ₴) -->
+    <div id="tab-shop" class="tab-content" id="shop-container"></div>
 
     <div class="bottom-nav">
       <div class="nav-item active" onclick="switchTab('room', this)"><span class="nav-icon">🏠</span><span>Кімната</span></div>
@@ -374,7 +330,17 @@
     </div>
   </div>
 
-  <!-- ЕКРАН 3: ПРОФІЛЬ -->
+  <!-- ЕКРАН 3: ГАЛЕРЕЯ ТРОФЕЇВ -->
+  <div id="screen-gallery" class="screen screen-pad">
+    <div style="width:100%; flex-shrink:0;">
+      <h2 style="color:#f1e05a; font-size:19px;">🏅 ГАЛЕРЕЯ ПАМ'ЯТНИХ ТРОФЕЇВ</h2>
+      <p style="font-size:11.5px; color:#8b949e; margin-top:2px;">Зібрано нагород: <b id="gallery-count" style="color:#56d364;">0 / 10</b></p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <button type="button" class="btn-big" style="background:#21262d;" onclick="goBackScreen()">Назад</button>
+  </div>
+
+  <!-- ЕКРАН 4: ПРОФІЛЬ -->
   <div id="screen-auth" class="screen screen-pad" style="justify-content:center;">
     <h2 style="color:#f1e05a; margin-bottom:6px;">👤 Профіль Виживальника</h2>
     <p style="font-size:13px; color:#8b949e;">Впиши свій нікнейм для онлайн-таблиці лідерів:</p>
@@ -383,7 +349,7 @@
     <button type="button" class="btn-big" style="background:#21262d;" onclick="goBackScreen()">Назад</button>
   </div>
 
-  <!-- ЕКРАН 4: ОНЛАЙН РЕЙТИНГ -->
+  <!-- ЕКРАН 5: ОНЛАЙН РЕЙТИНГ -->
   <div id="screen-leaderboard" class="screen screen-pad">
     <div style="width:100%;">
       <h2 style="color:#f1e05a; font-size:20px;">🏆 ОНЛАЙН ЛІДЕРБОРД</h2>
@@ -397,14 +363,16 @@
     <button type="button" class="btn-big" style="background:#21262d;" onclick="goBackScreen()">Закрити рейтинг</button>
   </div>
 
-  <!-- ЕКРАН 5: ФІНАЛ -->
-  <div id="screen-end" class="screen screen-pad" style="justify-content:center;">
-    <h2 id="end-title" style="color:#f1e05a; margin-bottom:8px;">ГРА ЗАКІНЧЕНА</h2>
-    <p id="end-reason" style="font-size:14px; color:#c9d1d9; margin-bottom:10px;"></p>
-    <div style="font-size:18px; font-weight:800; margin-bottom:12px;">Результат: <span id="end-days" style="color:#58a6ff;">1</span> дн. (<span id="end-city">Дніпро</span>)</div>
+  <!-- ЕКРАН 6: ФІНАЛ / ПЕРЕМОГА НА РІВНІ -->
+  <div id="screen-end" class="screen screen-pad" style="justify-content:center; align-items:center;">
+    <div id="end-trophy-box" class="trophy-art hidden" style="width:110px; height:110px; margin-bottom:8px;"></div>
+    <h2 id="end-title" style="color:#f1e05a; margin-bottom:6px;">ГРА ЗАКІНЧЕНА</h2>
+    <p id="end-reason" style="font-size:13.5px; color:#c9d1d9; margin-bottom:10px; max-width:340px;"></p>
+    <div style="font-size:16px; font-weight:800; margin-bottom:12px;">Рівень <span id="end-lvl">1</span> • Прожито: <span id="end-days" style="color:#58a6ff;">1</span> дн. (<span id="end-city">Дніпро</span>)</div>
     <button type="button" id="btn-ad-revive" class="btn-big btn-ad" onclick="reviveWithAd()">📺 ГЕНЕРАТОР ЗА РЕКЛАМУ (+60%)</button>
-    <button type="button" class="btn-big" style="background:#1f6feb;" onclick="shareToTelegram()">📤 Кинути виклик у Telegram</button>
-    <button type="button" class="btn-big" style="background:#30363d;" onclick="startNewGame()">Грати знову</button>
+    <button type="button" id="btn-next-level" class="btn-big btn-xmas hidden" onclick="goToNextLevel()">➡️ НАСТУПНИЙ РІВЕНЬ</button>
+    <button type="button" class="btn-big" style="background:#1f6feb;" onclick="shareToTelegram()">📤 Похвалитися в Telegram</button>
+    <button type="button" class="btn-big" style="background:#30363d;" onclick="openMenu()">До вибору рівнів</button>
   </div>
 
 </div>
@@ -416,6 +384,126 @@
 
   let AdController = null;
   let lastMainScreen = 'screen-start';
+
+  // --- КОНФІГУРАЦІЯ 10 РІВНІВ ВИЖИВАННЯ ---
+  const LEVELS = [
+    { id: 1, title: "Осінні віялові", targetDays: 10, temp: "-2°C", drainMult: 0.85, rewardCandles: 15, rewardMoney: 400, unlockText: "Термобілизна + Закупівля їжі", trophyName: "Монета «Перша іскра»" },
+    { id: 2, title: "Перші заморозки", targetDays: 14, temp: "-6°C", drainMult: 0.95, rewardCandles: 20, rewardMoney: 600, unlockText: "Оптоволокно (GPON)", trophyName: "Значок «На зв'язку»" },
+    { id: 3, title: "Груднева хуртовина", targetDays: 21, temp: "-10°C", drainMult: 1.05, rewardCandles: 25, rewardMoney: 800, unlockText: "Корм для Батона + Газові балони", trophyName: "Кришталева сніжинка" },
+    { id: 4, title: "Різдвяний Святвечір", targetDays: 30, temp: "-12°C", drainMult: 1.12, rewardCandles: 35, rewardMoney: 1000, unlockText: "Різдвяна гірлянда «Роса»", trophyName: "Різдвяна зірка Батона" },
+    { id: 5, title: "Водохресні морози", targetDays: 45, temp: "-18°C", drainMult: 1.20, rewardCandles: 45, rewardMoney: 1400, unlockText: "Додатковий павербанк 30к", trophyName: "Срібний павербанк" },
+    { id: 6, title: "Лютий на резерві", targetDays: 60, temp: "-15°C", drainMult: 1.28, rewardCandles: 55, rewardMoney: 1800, unlockText: "Потужний обігрівач-конвектор", trophyName: "Медаль «Теплий дім»" },
+    { id: 7, title: "Березневий шторм", targetDays: 90, temp: "-5°C", drainMult: 1.35, rewardCandles: 70, rewardMoney: 2200, unlockText: "Стратегічний запас тушонки", trophyName: "Золота тарілка баби Галі" },
+    { id: 8, title: "Весняне відновлення", targetDays: 120, temp: "+4°C", drainMult: 1.42, rewardCandles: 85, rewardMoney: 2800, unlockText: "Зарядна станція EcoFlow", trophyName: "Орден «Домашній електрик»" },
+    { id: 9, title: "Автономна фортеця", targetDays: 180, temp: "+12°C", drainMult: 1.50, rewardCandles: 100, rewardMoney: 3500, unlockText: "Сонячна панель на балкон", trophyName: "Золоте сонце незламності" },
+    { id: 10, title: "Рік у блекауті (Фінал)", targetDays: 365, temp: "-10°C", drainMult: 1.60, rewardCandles: 200, rewardMoney: 5000, unlockText: "Статус Легенди України", trophyName: "Золота корона Кота Батона" }
+  ];
+
+  // --- МАГАЗИН З ПОЕТАПНИМ ВІДКРИТТЯМ ПО РІВНЯХ ---
+  const SHOP_ITEMS = [
+    { id: 'food_pack', reqLvl: 1, oneTime: false, priceUah: 180, priceCandles: 0, title: "🥫 Пакет продуктів з АТБ", desc: "+35% Їжі миттєво" },
+    { id: 'warm', reqLvl: 1, oneTime: true, priceUah: 350, priceCandles: 0, title: "🧸 Термобілизна + Плед", desc: "Тепло тримається на 35% довше" },
+    { id: 'gpon', reqLvl: 2, oneTime: true, priceUah: 550, priceCandles: 0, title: "📶 Оптоволокно (GPON)", desc: "Нерви падають на 35% повільніше" },
+    { id: 'cat', reqLvl: 3, oneTime: true, priceUah: 450, priceCandles: 0, title: "🐈 Преміум-корм для Батона", desc: "Кіт гріє та заспокоює в 1.8р. краще" },
+    { id: 'garland', reqLvl: 4, oneTime: true, priceUah: 700, priceCandles: 0, title: "🎄 Гірлянда «Роса»", desc: "+2 Свічки 🕯️ щодня автоматично" },
+    { id: 'bat', reqLvl: 5, oneTime: true, priceUah: 950, priceCandles: 0, title: "🔋 Павербанк 30 000 мАг", desc: "Заряд падає на 30% повільніше" },
+    { id: 'ecoflow', reqLvl: 8, oneTime: true, priceUah: 1800, priceCandles: 0, title: "⚡ Зарядна станція 500 Вт·год", desc: "Заряджається в 2р. швидше від розетки" },
+    { id: 'solar', reqLvl: 9, oneTime: true, priceUah: 2500, priceCandles: 0, title: "☀️ Сонячна панель на балкон", desc: "Автопідзарядка +1.5% 🔋 щогодини вдень" },
+    { id: 'exchange', reqLvl: 1, oneTime: false, priceUah: 0, priceCandles: 5, title: "💱 Обмін свічок на гривні", desc: "Обміняти 5 🕯️ на +400 ₴" }
+  ];
+
+  // --- 10 УНІКАЛЬНИХ SVG-КАРТИНОК ДЛЯ ГАЛЕРЕЇ ТРОФЕЇВ ---
+  function getTrophySVG(lvlId, unlocked) {
+    if (!unlocked) {
+      return `<svg viewBox="0 0 100 100" width="100%" height="100%">
+        <circle cx="50" cy="50" r="44" fill="#0d1117" stroke="#30363d" stroke-width="3" stroke-dasharray="5 3"/>
+        <circle cx="50" cy="50" r="35" fill="#161b22"/>
+        <text x="50" y="58" text-anchor="middle" fill="#484f58" font-size="30" font-weight="900">🔒</text>
+      </svg>`;
+    }
+    const arts = {
+      1: `<defs><radialGradient id="g1"><stop offset="0%" stop-color="#f1e05a"/><stop offset="100%" stop-color="#b07d19"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g1)" stroke="#fff3b0" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="#1b1408" stroke="#f1e05a" stroke-width="1.5"/>
+          <rect x="43" y="45" width="14" height="28" rx="3" fill="#f0f6fc"/>
+          <path d="M50 22 C57 32, 57 40, 50 43 C43 40, 43 32, 50 22 Z" fill="#ff7b72"/>
+          <circle cx="50" cy="35" r="3.5" fill="#f1e05a"/>`,
+      2: `<defs><radialGradient id="g2"><stop offset="0%" stop-color="#58a6ff"/><stop offset="100%" stop-color="#1158c7"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g2)" stroke="#a5d6ff" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="#0c192c"/>
+          <path d="M28 45 Q50 25 72 45" fill="none" stroke="#56d364" stroke-width="4" stroke-linecap="round"/>
+          <path d="M35 55 Q50 40 65 55" fill="none" stroke="#56d364" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="66" r="5" fill="#f1e05a"/>`,
+      3: `<defs><radialGradient id="g3"><stop offset="0%" stop-color="#79c0ff"/><stop offset="100%" stop-color="#1f6feb"/></radialGradient></defs>
+          <polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="url(#g3)" stroke="#e6edf3" stroke-width="2.5"/>
+          <polygon points="50,13 82,31 82,69 50,87 18,69 18,31" fill="#0d1b2a"/>
+          <line x1="50" y1="22" x2="50" y2="78" stroke="#a5d6ff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="25" y1="36" x2="75" y2="64" stroke="#a5d6ff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="75" y1="36" x2="25" y2="64" stroke="#a5d6ff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="7" fill="#fff"/>`,
+      4: `<defs><radialGradient id="g4"><stop offset="0%" stop-color="#2ea043"/><stop offset="100%" stop-color="#123821"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g4)" stroke="#f1e05a" stroke-width="3"/>
+          <circle cx="50" cy="50" r="37" fill="#0b1d13"/>
+          <polygon points="50,18 58,39 80,39 62,52 69,74 50,60 31,74 38,52 20,39 42,39" fill="#f1e05a" stroke="#fff3b0" stroke-width="1.5"/>
+          <circle cx="50" cy="48" r="6" fill="#da3633"/>`,
+      5: `<defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9d1d9"/><stop offset="100%" stop-color="#6e7681"/></linearGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g5)" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="#161b22"/>
+          <rect x="33" y="28" width="34" height="48" rx="6" fill="#21262d" stroke="#58a6ff" stroke-width="2.5"/>
+          <rect x="43" y="23" width="14" height="5" rx="2" fill="#58a6ff"/>
+          <polygon points="52,36 41,53 50,53 47,68 59,49 50,49" fill="#f1e05a"/>`,
+      6: `<defs><radialGradient id="g6"><stop offset="0%" stop-color="#ff7b72"/><stop offset="100%" stop-color="#9e1c23"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g6)" stroke="#f1e05a" stroke-width="3"/>
+          <circle cx="50" cy="50" r="37" fill="#240b0e"/>
+          <path d="M50 22 C66 38, 68 58, 50 75 C32 58, 34 38, 50 22 Z" fill="#f85149"/>
+          <path d="M50 37 C58 46, 59 58, 50 69 C41 58, 42 46, 50 37 Z" fill="#f1e05a"/>`,
+      7: `<defs><radialGradient id="g7"><stop offset="0%" stop-color="#f1e05a"/><stop offset="100%" stop-color="#d29922"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g7)" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="#231907"/>
+          <ellipse cx="50" cy="60" rx="26" ry="10" fill="#e6edf3"/>
+          <path d="M32 56 Q41 42 50 56 Q59 42 68 56 Z" fill="#f1e05a"/>
+          <path d="M38 48 Q50 34 62 48 Z" fill="#ff7b72"/>`,
+      8: `<defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a371f7"/><stop offset="100%" stop-color="#5a32a3"/></linearGradient></defs>
+          <polygon points="50,5 92,35 76,88 24,88 8,35" fill="url(#g8)" stroke="#f1e05a" stroke-width="2.5"/>
+          <polygon points="50,14 83,38 70,80 30,80 17,38" fill="#171026"/>
+          <polygon points="54,26 36,53 49,53 45,74 64,46 51,46" fill="#56d364" stroke="#f1e05a" stroke-width="1"/>`,
+      9: `<defs><radialGradient id="g9"><stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#f1e05a"/><stop offset="100%" stop-color="#d29922"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g9)" stroke="#fff" stroke-width="3"/>
+          <circle cx="50" cy="50" r="36" fill="#1c1606"/>
+          <circle cx="50" cy="50" r="15" fill="#f1e05a"/>
+          <g stroke="#f1e05a" stroke-width="3.5" stroke-linecap="round">
+            <line x1="50" y1="20" x2="50" y2="28"/><line x1="50" y1="72" x2="50" y2="80"/>
+            <line x1="20" y1="50" x2="28" y2="50"/><line x1="72" y1="50" x2="80" y2="50"/>
+            <line x1="29" y1="29" x2="35" y2="35"/><line x1="65" y1="65" x2="71" y2="71"/>
+            <line x1="71" y1="29" x2="65" y2="35"/><line x1="35" y1="65" x2="29" y2="71"/>
+          </g>`,
+      10: `<defs><radialGradient id="g10"><stop offset="0%" stop-color="#f1e05a"/><stop offset="60%" stop-color="#d29922"/><stop offset="100%" stop-color="#8957e5"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="46" fill="url(#g10)" stroke="#fff" stroke-width="3"/>
+          <circle cx="50" cy="50" r="38" fill="#120d1d" stroke="#f1e05a" stroke-width="1.5"/>
+          <polygon points="26,64 26,38 39,50 50,30 61,50 74,38 74,64" fill="#f1e05a" stroke="#fff3b0" stroke-width="1.5"/>
+          <rect x="26" y="66" width="48" height="6" rx="2" fill="#da3633"/>
+          <circle cx="50" cy="46" r="3" fill="#58a6ff"/><circle cx="37" cy="54" r="2.5" fill="#56d364"/><circle cx="63" cy="54" r="2.5" fill="#ff7b72"/>`
+    };
+    return `<svg viewBox="0 0 100 100" width="100%" height="100%">${arts[lvlId] || arts[1]}</svg>`;
+  }
+
+  // --- ЗБЕРЕЖЕННЯ ПРОГРЕСУ КАМПАНІЇ ТА ТРОФЕЇВ ---
+  let campaign = {
+    maxUnlockedLevel: 1,
+    completedLevels: [],
+    trophies: [],
+    totalBestDays: 0
+  };
+  try {
+    const savedCamp = JSON.parse(localStorage.getItem('blackout_campaign'));
+    if (savedCamp) campaign = { ...campaign, ...savedCamp };
+  } catch (e) {}
+
+  function saveCampaign() {
+    try { localStorage.setItem('blackout_campaign', JSON.stringify(campaign)); } catch (e) {}
+  }
+
+  let selectedLevelId = campaign.maxUnlockedLevel || 1;
 
   let userProfile = { uid: '', name: '', bestDays: 0 };
   try {
@@ -436,9 +524,7 @@
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
           const u = tg.initDataUnsafe.user;
           userProfile.uid = 'tg_' + u.id;
-          if (!userProfile.name) {
-            userProfile.name = u.username ? '@' + u.username : u.first_name;
-          }
+          if (!userProfile.name) userProfile.name = u.username ? '@' + u.username : u.first_name;
           localStorage.setItem('blackout_user', JSON.stringify(userProfile));
           updateAuthBtn();
         }
@@ -452,12 +538,11 @@
     } catch (e) {}
   }
 
-  // --- СИНХРОНІЗАЦІЯ ОНЛАЙН-РЕЙТИНГУ З SUPABASE ---
+  // --- СИНХРОНІЗАЦІЯ З SUPABASE ---
   async function syncScoreToCloud() {
-    const score = Math.max(userProfile.bestDays, state.days);
+    const score = Math.max(userProfile.bestDays, campaign.totalBestDays, state.days);
     if (score < 1 || !userProfile.uid) return;
     const playerName = userProfile.name || ('Виживальник_' + userProfile.uid.slice(-4));
-
     try {
       await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?on_conflict=user_id`, {
         method: 'POST',
@@ -485,54 +570,43 @@
     const container = document.getElementById('lb-list');
     container.innerHTML = '<div style="padding:20px; color:#8b949e;">⏳ Завантаження онлайн-рейтингу...</div>';
 
-    const now = Date.now();
     const msMap = { day: 86400000, week: 604800000, month: 2592000000 };
-    const sinceIso = new Date(now - (msMap[period] || 86400000)).toISOString();
+    const sinceIso = new Date(Date.now() - (msMap[period] || 86400000)).toISOString();
 
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=user_id,name,city,days&updated_at=gte.${encodeURIComponent(sinceIso)}&order=days.desc&limit=30`, {
-        headers: {
-          'apikey': SUPABASE_KEY
-        }
+        headers: { 'apikey': SUPABASE_KEY }
       });
       const rows = await res.json();
-
       if (!Array.isArray(rows) || rows.length === 0) {
         container.innerHTML = '<div style="padding:20px; color:#8b949e;">Поки що немає рекордів за цей період. Стань першим!</div>';
         return;
       }
-
       container.innerHTML = rows.map((u, i) => {
         const isMe = u.user_id === userProfile.uid;
         const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `#${i + 1}`));
-        return `
-          <div class="lb-row ${isMe ? 'me' : ''}">
-            <div><b>${medal}</b> ${escapeHtml(u.name)} <span style="font-size:11px; color:#8b949e;">(${escapeHtml(u.city)})</span></div>
-            <div style="font-weight:800; color:#f1e05a;">${u.days} дн.</div>
-          </div>
-        `;
+        return `<div class="lb-row ${isMe ? 'me' : ''}">
+          <div><b>${medal}</b> ${escapeHtml(u.name)} <span style="font-size:11px; color:#8b949e;">(${escapeHtml(u.city)})</span></div>
+          <div style="font-weight:800; color:#f1e05a;">${u.days} дн.</div>
+        </div>`;
       }).join('');
     } catch (e) {
-      container.innerHTML = '<div style="padding:20px; color:#ff7b72;">Не вдалося завантажити рейтинг. Перевір інтернет.</div>';
+      container.innerHTML = '<div style="padding:20px; color:#ff7b72;">Не вдалося завантажити рейтинг.</div>';
     }
   }
 
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
-  // -----------------------------------------------
 
+  // --- СНІГ ТА МУЗИКА ---
   function createSnowflakes() {
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
     const chars = ['❄', '❅', '•'];
     let html = '';
-    for (let i = 0; i < 20; i++) {
-      const left = Math.floor(Math.random() * 100);
-      const size = (Math.random() * 8 + 8).toFixed(1);
-      const dur = (Math.random() * 6 + 6).toFixed(1);
-      const delay = (Math.random() * -10).toFixed(1);
-      html += `<span class="snowflake" style="left:${left}%; font-size:${size}px; animation-duration:${dur}s; animation-delay:${delay}s;">${chars[i % 3]}</span>`;
+    for (let i = 0; i < 18; i++) {
+      html += `<span class="snowflake" style="left:${Math.floor(Math.random() * 100)}%; font-size:${(Math.random() * 8 + 8).toFixed(1)}px; animation-duration:${(Math.random() * 6 + 6).toFixed(1)}s; animation-delay:${(Math.random() * -10).toFixed(1)}s;">${chars[i % 3]}</span>`;
     }
     layer.innerHTML = html;
   }
@@ -542,8 +616,7 @@
 
   function updateMusicIcons() {
     const isPlaying = bgAudio && !bgAudio.paused && !musicMuted;
-    const icon = isPlaying ? '🔊' : '🔇';
-    document.querySelectorAll('.music-toggle').forEach(b => b.innerText = icon);
+    document.querySelectorAll('.music-toggle').forEach(b => b.innerText = isPlaying ? '🔊' : '🔇');
   }
 
   function startMusic() {
@@ -572,7 +645,90 @@
     else if (!musicMuted && lastMainScreen === 'screen-play') bgAudio.play().catch(() => {});
   });
 
-  let state = { power: 85, heat: 85, nerves: 85, food: 85, days: 1, hours: 8, candles: 15, city: 'Дніпро', upgrades: { gpon: false, warm: false, bat: false, cat: false, garland: false } };
+  // --- РЕНДЕР СПИСКУ 10 РІВНІВ ТА ГАЛЕРЕЇ ---
+  function renderLevelsList() {
+    const listEl = document.getElementById('levels-list');
+    listEl.innerHTML = LEVELS.map(lvl => {
+      const unlocked = lvl.id <= campaign.maxUnlockedLevel;
+      const done = campaign.completedLevels.includes(lvl.id);
+      const sel = lvl.id === selectedLevelId;
+      let statusBadge = `<span class="lvl-badge" style="background:#21262d; color:#8b949e;">🔒 Закрито</span>`;
+      if (done) statusBadge = `<span class="lvl-badge" style="background:#123821; color:#56d364;">✅ Пройдено</span>`;
+      else if (unlocked) statusBadge = `<span class="lvl-badge" style="background:rgba(241,224,90,0.18); color:#f1e05a;">🎯 ${lvl.targetDays} дн.</span>`;
+
+      return `<div class="level-card ${sel ? 'selected' : ''} ${done ? 'completed' : ''} ${!unlocked ? 'locked' : ''}" onclick="selectLevel(${lvl.id})">
+        <div style="flex:1;">
+          <div style="font-size:12.5px; font-weight:800; color:#fff;">Рівень ${lvl.id}: ${lvl.title} <span style="color:#8b949e; font-size:10.5px;">(${lvl.temp})</span></div>
+          <div style="font-size:10px; color:#8b949e; margin-top:2px;">🎁 Відкриє: ${lvl.unlockText} • +${lvl.rewardMoney}₴ +${lvl.rewardCandles}🕯️</div>
+        </div>
+        ${statusBadge}
+      </div>`;
+    }).join('');
+
+    const curLvl = LEVELS.find(l => l.id === selectedLevelId) || LEVELS[0];
+    document.getElementById('btn-start-level').innerText = `🎄 ПОЧАТИ РІВЕНЬ ${curLvl.id} (${curLvl.targetDays} ДНІВ)`;
+  }
+
+  function selectLevel(lvlId) {
+    if (lvlId > campaign.maxUnlockedLevel) {
+      haptic('heavy');
+      return;
+    }
+    haptic('light');
+    selectedLevelId = lvlId;
+    renderLevelsList();
+  }
+
+  function openGallery() {
+    haptic('light');
+    showScreen('screen-gallery');
+    const unlockedCount = campaign.trophies.length;
+    document.getElementById('gallery-count').innerText = `${unlockedCount} / 10`;
+
+    document.getElementById('gallery-grid').innerHTML = LEVELS.map(lvl => {
+      const hasTrophy = campaign.trophies.includes(lvl.id);
+      return `<div class="trophy-card ${hasTrophy ? 'unlocked' : 'locked-trophy'}">
+        <div class="trophy-art">${getTrophySVG(lvl.id, hasTrophy)}</div>
+        <div class="trophy-title">${hasTrophy ? lvl.trophyName : 'Невідомий трофей'}</div>
+        <div class="trophy-sub">${hasTrophy ? `Рівень ${lvl.id} (${lvl.targetDays} дн.)` : `Пройди Рівень ${lvl.id}`}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderShop() {
+    const container = document.getElementById('tab-shop');
+    container.innerHTML = SHOP_ITEMS.map(item => {
+      const unlocked = state.level >= item.reqLvl;
+      const owned = item.oneTime && state.upgrades[item.id];
+      let btnHtml = '';
+      if (!unlocked) {
+        btnHtml = `<button type="button" class="shop-btn locked-btn">🔒 Рів. ${item.reqLvl}</button>`;
+      } else if (owned) {
+        btnHtml = `<button type="button" class="shop-btn owned">КУПЛЕНО</button>`;
+      } else {
+        const label = item.priceUah > 0 ? `${item.priceUah} ₴` : `${item.priceCandles} 🕯️`;
+        btnHtml = `<button type="button" class="shop-btn" onclick="buyShopItem('${item.id}', event)">${label}</button>`;
+      }
+      return `<div class="shop-card ${!unlocked ? 'locked' : ''}">
+        <div>
+          <div class="dev-title">${item.title}</div>
+          <div class="dev-desc">${item.desc}</div>
+        </div>
+        ${btnHtml}
+      </div>`;
+    }).join('');
+  }
+
+  // --- ІГРОВИЙ СТАН ТА ЛОГІКА ---
+  let state = {
+    level: 1,
+    power: 85, heat: 85, nerves: 85, food: 85,
+    days: 1, hours: 8,
+    money: 300, candles: 15,
+    city: 'Дніпро',
+    upgrades: {}
+  };
+
   let lightOn = false, routerOn = false, heaterOn = false;
   let dynamoClicks = 0, signalGreen = false, adReviveUsed = false;
   let timer = null, signalTimer = null;
@@ -622,7 +778,7 @@
   }
 
   function updateAuthBtn() {
-    document.getElementById('auth-status-btn').innerText = userProfile.name ? `👤 ${userProfile.name} (${userProfile.bestDays} дн.)` : "👤 Вхід / Реєстрація";
+    document.getElementById('auth-status-btn').innerText = userProfile.name ? `👤 ${userProfile.name}` : "👤 Профіль";
   }
 
   function openLeaderboard() {
@@ -632,20 +788,38 @@
 
   function openMenu() {
     clearInterval(timer);
+    clearInterval(signalTimer);
+    renderLevelsList();
     showScreen('screen-start');
-    const b = document.getElementById('btn-continue');
-    b.classList.remove('hidden');
-    b.innerText = `▶️ ПРОДОВЖИТИ (${state.city}, День ${state.days})`;
+    checkContinueButton();
   }
 
-  function startNewGame() {
+  function checkContinueButton() {
+    try {
+      const s = JSON.parse(localStorage.getItem('blackout_save'));
+      const b = document.getElementById('btn-continue');
+      if (s && (s.days > 1 || s.hours > 8)) {
+        b.classList.remove('hidden');
+        b.innerText = `▶️ ПРОДОВЖИТИ (Рів. ${s.level || 1}, День ${s.days})`;
+      } else {
+        b.classList.add('hidden');
+      }
+    } catch (e) {}
+  }
+
+  function startSelectedLevel() {
     haptic('medium');
     startMusic();
     const c = state.city;
+    const lvl = LEVELS.find(l => l.id === selectedLevelId) || LEVELS[0];
     state = {
+      level: lvl.id,
       power: 85, heat: 85, nerves: 85, food: 85,
-      days: 1, hours: 8, candles: c === 'Київ' ? 20 : 15,
-      city: c, upgrades: { gpon: false, warm: false, bat: false, cat: false, garland: false }
+      days: 1, hours: 8,
+      money: 300 + (lvl.id - 1) * 100,
+      candles: c === 'Київ' ? 20 : 15,
+      city: c,
+      upgrades: {}
     };
     if (userProfile.bestDays < 1) {
       userProfile.bestDays = 1;
@@ -654,6 +828,11 @@
     syncScoreToCloud();
     lightOn = false; routerOn = false; heaterOn = false; adReviveUsed = false;
     launchLoop();
+  }
+
+  function goToNextLevel() {
+    if (selectedLevelId < 10) selectedLevelId++;
+    startSelectedLevel();
   }
 
   function continueSavedGame() {
@@ -668,16 +847,15 @@
   function launchLoop() {
     showScreen('screen-play');
     document.getElementById('btn-ad-revive').classList.remove('hidden');
-    Object.keys(state.upgrades).forEach(k => {
-      const b = document.getElementById('up-' + k);
-      if (b && state.upgrades[k]) { b.innerText = "КУПЛЕНО"; b.classList.add('owned'); }
-    });
+    document.getElementById('btn-next-level').classList.add('hidden');
+    document.getElementById('end-trophy-box').classList.add('hidden');
+    renderShop();
     updateDevicesUI();
     updateLightUI();
     updateStatsUI();
 
     clearInterval(timer);
-    timer = setInterval(gameTick, 2200);
+    timer = setInterval(gameTick, 2000);
 
     clearInterval(signalTimer);
     signalTimer = setInterval(() => {
@@ -687,50 +865,56 @@
   }
 
   function gameTick() {
+    const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
     state.hours++;
     if (state.hours >= 24) {
       state.hours = 0;
       state.days++;
-      state.candles += state.upgrades.garland ? 4 : 2;
-      setNews("🎄", `Настав День ${state.days} у м. ${state.city}! Рекорд оновлено.`);
+      const dailyMoney = 120;
+      const dailyCandles = state.upgrades.garland ? 3 : 1;
+      state.money += dailyMoney;
+      state.candles += dailyCandles;
+      setNews("🌅", `День ${state.days}/${lvl.targetDays}! Нараховано +${dailyMoney} ₴ та +${dailyCandles} 🕯️.`);
     }
 
-    let pd = lightOn ? 4.5 : -0.9;
-    if (routerOn) pd -= 0.7;
-    if (heaterOn) pd -= 1.2;
+    const dm = lvl.drainMult;
+    let pd = lightOn ? (state.upgrades.ecoflow ? 8.5 : 4.8) : (-0.85 * dm);
+    if (state.upgrades.solar && state.hours >= 8 && state.hours <= 17) pd += 1.5;
+    if (routerOn) pd -= 0.65;
+    if (heaterOn) pd -= 1.15;
     if (state.city === 'Дніпро' && pd < 0) pd *= 0.85;
-    if (state.upgrades.bat && pd < 0) pd *= 0.65;
+    if (state.upgrades.bat && pd < 0) pd *= 0.7;
 
-    let hd = lightOn ? 0.5 : -0.9;
-    if (heaterOn) hd += 2.2;
-    if (state.upgrades.warm && hd < 0) hd *= 0.6;
+    let hd = lightOn ? 0.5 : (-0.85 * dm);
+    if (heaterOn) hd += 2.3;
+    if (state.upgrades.warm && hd < 0) hd *= 0.65;
 
-    let nd = routerOn ? 0.8 : -0.8;
+    let nd = routerOn ? 0.7 : (-0.75 * dm);
     if (state.city === 'Харків' && nd < 0) nd *= 0.75;
-    if (state.upgrades.gpon && nd < 0) nd *= 0.6;
+    if (state.upgrades.gpon && nd < 0) nd *= 0.65;
 
     state.power += pd;
     state.heat += hd;
     state.nerves += nd;
-    state.food -= 0.7;
+    state.food -= 0.65;
 
     if (state.hours % 5 === 0) {
       const r = Math.random();
-      if (!lightOn && r < 0.35) {
+      if (!lightOn && r < 0.36) {
         lightOn = true; updateLightUI(); haptic('medium');
         setNews("💡", "ДАЛИ СВІТЛО! Швидко тисни на Зарядну станцію!");
       } else if (lightOn && r < 0.45) {
         lightOn = false; updateLightUI();
         setNews("⚫", "Світло вимкнули! Переходимо на резерв.");
       } else if (r < 0.65) {
-        state.nerves -= 6; haptic('heavy');
+        state.nerves -= 5; haptic('heavy');
         const x = document.getElementById('game-container');
         x.classList.add('shake');
         setTimeout(() => x.classList.remove('shake'), 350);
-        setNews("📢", "Сусід Артур увімкнув перфоратор! (-6% Нервів)");
+        setNews("📢", "Сусід Артур увімкнув перфоратор! (-5% Нервів)");
       } else {
         state.heat += 4; state.nerves += 4;
-        setNews("🐈", "Кіт Батон муркоче біля ялинки (+4% 🔥, +4% 🧠)");
+        setNews("🐈", "Кіт Батон гріється біля ялинки (+4% 🔥, +4% 🧠)");
       }
     }
 
@@ -745,6 +929,7 @@
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     document.getElementById('tab-' + id).classList.add('active');
     el.classList.add('active');
+    if (id === 'shop') renderShop();
   }
 
   function spawnFloat(e, txt, col) {
@@ -792,8 +977,11 @@
 
   function clickStation(e) {
     haptic('light');
-    if (lightOn) { state.power += 18; spawnFloat(e, "+18% 🔋", "#58a6ff"); }
-    else spawnFloat(e, "Нема світла!", "#ff7b72");
+    if (lightOn) {
+      const gain = state.upgrades.ecoflow ? 28 : 18;
+      state.power += gain;
+      spawnFloat(e, `+${gain}% 🔋`, "#58a6ff");
+    } else spawnFloat(e, "Нема світла!", "#ff7b72");
     clampAndCheck(); updateStatsUI(); saveGame();
   }
 
@@ -802,6 +990,22 @@
     if (d === 'router') { routerOn = !routerOn; spawnFloat(e, routerOn ? "Wi-Fi УВІМК" : "Wi-Fi ВИМК", "#a371f7"); }
     if (d === 'heater') { heaterOn = !heaterOn; spawnFloat(e, heaterOn ? "Обігрів УВІМК" : "Обігрів ВИМК", "#f85149"); }
     updateDevicesUI();
+  }
+
+  function doFreelanceWork(e) {
+    haptic('medium');
+    if (!routerOn && !lightOn) {
+      spawnFloat(e, "Увімкни Wi-Fi!", "#ff7b72");
+      return;
+    }
+    if (state.nerves <= 10) {
+      spawnFloat(e, "Мало нервів!", "#ff7b72");
+      return;
+    }
+    state.money += 180;
+    state.nerves -= 6;
+    spawnFloat(e, "+180 ₴", "#56d364");
+    clampAndCheck(); updateStatsUI(); saveGame();
   }
 
   function useKettle(e) {
@@ -822,20 +1026,13 @@
     clampAndCheck(); updateStatsUI(); saveGame();
   }
 
-  function eatSnack(e) {
-    haptic('light');
-    if (state.food >= 6) { state.food -= 6; state.nerves += 10; spawnFloat(e, "+10% 🧠", "#d29922"); }
-    else spawnFloat(e, "Пусто!", "#ff7b72");
-    clampAndCheck(); updateStatsUI(); saveGame();
-  }
-
   function interactNPC(w, e) {
     haptic('medium');
     if (w === 'tolya' && state.candles >= 3) { state.candles -= 3; state.power += 35; spawnFloat(e, "+35% 🔋", "#58a6ff"); }
     else if (w === 'galya' && state.candles >= 2) { state.candles -= 2; state.food += 35; state.heat += 15; spawnFloat(e, "+35% 🥫", "#d29922"); }
     else if (w === 'artur' && state.candles >= 2) { state.candles -= 2; state.nerves += 30; spawnFloat(e, "+30% 🧠", "#a371f7"); }
-    else if (w === 'courier' && state.candles >= 4) { state.candles -= 4; state.food += 45; state.nerves += 25; spawnFloat(e, "+45% 🥫", "#56d364"); }
-    else { spawnFloat(e, "Мало свічок 🕯️", "#ff7b72"); return; }
+    else if (w === 'courier' && state.money >= 250) { state.money -= 250; state.food += 45; state.nerves += 20; spawnFloat(e, "+45% 🥫", "#56d364"); }
+    else { spawnFloat(e, w === 'courier' ? "Треба 250 ₴" : "Мало свічок 🕯️", "#ff7b72"); return; }
     clampAndCheck(); updateStatsUI(); saveGame();
   }
 
@@ -853,9 +1050,9 @@
   function catchSignal(e) {
     haptic('medium');
     if (signalGreen) {
-      state.candles += 3; state.nerves += 15; signalGreen = false;
+      state.money += 120; state.nerves += 15; signalGreen = false;
       document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав!";
-      spawnFloat(e, "+3 🕯️ +15% 🧠", "#56d364");
+      spawnFloat(e, "+120 ₴ +15% 🧠", "#56d364");
     } else {
       state.nerves -= 3;
       spawnFloat(e, "-3% 🧠", "#ff7b72");
@@ -863,18 +1060,39 @@
     clampAndCheck(); updateStatsUI(); saveGame();
   }
 
-  function buyUpgrade(id, cost) {
+  function buyShopItem(id, e) {
     haptic('medium');
-    if (state.upgrades[id] || state.candles < cost) return;
-    state.candles -= cost; state.upgrades[id] = true;
-    const b = document.getElementById('up-' + id);
-    b.innerText = "КУПЛЕНО"; b.classList.add('owned');
-    updateStatsUI(); saveGame();
+    const item = SHOP_ITEMS.find(x => x.id === id);
+    if (!item || state.level < item.reqLvl) return;
+    if (item.oneTime && state.upgrades[id]) return;
+
+    if (item.priceUah > 0) {
+      if (state.money < item.priceUah) { spawnFloat(e, "Мало гривень ₴", "#ff7b72"); return; }
+      state.money -= item.priceUah;
+    } else if (item.priceCandles > 0) {
+      if (state.candles < item.priceCandles) { spawnFloat(e, "Мало свічок 🕯️", "#ff7b72"); return; }
+      state.candles -= item.priceCandles;
+    }
+
+    if (id === 'food_pack') { state.food += 35; spawnFloat(e, "+35% 🥫", "#56d364"); }
+    else if (id === 'exchange') { state.money += 400; spawnFloat(e, "+400 ₴", "#56d364"); }
+    else { state.upgrades[id] = true; spawnFloat(e, "Куплено!", "#f1e05a"); }
+
+    clampAndCheck();
+    renderShop();
+    updateStatsUI();
+    saveGame();
   }
 
   function clampAndCheck() {
     ['power', 'heat', 'nerves', 'food'].forEach(k => state[k] = Math.max(0, Math.min(100, state[k])));
-    if (state.days >= 30) { finishGame(true, "З Різдвом та весною! Ти пройшов усі 30 днів блекауту!"); return; }
+    const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
+
+    if (state.days >= lvl.targetDays) {
+      finishGame(true, `Етап «${lvl.title}» (${lvl.targetDays} дн.) пройдено! Твоя нагорода: +${lvl.rewardCandles} 🕯️ та трофей «${lvl.trophyName}» у Галерею!`);
+      return;
+    }
+
     let f = "";
     if (state.power <= 0) f = "Зарядна станція сіла в нуль.";
     else if (state.heat <= 0) f = "У квартирі стало надто холодно.";
@@ -884,10 +1102,15 @@
   }
 
   function updateStatsUI() {
+    const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
+    document.getElementById('lvl-num').innerText = lvl.id;
     document.getElementById('days').innerText = state.days;
-    document.getElementById('hours').innerText = state.hours < 10 ? "0" + state.hours : state.hours;
+    document.getElementById('target-days').innerText = lvl.targetDays;
+    document.getElementById('money').innerText = state.money;
     document.getElementById('candles').innerText = state.candles;
-    document.getElementById('weather-txt').innerText = `📍 ${state.city} • -8°C ❄️`;
+    const hr = state.hours < 10 ? "0" + state.hours : state.hours;
+    document.getElementById('weather-txt').innerText = `📍 ${state.city} • ${hr}:00 • ${lvl.temp}`;
+
     ['power', 'heat', 'nerves', 'food'].forEach(k => {
       document.getElementById('val-' + k).innerText = Math.round(state[k]) + "%";
       document.getElementById('bar-' + k).style.width = state[k] + "%";
@@ -895,15 +1118,43 @@
   }
 
   function finishGame(win, reason) {
-    clearInterval(timer); clearInterval(signalTimer);
+    clearInterval(timer);
+    clearInterval(signalTimer);
     try { localStorage.removeItem('blackout_save'); } catch (e) {}
+
+    const lvl = LEVELS.find(l => l.id === state.level) || LEVELS[0];
+    const trophyBox = document.getElementById('end-trophy-box');
+    const nextBtn = document.getElementById('btn-next-level');
+    const adBtn = document.getElementById('btn-ad-revive');
+
+    if (win) {
+      if (!campaign.completedLevels.includes(lvl.id)) campaign.completedLevels.push(lvl.id);
+      if (!campaign.trophies.includes(lvl.id)) campaign.trophies.push(lvl.id);
+      if (lvl.id >= campaign.maxUnlockedLevel && lvl.id < 10) campaign.maxUnlockedLevel = lvl.id + 1;
+      if (state.days > campaign.totalBestDays) campaign.totalBestDays = state.days;
+      saveCampaign();
+
+      trophyBox.innerHTML = getTrophySVG(lvl.id, true);
+      trophyBox.classList.remove('hidden');
+      adBtn.classList.add('hidden');
+      if (lvl.id < 10) nextBtn.classList.remove('hidden');
+      else nextBtn.classList.add('hidden');
+    } else {
+      trophyBox.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      if (!adReviveUsed) adBtn.classList.remove('hidden');
+      else adBtn.classList.add('hidden');
+    }
+
     syncScoreToCloud();
-    document.getElementById('end-title').innerText = win ? "🎉 ПЕРЕМОГА!" : "💀 БЛЕКАУТ ПЕРЕМІГ";
+    document.getElementById('end-title').innerText = win ? "🏆 РІВЕНЬ ПРОЙДЕНО!" : "💀 БЛЕКАУТ ПЕРЕМІГ";
     document.getElementById('end-reason').innerText = reason;
+    document.getElementById('end-lvl').innerText = state.level;
     document.getElementById('end-days').innerText = state.days;
     document.getElementById('end-city').innerText = state.city;
-    if (adReviveUsed || win) document.getElementById('btn-ad-revive').classList.add('hidden');
-    showScreen('screen-end'); updateAuthBtn();
+
+    showScreen('screen-end');
+    updateAuthBtn();
   }
 
   function watchAdForCandles(e) {
@@ -911,8 +1162,9 @@
     if (AdController) {
       AdController.show().then(() => {
         state.candles += 15;
-        spawnFloat(e, "+15 🕯️", "#f1e05a");
-        setNews("📺", "Нараховано +15 Свічок 🕯️!");
+        state.money += 300;
+        spawnFloat(e, "+15 🕯️ +300 ₴", "#f1e05a");
+        setNews("📺", "Нараховано +15 Свічок 🕯️ та +300 ₴!");
         updateStatsUI(); saveGame();
       }).catch(() => setNews("⚠️", "Рекламний ролик ще на модерації або тимчасово недоступний."));
     } else setNews("⚠️", "Рекламний модуль завантажується...");
@@ -925,13 +1177,13 @@
         adReviveUsed = true;
         state.power = 65; state.heat = 65; state.nerves = 65; state.food = 65;
         showScreen('screen-play'); updateStatsUI(); saveGame();
-        timer = setInterval(gameTick, 2200);
+        timer = setInterval(gameTick, 2000);
       }).catch(() => alert("Реклама ще на модерації в Adsgram."));
     }
   }
 
   function shareToTelegram() {
-    const t = `🎄 Я протримався ${state.days} дн. у різдвяній грі «Вижити в Блекаут» (${state.city})! Переб'єш мій рекорд?`;
+    const t = `🎄 Я пройшов Рівень ${state.level} (${state.days} дн.) у грі «Вижити в Блекаут» (${state.city}) і зібрав ${campaign.trophies.length}/10 трофеїв! Переб'єш?`;
     const u = "https://t.me/blackout_ua_game_bot/play";
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg && tg.openTelegramLink) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`);
@@ -941,17 +1193,8 @@
   createSnowflakes();
   updateAuthBtn();
   updateMusicIcons();
-  try {
-    const s = localStorage.getItem('blackout_save');
-    if (s) {
-      const p = JSON.parse(s);
-      if (p.days > 1 || p.hours > 8) {
-        const b = document.getElementById('btn-continue');
-        b.classList.remove('hidden');
-        b.innerText = `▶️ ПРОДОВЖИТИ (${p.city}, День ${p.days})`;
-      }
-    }
-  } catch (e) {}
+  renderLevelsList();
+  checkContinueButton();
   window.addEventListener('load', initSDKs);
 </script>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="initSDKs()"></script>
