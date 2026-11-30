@@ -265,9 +265,9 @@
           <div class="dev-desc">Потрібен для роботи, їсть 🔋</div>
         </div>
         <div class="device-card" onclick="doFreelanceWork(event)">
-          <div class="dev-header"><span class="dev-emoji">💻</span><span class="dev-badge" style="color:#56d364;">+150 ₴</span></div>
+          <div class="dev-header"><span class="dev-emoji">💻</span><span class="dev-badge" style="color:#56d364;">+10 ₴</span></div>
           <div class="dev-title">Віддалена робота</div>
-          <div class="dev-desc">Потрібен Wi-Fi (+150 ₴, -8% 🧠)</div>
+          <div class="dev-desc">Потрібен Wi-Fi (+10 ₴, -4% 🧠)</div>
         </div>
         <div class="device-card" id="dev-heater" onclick="toggleDevice('heater', event)">
           <div class="dev-header"><span class="dev-emoji">🌡️</span><span class="dev-badge" id="badge-heater">ВИМК</span></div>
@@ -339,7 +339,7 @@
 
       <div class="minigame-box">
         <div style="font-weight:800; color:#58a6ff;">📡 Зловити 4G біля вікна</div>
-        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (<b>+15 ₴</b> та <b>+10% 🧠</b>)</div>
+        <div style="font-size:11px; color:#8b949e;">Тисни, коли зелене (<b>+5 ₴</b> та <b>+10% 🧠</b>)</div>
         <div style="font-size:18px; margin:4px 0;" id="signal-bar">📶 🔴 Пошук...</div>
         <button type="button" class="npc-btn" style="background:#1f6feb; padding:8px;" onclick="catchSignal(event)">ЗЛОВИТИ СИГНАЛ!</button>
       </div>
@@ -1147,13 +1147,13 @@
       spawnFloat(e, "Увімкни Wi-Fi!", "#ff7b72");
       return;
     }
-    if (state.nerves <= 12) {
+    if (state.nerves <= 8) {
       spawnFloat(e, "Мало нервів!", "#ff7b72");
       return;
     }
-    state.money += 150;
-    state.nerves -= 8;
-    spawnFloat(e, "+150 ₴", "#56d364");
+    state.money += 10;
+    state.nerves -= 4;
+    spawnFloat(e, "+10 ₴", "#56d364");
     clampAndCheck(); updateStatsUI(); saveGame();
   }
 
@@ -1194,12 +1194,12 @@
       return;
     }
     if (signalGreen) {
-      state.money += 15;
+      state.money += 5;
       state.nerves += 10;
       signalGreen = false;
       signalCooldownUntil = Date.now() + 8000;
-      document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав! (+15 ₴)";
-      spawnFloat(e, "+15 ₴ +10% 🧠", "#56d364");
+      document.getElementById('signal-bar').innerText = "📶 ✅ Спіймав! (+5 ₴)";
+      spawnFloat(e, "+5 ₴ +10% 🧠", "#56d364");
     } else {
       state.nerves -= 4;
       spawnFloat(e, "-4% 🧠", "#ff7b72");
